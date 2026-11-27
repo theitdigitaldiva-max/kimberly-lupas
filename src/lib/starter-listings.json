@@ -1,0 +1,173 @@
+[
+  {
+    "id": "7d1f2c9a-5d1a-4d7a-9b6e-2f4c8a1e0a11",
+    "slug": "office-space-for-lease-in-salcedo-makati",
+    "title": "Office Space For Lease in Salcedo, Makati",
+    "description": "Elevate your business presence with this exceptional office space for lease in the heart of Salcedo, Makati. With a generous floor area of 127 sqm, this commercial office offers a prime location that is perfect for businesses seeking accessibility and visibility in one of Metro Manila's most vibrant districts.\n\nThe office is situated in the well-regarded Heart Tower, providing a professional environment that is conducive to productivity. The space is in resale condition, allowing for customization to suit your business needs.",
+    "location": "Makati, Metro Manila",
+    "address": "Heart Tower, Barangay Bel-Air, Makati, Metro Manila",
+    "property_type": "commercial",
+    "status": "for-rent",
+    "price": 117600,
+    "currency": "PHP",
+    "bedrooms": null,
+    "bathrooms": 2,
+    "floor_area": 127,
+    "lot_area": null,
+    "amenities": [
+      "127 sqm of versatile office space",
+      "Barangay Bel-Air, Makati",
+      "2 bathrooms",
+      "1 dedicated parking space available",
+      "Secure building with 24-hour security",
+      "Minimum lease term of 1 year",
+      "2 months advance and 2 months deposit required",
+      "Resale condition ready for customization"
+    ],
+    "featured": true,
+    "published": true,
+    "images": [
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f01",
+        "file": "salcedo-01.webp",
+        "alt_text": "Open office floor at Heart Tower in Salcedo, Makati",
+        "sort_order": 0,
+        "is_cover": true
+      },
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f02",
+        "file": "salcedo-02.webp",
+        "alt_text": "Office interior with glass partitions and workstations",
+        "sort_order": 1,
+        "is_cover": false
+      },
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f03",
+        "file": "salcedo-03.webp",
+        "alt_text": "Reception and glass-walled office area",
+        "sort_order": 2,
+        "is_cover": false
+      },
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f04",
+        "file": "salcedo-04.webp",
+        "alt_text": "Restroom at the Salcedo office space",
+        "sort_order": 3,
+        "is_cover": false
+      },
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f05",
+        "file": "salcedo-05.webp",
+        "alt_text": "Open-plan office with workstations and glass partitions",
+        "sort_order": 4,
+        "is_cover": false
+      },
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f06",
+        "file": "salcedo-06.webp",
+        "alt_text": "Office room with windows and tiled flooring",
+        "sort_order": 5,
+        "is_cover": false
+      }
+    ]
+  },
+  {
+    "id": "7d1f2c9a-5d1a-4d7a-9b6e-2f4c8a1e0a12",
+    "slug": "office-commercial-space-for-lease-in-chino-roces-makati-city",
+    "title": "Office/Commercial Space for Lease in Chino Roces, Makati City",
+    "description": "Unlock the potential of your business with this prime office/commercial space available for lease in Chino Roces, Makati City. At PHP 123,200 per month, this 100 sqm space in the Patriarch building is perfect for businesses looking to thrive in one of Metro Manila's most vibrant districts.\n\nThe versatile layout allows for various configurations, making it suitable for your specific business needs.",
+    "location": "Makati, Metro Manila",
+    "address": "Patriarch Building, Chino Roces, Makati City, Metro Manila",
+    "property_type": "commercial",
+    "status": "for-rent",
+    "price": 123200,
+    "currency": "PHP",
+    "bedrooms": null,
+    "bathrooms": null,
+    "floor_area": 100,
+    "lot_area": null,
+    "amenities": [
+      "100 sqm office/commercial space",
+      "Patriarch building",
+      "High visibility in a commercial area",
+      "Accessible via passenger transport",
+      "Near EDSA and Osmeña",
+      "Minutes away from NAIA airport",
+      "Versatile layout"
+    ],
+    "featured": false,
+    "published": true,
+    "images": [
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f11",
+        "file": "chino-roces-01.webp",
+        "alt_text": "Open concrete office floor with city views",
+        "sort_order": 0,
+        "is_cover": true
+      },
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f12",
+        "file": "chino-roces-02.webp",
+        "alt_text": "Office interior with exposed ceiling and glass partitions",
+        "sort_order": 1,
+        "is_cover": false
+      },
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f13",
+        "file": "chino-roces-03.webp",
+        "alt_text": "Office corridor with glass partitions and workstations",
+        "sort_order": 2,
+        "is_cover": false
+      },
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f14",
+        "file": "chino-roces-04.webp",
+        "alt_text": "Open office area with frosted glass partitions",
+        "sort_order": 3,
+        "is_cover": false
+      },
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f15",
+        "file": "chino-roces-05.webp",
+        "alt_text": "Private office room with conference table",
+        "sort_order": 4,
+        "is_cover": false
+      }
+    ]
+  },
+  {
+    "id": "7d1f2c9a-5d1a-4d7a-9b6e-2f4c8a1e0a13",
+    "slug": "office-for-lease-in-bgc",
+    "title": "Office for Lease in BGC",
+    "description": "Elevate your business presence with this exceptional office for lease in the heart of Bonifacio Global City (BGC). This brand new commercial office space is designed to meet the demands of modern enterprises, providing a professional environment that fosters productivity and innovation.\n\nSpanning an impressive floor area of 123.38 sqm, this office offers ample space for your team and operations. Situated in the prestigious Sennett Corporate Center, this property is part of a 15-floor building that exemplifies contemporary architecture and functionality. With its completion scheduled for 2025, you can be among the first to occupy this state-of-the-art facility.",
+    "location": "Taguig, Metro Manila",
+    "address": "Sennett Corporate Center, Bonifacio Global City, Taguig, Metro Manila",
+    "property_type": "commercial",
+    "status": "for-rent",
+    "price": 183787,
+    "currency": "PHP",
+    "bedrooms": null,
+    "bathrooms": null,
+    "floor_area": 123.4,
+    "lot_area": null,
+    "amenities": [
+      "123.4 sqm floor area",
+      "Brand new office space",
+      "Sennett Corporate Center",
+      "15-floor contemporary building",
+      "Prime BGC location",
+      "Spacious modern layout"
+    ],
+    "featured": false,
+    "published": true,
+    "images": [
+      {
+        "id": "8e2a3d4c-6b5a-4c8e-a1f2-3d4c5b6a7f21",
+        "file": "bgc-01.webp",
+        "alt_text": "Brand-new open office space with exposed ceilings and city views",
+        "sort_order": 0,
+        "is_cover": true
+      }
+    ]
+  }
+]

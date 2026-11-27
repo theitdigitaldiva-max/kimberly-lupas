@@ -1,0 +1,173 @@
+"use client";
+
+import { useActionState } from "react";
+import { CheckCircle2, LoaderCircle, Save } from "lucide-react";
+import { saveSiteSettings, type SettingsFormState } from "@/app/admin/actions/settings";
+import type { SiteSettings } from "@/lib/types";
+
+const initialState: SettingsFormState = { status: "idle", message: "" };
+
+export default function SettingsForm({ settings }: { settings: SiteSettings }) {
+  const [state, formAction, pending] = useActionState(saveSiteSettings, initialState);
+  const error = (field: keyof SiteSettings) => state.fieldErrors?.[field];
+
+  return (
+    <form action={formAction} className="space-y-7">
+      {state.message && (
+        <div role={state.status === "error" ? "alert" : "status"} className={`form-alert ${state.status === "error" ? "form-alert-error" : "form-alert-success"} flex items-center gap-2`}>
+          {state.status === "success" && <CheckCircle2 className="size-4 shrink-0" />} {state.message}
+        </div>
+      )}
+
+      <section className="surface-card p-6 md:p-8">
+        <h2 className="font-serif text-2xl text-navy">Brand identity</h2>
+        <p className="mt-1 text-xs text-muted">Used in the header, footer, administrator portal, and homepage.</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div>
+            <label htmlFor="brand_name" className="label">Website name</label>
+            <input id="brand_name" name="brand_name" required minLength={2} maxLength={100} defaultValue={settings.brand_name} className="field" aria-invalid={Boolean(error("brand_name"))} />
+            {error("brand_name") && <p className="field-error">{error("brand_name")}</p>}
+          </div>
+          <div>
+            <label htmlFor="brand_tagline" className="label">Tagline</label>
+            <input id="brand_tagline" name="brand_tagline" required minLength={2} maxLength={200} defaultValue={settings.brand_tagline} className="field" aria-invalid={Boolean(error("brand_tagline"))} />
+            {error("brand_tagline") && <p className="field-error">{error("brand_tagline")}</p>}
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-card p-6 md:p-8">
+        <h2 className="font-serif text-2xl text-navy">Agent profile</h2>
+        <p className="mt-1 text-xs text-muted">Shown on the homepage, About page, and contact details.</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div>
+            <label htmlFor="agent_name" className="label">Full name</label>
+            <input id="agent_name" name="agent_name" required minLength={2} maxLength={100} defaultValue={settings.agent_name} className="field" aria-invalid={Boolean(error("agent_name"))} />
+            {error("agent_name") && <p className="field-error">{error("agent_name")}</p>}
+          </div>
+          <div>
+            <label htmlFor="agent_role" className="label">Role</label>
+            <input id="agent_role" name="agent_role" required minLength={2} maxLength={100} defaultValue={settings.agent_role} className="field" aria-invalid={Boolean(error("agent_role"))} />
+            {error("agent_role") && <p className="field-error">{error("agent_role")}</p>}
+          </div>
+          <div>
+            <label htmlFor="agent_license_no" className="label">Accredited license no.</label>
+            <input id="agent_license_no" name="agent_license_no" maxLength={80} defaultValue={settings.agent_license_no} className="field" aria-invalid={Boolean(error("agent_license_no"))} />
+            {error("agent_license_no") && <p className="field-error">{error("agent_license_no")}</p>}
+          </div>
+          <div>
+            <label htmlFor="agent_languages" className="label">Languages spoken</label>
+            <input id="agent_languages" name="agent_languages" maxLength={200} defaultValue={settings.agent_languages} className="field" aria-invalid={Boolean(error("agent_languages"))} />
+            {error("agent_languages") && <p className="field-error">{error("agent_languages")}</p>}
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-card p-6 md:p-8">
+        <h2 className="font-serif text-2xl text-navy">Homepage introduction</h2>
+        <p className="mt-1 text-xs text-muted">The first message visitors see when they arrive.</p>
+        <div className="mt-6 space-y-6">
+          <div>
+            <label htmlFor="hero_eyebrow" className="label">Eyebrow text</label>
+            <input id="hero_eyebrow" name="hero_eyebrow" required minLength={2} maxLength={120} defaultValue={settings.hero_eyebrow} className="field" aria-invalid={Boolean(error("hero_eyebrow"))} />
+            {error("hero_eyebrow") && <p className="field-error">{error("hero_eyebrow")}</p>}
+          </div>
+          <div>
+            <label htmlFor="hero_title" className="label">Main heading</label>
+            <input id="hero_title" name="hero_title" required minLength={3} maxLength={200} defaultValue={settings.hero_title} className="field" aria-invalid={Boolean(error("hero_title"))} />
+            {error("hero_title") && <p className="field-error">{error("hero_title")}</p>}
+          </div>
+          <div>
+            <label htmlFor="hero_description" className="label">Introduction</label>
+            <textarea id="hero_description" name="hero_description" required minLength={10} maxLength={1000} defaultValue={settings.hero_description} className="field" aria-invalid={Boolean(error("hero_description"))} />
+            {error("hero_description") && <p className="field-error">{error("hero_description")}</p>}
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-card p-6 md:p-8">
+        <h2 className="font-serif text-2xl text-navy">About page</h2>
+        <p className="mt-1 text-xs text-muted">Share the business approach and what visitors can expect.</p>
+        <div className="mt-6 space-y-6">
+          <div>
+            <label htmlFor="about_eyebrow" className="label">Eyebrow text</label>
+            <input id="about_eyebrow" name="about_eyebrow" required minLength={2} maxLength={120} defaultValue={settings.about_eyebrow} className="field" aria-invalid={Boolean(error("about_eyebrow"))} />
+            {error("about_eyebrow") && <p className="field-error">{error("about_eyebrow")}</p>}
+          </div>
+          <div>
+            <label htmlFor="about_heading" className="label">Main heading</label>
+            <input id="about_heading" name="about_heading" required minLength={3} maxLength={200} defaultValue={settings.about_heading} className="field" aria-invalid={Boolean(error("about_heading"))} />
+            {error("about_heading") && <p className="field-error">{error("about_heading")}</p>}
+          </div>
+          <div>
+            <label htmlFor="about_text" className="label">About text</label>
+            <textarea id="about_text" name="about_text" required minLength={20} maxLength={5000} defaultValue={settings.about_text} className="field !min-h-[12rem]" aria-invalid={Boolean(error("about_text"))} />
+            {error("about_text") && <p className="field-error">{error("about_text")}</p>}
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-card p-6 md:p-8">
+        <h2 className="font-serif text-2xl text-navy">Contact & office</h2>
+        <p className="mt-1 text-xs text-muted">Contact fields may be left blank if you prefer inquiries through the website form only.</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div className="md:col-span-2">
+            <label htmlFor="contact_heading" className="label">Contact page heading</label>
+            <input id="contact_heading" name="contact_heading" required minLength={3} maxLength={200} defaultValue={settings.contact_heading} className="field" aria-invalid={Boolean(error("contact_heading"))} />
+            {error("contact_heading") && <p className="field-error">{error("contact_heading")}</p>}
+          </div>
+          <div className="md:col-span-2">
+            <label htmlFor="contact_text" className="label">Contact introduction</label>
+            <textarea id="contact_text" name="contact_text" required minLength={10} maxLength={1000} defaultValue={settings.contact_text} className="field" aria-invalid={Boolean(error("contact_text"))} />
+            {error("contact_text") && <p className="field-error">{error("contact_text")}</p>}
+          </div>
+          <div>
+            <label htmlFor="contact_email" className="label">Email address <span className="font-normal normal-case text-muted">(optional)</span></label>
+            <input id="contact_email" name="contact_email" type="email" maxLength={320} defaultValue={settings.contact_email} className="field" placeholder="hello@example.com" aria-invalid={Boolean(error("contact_email"))} />
+            {error("contact_email") && <p className="field-error">{error("contact_email")}</p>}
+          </div>
+          <div>
+            <label htmlFor="contact_phone" className="label">Phone number <span className="font-normal normal-case text-muted">(optional)</span></label>
+            <input id="contact_phone" name="contact_phone" type="tel" maxLength={40} defaultValue={settings.contact_phone} className="field" placeholder="+63 917 123 4567" aria-invalid={Boolean(error("contact_phone"))} />
+            {error("contact_phone") && <p className="field-error">{error("contact_phone")}</p>}
+          </div>
+          <div>
+            <label htmlFor="office_address" className="label">Office address</label>
+            <input id="office_address" name="office_address" maxLength={300} defaultValue={settings.office_address} className="field" placeholder="By appointment" aria-invalid={Boolean(error("office_address"))} />
+            {error("office_address") && <p className="field-error">{error("office_address")}</p>}
+          </div>
+          <div>
+            <label htmlFor="office_hours" className="label">Office hours</label>
+            <input id="office_hours" name="office_hours" maxLength={200} defaultValue={settings.office_hours} className="field" placeholder="Monday–Saturday, 9:00 AM–6:00 PM" aria-invalid={Boolean(error("office_hours"))} />
+            {error("office_hours") && <p className="field-error">{error("office_hours")}</p>}
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-card p-6 md:p-8">
+        <h2 className="font-serif text-2xl text-navy">Social links</h2>
+        <p className="mt-1 text-xs text-muted">Optional. Only complete http:// or https:// links are accepted.</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div>
+            <label htmlFor="facebook_url" className="label">Facebook URL</label>
+            <input id="facebook_url" name="facebook_url" type="url" maxLength={2048} defaultValue={settings.facebook_url} className="field" placeholder="https://facebook.com/your-page" aria-invalid={Boolean(error("facebook_url"))} />
+            {error("facebook_url") && <p className="field-error">{error("facebook_url")}</p>}
+          </div>
+          <div>
+            <label htmlFor="instagram_url" className="label">Instagram URL</label>
+            <input id="instagram_url" name="instagram_url" type="url" maxLength={2048} defaultValue={settings.instagram_url} className="field" placeholder="https://instagram.com/your-profile" aria-invalid={Boolean(error("instagram_url"))} />
+            {error("instagram_url") && <p className="field-error">{error("instagram_url")}</p>}
+          </div>
+        </div>
+      </section>
+
+      <div className="flex flex-wrap items-center gap-4">
+        <button type="submit" disabled={pending} className="btn-primary">
+          {pending ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}
+          {pending ? "Saving…" : "Save website content"}
+        </button>
+        <a href="/" target="_blank" className="text-xs font-bold tracking-wider text-navy uppercase hover:text-gold">View public website</a>
+      </div>
+    </form>
+  );
+}
