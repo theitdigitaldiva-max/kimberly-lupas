@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, Compass, HeartHandshake, KeyRound } from "lucide-react";
+import { ArrowRight, Building2, Compass, HeartHandshake, KeyRound, MapPin, Phone } from "lucide-react";
 import PropertyCard from "@/components/property-card";
 import RecoveryRedirect from "@/components/recovery-redirect";
 import SearchForm from "@/components/search-form";
 import SiteShell from "@/components/site-shell";
+import SocialLinks from "@/components/social-links";
 import { getFeaturedProperties, getPropertyTypes, getSiteSettings } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -37,32 +38,44 @@ export default async function HomePage() {
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/65 to-navy/15" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/65 via-transparent to-navy/20" />
-          <div className="container-wide flex min-h-[42rem] items-center pt-20 pb-44 md:min-h-[46rem] md:pt-24 md:pb-40">
+          <div className="container-wide flex flex-col justify-center pt-16 pb-14 lg:min-h-[46rem] lg:pt-24 lg:pb-40">
             <div className="max-w-3xl animate-rise">
               <p className="eyebrow !text-gold-light">{settings.hero_eyebrow}</p>
-              <h1 className="display-title mt-7 text-balance text-[3.6rem] text-white sm:text-[4.7rem] lg:text-[6rem]">
+              <h1 className="hero-title mt-7 text-balance text-[3.6rem] text-white sm:text-[4.7rem] lg:text-[6rem]">
                 {settings.hero_title}
               </h1>
               <p className="mt-7 max-w-xl text-base leading-8 text-white/78 md:text-lg">
                 {settings.hero_description}
               </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="/properties" className="btn-primary">
-                  View our collection <ArrowRight className="size-4" />
-                </Link>
-                <Link href="/about" className="btn-light">
-                  Discover our approach
-                </Link>
+              <div className="mt-10 space-y-4">
+                {settings.office_address && (
+                  <p className="flex items-center gap-3 text-sm text-white/80">
+                    <MapPin className="size-4 shrink-0 text-gold-light" />
+                    {settings.office_address}
+                  </p>
+                )}
+                {settings.contact_phone && (
+                  <a href={`tel:${settings.contact_phone}`} className="flex items-center gap-3 text-sm text-white/80 hover:text-white">
+                    <Phone className="size-4 shrink-0 text-gold-light" />
+                    {settings.contact_phone}
+                  </a>
+                )}
               </div>
+              {settings.social_links.length > 0 && (
+                <div className="mt-9">
+                  <p className="text-[0.6rem] font-bold tracking-[0.22em] text-white/55 uppercase">Find me on</p>
+                  <SocialLinks links={settings.social_links} tone="on-dark" className="mt-4" />
+                </div>
+              )}
             </div>
           </div>
         </section>
-        <div className="container-wide absolute inset-x-0 bottom-0 z-20 translate-y-1/2">
+        <div className="container-wide relative z-20 pb-14 lg:absolute lg:inset-x-0 lg:bottom-0 lg:translate-y-1/2 lg:pb-0">
           <SearchForm propertyTypes={propertyTypes} />
         </div>
       </div>
 
-      <section className="pt-40 pb-20 md:pt-44 md:pb-28">
+      <section className="pt-16 pb-20 lg:pt-44 lg:pb-28">
         <div className="container-wide">
           <div className="grid gap-8 border-b border-sand pb-12 md:grid-cols-3 md:gap-12">
             {[

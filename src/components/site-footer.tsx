@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import Logo from "@/components/logo";
 import CopyrightYear from "@/components/copyright-year";
+import SocialLinks from "@/components/social-links";
 import type { SiteSettings } from "@/lib/types";
 
 export default function SiteFooter({ settings }: { settings: SiteSettings }) {
@@ -11,28 +12,7 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
         <div>
           <Logo brandName={settings.brand_name} light />
           <p className="mt-6 max-w-sm text-sm leading-7 text-white/65">{settings.brand_tagline}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {settings.facebook_url && (
-              <a
-                href={settings.facebook_url}
-                target="_blank"
-                rel="noreferrer"
-                className="border border-white/20 px-4 py-2 text-[0.65rem] font-bold tracking-[0.12em] text-white/70 uppercase hover:border-gold-light hover:text-gold-light"
-              >
-                Facebook
-              </a>
-            )}
-            {settings.instagram_url && (
-              <a
-                href={settings.instagram_url}
-                target="_blank"
-                rel="noreferrer"
-                className="border border-white/20 px-4 py-2 text-[0.65rem] font-bold tracking-[0.12em] text-white/70 uppercase hover:border-gold-light hover:text-gold-light"
-              >
-                Instagram
-              </a>
-            )}
-          </div>
+          <SocialLinks links={settings.social_links} tone="on-dark" className="mt-6" />
         </div>
         <div>
           <p className="text-[0.65rem] font-bold tracking-[0.18em] text-gold-light uppercase">Explore</p>

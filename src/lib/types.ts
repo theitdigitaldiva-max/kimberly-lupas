@@ -1,3 +1,5 @@
+import type { SocialLink } from '@/lib/social'
+
 export type AdminRole = 'super_admin' | 'admin'
 
 export interface AdminUser {
@@ -141,8 +143,7 @@ export interface SiteSettings {
   contact_phone: string
   office_address: string
   office_hours: string
-  facebook_url: string
-  instagram_url: string
+  social_links: SocialLink[]
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -170,6 +171,5 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   contact_phone: '+639454813678',
   office_address: 'Realty ONE Group Upgrade',
   office_hours: 'Monday–Saturday, 9:00 AM–6:00 PM',
-  facebook_url: '',
-  instagram_url: '',
+  social_links: [],
 }

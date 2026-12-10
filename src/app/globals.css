@@ -103,9 +103,15 @@ button:not(:disabled),
   line-height: 0.98;
 }
 
+.hero-title {
+  font-family: var(--font-manrope), Arial, Helvetica, sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
 .btn-primary,
-.btn-outline,
-.btn-light {
+.btn-outline {
   display: inline-flex;
   min-height: 3.25rem;
   align-items: center;
@@ -144,22 +150,8 @@ button:not(:disabled),
   color: white;
 }
 
-.btn-light {
-  border-color: rgb(255 255 255 / 45%);
-  background: rgb(255 255 255 / 8%);
-  color: white;
-  backdrop-filter: blur(8px);
-}
-
-.btn-light:hover:not(:disabled) {
-  border-color: white;
-  background: white;
-  color: var(--navy);
-}
-
 .btn-primary:disabled,
-.btn-outline:disabled,
-.btn-light:disabled {
+.btn-outline:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }

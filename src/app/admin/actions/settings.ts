@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { detectImageSignature } from "@/lib/image-signature";
+import { SOCIAL_PLATFORM_LABELS, SOCIAL_PLATFORMS } from "@/lib/social";
 import { requireAdmin } from "@/lib/supabase/auth";
 import type { SiteSettings } from "@/lib/types";
 
@@ -48,12 +49,49 @@ const settingsSchema = z.object({
   contact_phone: z.string().trim().max(40),
   office_address: z.string().trim().max(300),
   office_hours: z.string().trim().max(200),
-  facebook_url: z.string().trim().max(2048).refine(optionalHttpUrl, "Enter a complete Facebook URL starting with https:// or http://."),
-  instagram_url: z.string().trim().max(2048).refine(optionalHttpUrl, "Enter a complete Instagram URL starting with https:// or http://."),
-}) satisfies z.ZodType<SiteSettings>;
+})
+
+const socialLinkSchema = z.object({
+  platform: z.enum(SOCIAL_PLATFORMS),
+  url: z.string().trim().min(1, "Enter the full link, or remove the empty row.").max(2048).refine(
+    optionalHttpUrl,
+    "Use a complete link starting with https:// or http://.",
+  ),
+})
+
+const socialLinksSchema = z
+  .array(socialLinkSchema)
+  .max(10, "Add up to 10 social links.")
+  .superRefine((links, ctx) => {
+    const seen = new Set<string>();
+    for (const link of links) {
+      if (seen.has(link.platform)) {
+        ctx.addIssue({ code: "custom", message: `${SOCIAL_PLATFORM_LABELS[link.platform]} is listed twice.` });
+      }
+      seen.add(link.platform);
+    }
+  });
 
 function text(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
+}
+
+function readSocialLinks(formData: FormData) {
+  const raw = text(formData, "social_links");
+  let value: unknown = [];
+  try {
+    value = raw ? JSON.parse(raw) : [];
+  } catch {
+    value = [];
+  }
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => (item && typeof item === "object" ? item as Record<string, unknown> : {}))
+    .map((item) => ({
+      platform: typeof item.platform === "string" ? item.platform : "",
+      url: typeof item.url === "string" ? item.url.trim() : "",
+    }))
+    .filter((link) => link.url.length > 0);
 }
 
 function storageObjectPath(path: string) {
@@ -106,15 +144,20 @@ export async function saveSiteSettings(
     contact_phone: text(formData, "contact_phone"),
     office_address: text(formData, "office_address"),
     office_hours: text(formData, "office_hours"),
-    facebook_url: text(formData, "facebook_url"),
-    instagram_url: text(formData, "instagram_url"),
   });
 
-  if (!parsed.success) {
+  const socialLinks = socialLinksSchema.safeParse(readSocialLinks(formData));
+
+  if (!parsed.success || !socialLinks.success) {
     const fieldErrors: Record<string, string> = {};
-    for (const issue of parsed.error.issues) {
-      const field = String(issue.path[0]);
-      if (!fieldErrors[field]) fieldErrors[field] = issue.message;
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const field = String(issue.path[0]);
+        if (!fieldErrors[field]) fieldErrors[field] = issue.message;
+      }
+    }
+    if (!socialLinks.success) {
+      fieldErrors.social_links = socialLinks.error.issues[0]?.message ?? "Check the social links.";
     }
     return { status: "error", message: "Please check the highlighted fields.", fieldErrors };
   }
@@ -177,7 +220,11 @@ export async function saveSiteSettings(
     brokerageLogoPath = uploadedPath;
   }
 
-  const settingsToSave = { ...parsed.data, brokerage_logo_path: brokerageLogoPath };
+  const settingsToSave: SiteSettings = {
+    ...parsed.data,
+    social_links: socialLinks.data,
+    brokerage_logo_path: brokerageLogoPath,
+  };
   const { error } = await supabase.from("site_settings").upsert({
     id: true,
     content: settingsToSave,

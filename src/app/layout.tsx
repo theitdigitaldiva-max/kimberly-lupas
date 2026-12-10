@@ -14,7 +14,7 @@ const display = localFont({
 const manrope = localFont({
   src: "../../public/fonts/manrope-latin.woff2",
   variable: "--font-manrope",
-  weight: "400 700",
+  weight: "200 800",
   style: "normal",
   display: "swap",
 });

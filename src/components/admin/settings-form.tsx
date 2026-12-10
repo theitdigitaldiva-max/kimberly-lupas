@@ -2,11 +2,22 @@
 
 import Image from "next/image";
 import { useActionState, useState } from "react";
-import { CheckCircle2, ImagePlus, LoaderCircle, Save } from "lucide-react";
+import { CheckCircle2, ImagePlus, LoaderCircle, Plus, Save, Trash2 } from "lucide-react";
 import { saveSiteSettings, type SettingsFormState } from "@/app/admin/actions/settings";
+import SocialLinks from "@/components/social-links";
+import {
+  SOCIAL_PLATFORMS,
+  SOCIAL_PLATFORM_LABELS,
+  type SocialLink,
+  type SocialPlatform,
+} from "@/lib/social";
 import type { SiteSettings } from "@/lib/types";
 
 const initialState: SettingsFormState = { status: "idle", message: "" };
+
+function nextAvailablePlatform(current: SocialLink[]): SocialPlatform {
+  return SOCIAL_PLATFORMS.find((platform) => !current.some((link) => link.platform === platform)) ?? SOCIAL_PLATFORMS[0]
+}
 
 export default function SettingsForm({
   settings,
@@ -17,10 +28,15 @@ export default function SettingsForm({
 }) {
   const [state, formAction, pending] = useActionState(saveSiteSettings, initialState);
   const [badgeEnabled, setBadgeEnabled] = useState(settings.show_brokerage_badge);
+  const [links, setLinks] = useState<SocialLink[]>(settings.social_links);
   const [removeLogo, setRemoveLogo] = useState(false);
   const [selectedLogoUrl, setSelectedLogoUrl] = useState<string | null>(null);
   const error = (field: keyof SiteSettings | "brokerage_logo") => state.fieldErrors?.[field];
   const previewLogoUrl = removeLogo ? "" : selectedLogoUrl ?? brokerageLogoUrl;
+
+  function updateLink(index: number, patch: Partial<SocialLink>) {
+    setLinks((current) => current.map((link, i) => (i === index ? { ...link, ...patch } : link)));
+  }
 
   return (
     <form action={formAction} className="space-y-7">
@@ -207,7 +223,7 @@ export default function SettingsForm({
 
       <section className="surface-card p-6 md:p-8">
         <h2 className="font-serif text-2xl text-navy">Contact & office</h2>
-        <p className="mt-1 text-xs text-muted">Contact fields may be left blank if you prefer inquiries through the website form only.</p>
+        <p className="mt-1 text-xs text-muted">The phone number and location also appear under the homepage heading. Leave a field blank to hide it.</p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="md:col-span-2">
             <label htmlFor="contact_heading" className="label">Contact page heading</label>
@@ -230,7 +246,7 @@ export default function SettingsForm({
             {error("contact_phone") && <p className="field-error">{error("contact_phone")}</p>}
           </div>
           <div>
-            <label htmlFor="office_address" className="label">Office address</label>
+            <label htmlFor="office_address" className="label">Location / office address</label>
             <input id="office_address" name="office_address" maxLength={300} defaultValue={settings.office_address} className="field" placeholder="By appointment" aria-invalid={Boolean(error("office_address"))} />
             {error("office_address") && <p className="field-error">{error("office_address")}</p>}
           </div>
@@ -244,18 +260,72 @@ export default function SettingsForm({
 
       <section className="surface-card p-6 md:p-8">
         <h2 className="font-serif text-2xl text-navy">Social links</h2>
-        <p className="mt-1 text-xs text-muted">Optional. Only complete http:// or https:// links are accepted.</p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <div>
-            <label htmlFor="facebook_url" className="label">Facebook URL</label>
-            <input id="facebook_url" name="facebook_url" type="url" maxLength={2048} defaultValue={settings.facebook_url} className="field" placeholder="https://facebook.com/your-page" aria-invalid={Boolean(error("facebook_url"))} />
-            {error("facebook_url") && <p className="field-error">{error("facebook_url")}</p>}
-          </div>
-          <div>
-            <label htmlFor="instagram_url" className="label">Instagram URL</label>
-            <input id="instagram_url" name="instagram_url" type="url" maxLength={2048} defaultValue={settings.instagram_url} className="field" placeholder="https://instagram.com/your-profile" aria-invalid={Boolean(error("instagram_url"))} />
-            {error("instagram_url") && <p className="field-error">{error("instagram_url")}</p>}
-          </div>
+        <p className="mt-1 text-xs text-muted">
+          Each saved link appears as an icon on the homepage and in the footer. Only complete http:// or https:// links are accepted.
+        </p>
+        <input type="hidden" name="social_links" value={JSON.stringify(links)} />
+        <div className="mt-6 space-y-5">
+          {links.length === 0 && (
+            <p className="border border-dashed border-sand bg-ivory px-4 py-5 text-xs text-muted">
+              No social profiles yet. Add Facebook, Instagram, TikTok, or WhatsApp to show their icons under “Find me on”.
+            </p>
+          )}
+          {links.map((link, index) => (
+            <div key={index} className="grid items-end gap-3 md:grid-cols-[12rem_1fr_auto]">
+              <div>
+                <label htmlFor={`social-platform-${index}`} className="label">Platform</label>
+                <select
+                  id={`social-platform-${index}`}
+                  value={link.platform}
+                  onChange={(event) => updateLink(index, { platform: event.target.value as SocialLink["platform"] })}
+                  className="field"
+                >
+                  {SOCIAL_PLATFORMS.map((platform) => (
+                    <option key={platform} value={platform} disabled={links.some((other, i) => i !== index && other.platform === platform)}>
+                      {SOCIAL_PLATFORM_LABELS[platform]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor={`social-url-${index}`} className="label">Profile link</label>
+                <input
+                  id={`social-url-${index}`}
+                  type="url"
+                  value={link.url}
+                  maxLength={2048}
+                  onChange={(event) => updateLink(index, { url: event.target.value })}
+                  className="field"
+                  placeholder={`https://${link.platform === "x" ? "x" : link.platform}.com/your-profile`}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setLinks((current) => current.filter((_, i) => i !== index))}
+                className="grid h-[3.15rem] w-[3.15rem] place-items-center border border-sand text-muted hover:border-[#e4b7b0] hover:text-[#8b3129]"
+                aria-label={`Remove the ${SOCIAL_PLATFORM_LABELS[link.platform]} link`}
+              >
+                <Trash2 className="size-4" />
+              </button>
+            </div>
+          ))}
+          {error("social_links") && <p className="field-error">{error("social_links")}</p>}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-6">
+          <button
+            type="button"
+            onClick={() => setLinks((current) => [...current, { platform: nextAvailablePlatform(current), url: "" }])}
+            disabled={links.length >= 10}
+            className="btn-outline !min-h-[2.75rem] px-5 text-[0.65rem]"
+          >
+            <Plus className="size-4" /> Add social link
+          </button>
+          {links.some((link) => link.url.trim()) && (
+            <div className="flex items-center gap-3">
+              <span className="text-[0.6rem] font-bold tracking-[0.16em] text-muted uppercase">Preview</span>
+              <SocialLinks links={links.filter((link) => link.url.trim())} tone="on-light" />
+            </div>
+          )}
         </div>
       </section>
 
