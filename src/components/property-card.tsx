@@ -42,7 +42,7 @@ export default function PropertyCard({ property }: { property: PropertyWithImage
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[0.62rem] font-bold tracking-[0.16em] text-gold uppercase">
-              {propertyTypeLabel(property.property_type)}
+              {propertyTypeLabel(property.property_type, property.property_type_label)}
             </p>
             <h3 className="mt-2 font-serif text-[1.7rem] leading-tight font-medium text-navy">
               <Link href={`/properties/${property.slug}`} className="hover:text-gold">

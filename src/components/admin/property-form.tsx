@@ -1,12 +1,12 @@
 "use client";
 
-import { useActionState, useCallback, useEffect, useRef, useState } from "react";
+import { useActionState, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Film, ImagePlus, LoaderCircle, RotateCcw, Save, Upload, X } from "lucide-react";
 import type { PropertyFormState } from "@/app/admin/actions/properties";
-import { formatIntegerInput } from "@/lib/format";
+import { formatIntegerInput, titleCase } from "@/lib/format";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
-import { PROPERTY_STATUSES, PROPERTY_TYPES, type PropertyWithImages } from "@/lib/types";
+import { PROPERTY_STATUSES, type PropertyTypeOption, type PropertyWithImages } from "@/lib/types";
 
 const initialState: PropertyFormState = { status: "idle", message: "" };
 const MAX_IMAGE_SIZE = 4 * 1024 * 1024;
@@ -65,10 +65,20 @@ function safeFileName(name: string, extension: string) {
 export default function PropertyForm({
   property,
   action,
+  propertyTypes,
 }: {
   property?: PropertyWithImages;
   action: Action;
+  propertyTypes: PropertyTypeOption[];
 }) {
+  const typeOptions = useMemo(() => {
+    if (!property) return propertyTypes;
+    if (propertyTypes.some((type) => type.value === property.property_type)) return propertyTypes;
+    return [
+      ...propertyTypes,
+      { value: property.property_type, label: property.property_type_label || titleCase(property.property_type) },
+    ].sort((a, b) => a.label.localeCompare(b.label));
+  }, [property, propertyTypes]);
   const [price, setPrice] = useState(property ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(property.price) : "");
   const [selectedImages, setSelectedImages] = useState<MediaFile[]>([]);
   const [selectedVideos, setSelectedVideos] = useState<MediaFile[]>([]);
@@ -276,8 +286,8 @@ export default function PropertyForm({
           </div>
           <div>
             <label htmlFor="property-type" className="label">Property type</label>
-            <select id="property-type" name="property_type" required defaultValue={property?.property_type ?? "house"} className="field">
-              {PROPERTY_TYPES.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
+            <select id="property-type" name="property_type" required defaultValue={property?.property_type ?? typeOptions[0]?.value ?? ""} className="field">
+              {typeOptions.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
             </select>
             {error("property_type") && <p className="field-error">{error("property_type")}</p>}
           </div>

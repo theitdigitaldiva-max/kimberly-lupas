@@ -4,7 +4,7 @@ import { House, RotateCcw } from "lucide-react";
 import PropertyCard from "@/components/property-card";
 import SearchForm, { type SearchValues } from "@/components/search-form";
 import SiteShell from "@/components/site-shell";
-import { getPublicProperties, type PropertyFilters } from "@/lib/data";
+import { getPublicProperties, getPropertyTypes, type PropertyFilters } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
@@ -43,15 +43,14 @@ export default async function PropertiesPage({ searchParams }: { searchParams: P
     maxPrice: numberParam(values.maxPrice),
     beds: numberParam(values.beds),
   };
-  const properties = await getPublicProperties(filters);
+  const [properties, propertyTypes] = await Promise.all([getPublicProperties(filters), getPropertyTypes()]);
   const hasFilters = Object.values(filters).some((value) => value !== undefined && value !== "");
 
   const chips = [
     { label: "All properties", params: {} },
     { label: "For sale", params: { status: "for-sale" } },
     { label: "For rent", params: { status: "for-rent" } },
-    { label: "Houses", params: { type: "house" } },
-    { label: "Condominiums", params: { type: "condominium" } },
+    ...propertyTypes.slice(0, 4).map((type) => ({ label: type.label, params: { type: type.value } })),
   ];
 
   return (
@@ -66,7 +65,7 @@ export default async function PropertiesPage({ searchParams }: { searchParams: P
         </div>
       </section>
       <section className="container-wide relative z-10 -mt-9">
-        <SearchForm initialValues={values} compact />
+        <SearchForm initialValues={values} compact propertyTypes={propertyTypes} />
       </section>
       <section className="container-wide py-14 md:py-20">
         <div className="flex flex-col gap-7 border-b border-sand pb-8">

@@ -13,8 +13,17 @@ export function formatNumber(value: number | null, suffix = "") {
   return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(value)}${suffix}`;
 }
 
-export function propertyTypeLabel(type: PropertyType) {
-  return type.charAt(0).toUpperCase() + type.slice(1);
+export function titleCase(value: string) {
+  return value
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+export function propertyTypeLabel(type: PropertyType, label?: string | null) {
+  const storedLabel = label?.trim();
+  return storedLabel || titleCase(type);
 }
 
 export function propertyStatusLabel(status: PropertyStatus) {

@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { formatIntegerInput } from "@/lib/format";
-import { PROPERTY_STATUSES, PROPERTY_TYPES } from "@/lib/types";
+import { PROPERTY_STATUSES, type PropertyTypeOption } from "@/lib/types";
 
 export type SearchValues = {
   q?: string;
@@ -17,9 +17,11 @@ export type SearchValues = {
 export default function SearchForm({
   initialValues = {},
   compact = false,
+  propertyTypes,
 }: {
   initialValues?: SearchValues;
   compact?: boolean;
+  propertyTypes: PropertyTypeOption[];
 }) {
   const [minPrice, setMinPrice] = useState(initialValues.minPrice ?? "");
   const [maxPrice, setMaxPrice] = useState(initialValues.maxPrice ?? "");
@@ -39,7 +41,7 @@ export default function SearchForm({
         <label htmlFor={`${prefix}type`} className="label">Property type</label>
         <select id={`${prefix}type`} name="type" defaultValue={initialValues.type} className="field">
           <option value="">All types</option>
-          {PROPERTY_TYPES.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
+          {propertyTypes.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
         </select>
       </div>
       <div className="lg:basis-36">

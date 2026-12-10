@@ -6,7 +6,7 @@ import PropertyCard from "@/components/property-card";
 import RecoveryRedirect from "@/components/recovery-redirect";
 import SearchForm from "@/components/search-form";
 import SiteShell from "@/components/site-shell";
-import { getFeaturedProperties, getSiteSettings } from "@/lib/data";
+import { getFeaturedProperties, getPropertyTypes, getSiteSettings } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,11 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [settings, featured] = await Promise.all([getSiteSettings(), getFeaturedProperties(3)]);
+  const [settings, featured, propertyTypes] = await Promise.all([
+    getSiteSettings(),
+    getFeaturedProperties(3),
+    getPropertyTypes(),
+  ]);
   const aboutIntro = settings.about_text.split(/\n{2,}/)[0] ?? settings.about_text;
 
   const collections = [
@@ -78,7 +82,7 @@ export default async function HomePage() {
           </div>
         </section>
         <div className="container-wide absolute inset-x-0 bottom-0 z-20 translate-y-1/2">
-          <SearchForm />
+          <SearchForm propertyTypes={propertyTypes} />
         </div>
       </div>
 

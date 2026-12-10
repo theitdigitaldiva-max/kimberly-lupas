@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ImagePlus } from "lucide-react";
 import PropertyForm from "@/components/admin/property-form";
 import { saveProperty } from "@/app/admin/actions/properties";
-import { getAdminProperty } from "@/lib/data";
+import { getAdminProperty, getPropertyTypes } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Edit property", robots: { index: false, follow: false } };
 
@@ -16,7 +16,7 @@ export default async function EditPropertyPage({
   searchParams: Promise<{ saved?: string }>;
 }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
-  const property = await getAdminProperty(id);
+  const [property, propertyTypes] = await Promise.all([getAdminProperty(id), getPropertyTypes()]);
   if (!property) notFound();
 
   return (
@@ -30,7 +30,7 @@ export default async function EditPropertyPage({
         </div>
         <Link href={`/admin/properties/${property.id}/images`} className="btn-outline self-start sm:self-auto"><ImagePlus className="size-4" /> Manage media</Link>
       </div>
-      <div className="mt-9"><PropertyForm property={property} action={saveProperty} /></div>
+      <div className="mt-9"><PropertyForm property={property} action={saveProperty} propertyTypes={propertyTypes} /></div>
     </div>
   );
 }

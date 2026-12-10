@@ -35,7 +35,7 @@ export default async function PropertyDetailPage({ params }: Props) {
     { icon: Bath, label: "Bathrooms", value: property.bathrooms === null ? "—" : property.bathrooms },
     { icon: Maximize, label: "Floor area", value: property.floor_area === null ? "—" : `${formatNumber(property.floor_area)} m²` },
     { icon: LandPlot, label: "Lot area", value: property.lot_area === null ? "—" : `${formatNumber(property.lot_area)} m²` },
-    { icon: Building2, label: "Property type", value: propertyTypeLabel(property.property_type) },
+    { icon: Building2, label: "Property type", value: propertyTypeLabel(property.property_type, property.property_type_label) },
   ];
 
   return (
@@ -49,7 +49,7 @@ export default async function PropertyDetailPage({ params }: Props) {
             <div className="flex flex-wrap items-center gap-3">
               <span className="status-pill bg-navy text-white">{propertyStatusLabel(property.status)}</span>
               <span className="text-[0.65rem] font-bold tracking-[0.15em] text-gold uppercase">
-                {propertyTypeLabel(property.property_type)}
+                {propertyTypeLabel(property.property_type, property.property_type_label)}
               </span>
             </div>
             <h1 className="display-title mt-5 max-w-4xl text-balance text-[3.2rem] text-navy md:text-[5rem]">{property.title}</h1>

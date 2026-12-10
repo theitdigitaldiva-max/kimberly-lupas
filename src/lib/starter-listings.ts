@@ -1,7 +1,8 @@
 import listings from "./starter-listings.json";
+import { DEFAULT_PROPERTY_TYPES } from "./types";
 import type { Property, PropertyImageWithUrl, PropertyStatus, PropertyType, PropertyWithImages } from "./types";
 
-type StarterListing = Omit<Property, "created_by" | "created_at" | "updated_at" | "archived_at"> & {
+type StarterListing = Omit<Property, "created_by" | "created_at" | "updated_at" | "archived_at" | "property_type_label"> & {
   images: Array<{
     id: string;
     file: string;
@@ -12,12 +13,14 @@ type StarterListing = Omit<Property, "created_by" | "created_at" | "updated_at" 
 };
 
 const createdAt = "2026-11-27T00:00:00.000Z";
+const starterTypeLabels = new Map(DEFAULT_PROPERTY_TYPES.map((type) => [type.value, type.label]));
 
 export const STARTER_PROPERTIES: PropertyWithImages[] = (
   listings as unknown as StarterListing[]
 ).map(({ images, ...property }) => ({
   ...property,
   property_type: property.property_type as PropertyType,
+  property_type_label: starterTypeLabels.get(property.property_type) ?? property.property_type,
   status: property.status as PropertyStatus,
   created_by: null,
   archived_at: null,

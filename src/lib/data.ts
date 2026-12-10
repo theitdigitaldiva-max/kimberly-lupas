@@ -5,6 +5,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { requireAdmin, requireSuperAdmin } from "@/lib/supabase/auth";
 import { STARTER_PROPERTIES } from "@/lib/starter-listings";
 import {
+  DEFAULT_PROPERTY_TYPES,
   DEFAULT_SITE_SETTINGS,
   type AdminUser,
   type Inquiry,
@@ -12,6 +13,8 @@ import {
   type Property,
   type PropertyImage,
   type PropertyImageWithUrl,
+  type PropertyTypeOption,
+  type PropertyTypeRecord,
   type PropertyVideo,
   type PropertyVideoWithUrl,
   type PropertyWithImages,
@@ -30,6 +33,37 @@ export type PropertyFilters = {
 type InquiryWithProperty = Inquiry & {
   property: { title: string; slug: string } | null;
 };
+
+const PROPERTY_SELECT = "*, property_type_info:property_types(label)";
+
+type PropertyRow = Property & {
+  property_type_info?: { label: string } | null;
+};
+
+function normalizePropertyRow(row: PropertyRow): Property {
+  const { property_type_info, ...property } = row;
+  return { ...property, property_type_label: property_type_info?.label ?? null };
+}
+
+type PropertyQueryResult = PromiseLike<{ data: unknown; error: { message: string } | null }>;
+
+async function queryPropertyRows(supabase: SupabaseClient, build: (select: string) => PropertyQueryResult): Promise<PropertyRow[]> {
+  const preferred = await build(PROPERTY_SELECT);
+  if (!preferred.error) return (preferred.data ?? []) as unknown as PropertyRow[];
+
+  const fallback = await build("*");
+  if (fallback.error) throw new Error(`Unable to load properties: ${fallback.error.message}`);
+  return (fallback.data ?? []) as unknown as PropertyRow[];
+}
+
+async function queryPropertyRow(supabase: SupabaseClient, build: (select: string) => PropertyQueryResult): Promise<PropertyRow | null> {
+  const preferred = await build(PROPERTY_SELECT);
+  if (!preferred.error) return (preferred.data ?? null) as PropertyRow | null;
+
+  const fallback = await build("*");
+  if (fallback.error) throw new Error(`Unable to load the property: ${fallback.error.message}`);
+  return (fallback.data ?? null) as PropertyRow | null;
+}
 
 function canPreviewStarterProperties() {
   return process.env.NODE_ENV === "development" || process.env.STARTER_LISTINGS_PREVIEW === "true";
@@ -52,11 +86,13 @@ function filterStarterProperties(filters: PropertyFilters): PropertyWithImages[]
 
 async function attachSignedImages(
   supabase: SupabaseClient,
-  properties: Property[],
+  rows: PropertyRow[],
   includeUnsigned = false,
   includeVideos = false,
 ): Promise<PropertyWithImages[]> {
-  if (properties.length === 0) return [];
+  if (rows.length === 0) return [];
+
+  const properties = rows.map(normalizePropertyRow);
 
   const propertyIds = properties.map((property) => property.id);
   let imageQuery = supabase
@@ -140,30 +176,86 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   return { ...DEFAULT_SITE_SETTINGS, ...(data.content as Partial<SiteSettings>) };
 });
 
+export const getPropertyTypes = cache(
+  async (includeArchived = false): Promise<PropertyTypeOption[]> => {
+    if (!isSupabaseConfigured()) return DEFAULT_PROPERTY_TYPES;
+
+    const supabase = await createServerSupabaseClient();
+    let query = supabase
+      .from("property_types")
+      .select("slug, label")
+      .order("label", { ascending: true });
+
+    if (!includeArchived) query = query.is("archived_at", null);
+
+    const { data, error } = await query;
+    if (error) return DEFAULT_PROPERTY_TYPES;
+
+    const rows = (data ?? []) as unknown as Array<{ slug: string; label: string }>;
+    return rows
+      .filter((row) => typeof row.slug === "string" && typeof row.label === "string")
+      .map((row) => ({ value: row.slug, label: row.label }));
+  },
+);
+
+export async function getPropertyTypesWithUsage(): Promise<PropertyTypeRecord[]> {
+  const { supabase } = await requireAdmin();
+  const [typesResult, propertyRows] = await Promise.all([
+    supabase
+      .from("property_types")
+      .select("id, slug, label, archived_at")
+      .order("label", { ascending: true }),
+    queryPropertyRows(supabase, (select) => supabase.from("properties").select(select)),
+  ]);
+
+  if (typesResult.error) throw new Error(`Unable to load property types: ${typesResult.error.message}`);
+
+  const typeRows = (typesResult.data ?? []) as unknown as Array<{
+    id: string;
+    slug: string;
+    label: string;
+    archived_at: string | null;
+  }>;
+  const usage = new Map<string, number>();
+  for (const property of propertyRows) {
+    if (typeof property.property_type !== "string") continue;
+    usage.set(property.property_type, (usage.get(property.property_type) ?? 0) + 1);
+  }
+
+  return typeRows.map((row) => ({
+    id: row.id,
+    value: row.slug,
+    label: row.label,
+    archived_at: row.archived_at,
+    property_count: usage.get(row.slug) ?? 0,
+  }));
+}
+
 export async function getPublicProperties(filters: PropertyFilters = {}): Promise<PropertyWithImages[]> {
   if (!isSupabaseConfigured()) {
     return canPreviewStarterProperties() ? filterStarterProperties(filters) : [];
   }
 
   const supabase = await createServerSupabaseClient();
-  let query = supabase.from("properties").select("*").eq("published", true).is("archived_at", null);
+  const rows = await queryPropertyRows(supabase, (select) => {
+    let query = supabase.from("properties").select(select).eq("published", true).is("archived_at", null);
 
-  if (filters.q?.trim()) {
-    const value = filters.q.trim().replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-    query = query.or(`title.ilike."%${value}%",location.ilike."%${value}%",address.ilike."%${value}%"`);
-  }
-  if (filters.type) query = query.eq("property_type", filters.type);
-  if (filters.status) query = query.eq("status", filters.status);
-  if (filters.minPrice !== undefined) query = query.gte("price", filters.minPrice);
-  if (filters.maxPrice !== undefined) query = query.lte("price", filters.maxPrice);
-  if (filters.beds !== undefined) query = query.gte("bedrooms", filters.beds);
+    if (filters.q?.trim()) {
+      const value = filters.q.trim().replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      query = query.or(`title.ilike."%${value}%",location.ilike."%${value}%",address.ilike."%${value}%"`);
+    }
+    if (filters.type) query = query.eq("property_type", filters.type);
+    if (filters.status) query = query.eq("status", filters.status);
+    if (filters.minPrice !== undefined) query = query.gte("price", filters.minPrice);
+    if (filters.maxPrice !== undefined) query = query.lte("price", filters.maxPrice);
+    if (filters.beds !== undefined) query = query.gte("bedrooms", filters.beds);
 
-  const { data, error } = await query
-    .order("featured", { ascending: false })
-    .order("created_at", { ascending: false });
+    return query
+      .order("featured", { ascending: false })
+      .order("created_at", { ascending: false });
+  });
 
-  if (error) throw new Error(`Unable to load properties: ${error.message}`);
-  return attachSignedImages(supabase, (data ?? []) as Property[]);
+  return attachSignedImages(supabase, rows);
 }
 
 export async function getFeaturedProperties(limit = 3) {
@@ -179,18 +271,19 @@ export async function getPropertyBySlug(slug: string) {
   }
 
   const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase
-    .from("properties")
-    .select("*")
-    .eq("slug", slug)
-    .eq("published", true)
-    .is("archived_at", null)
-    .maybeSingle();
+  const data = await queryPropertyRow(supabase, (select) =>
+    supabase
+      .from("properties")
+      .select(select)
+      .eq("slug", slug)
+      .eq("published", true)
+      .is("archived_at", null)
+      .maybeSingle(),
+  );
 
-  if (error) throw new Error(`Unable to load this property: ${error.message}`);
   if (!data) return null;
 
-  const [property] = await attachSignedImages(supabase, [data as Property], false, true);
+  const [property] = await attachSignedImages(supabase, [data], false, true);
   return property;
 }
 
@@ -204,23 +297,21 @@ export async function getRelatedProperties(property: PropertyWithImages, limit =
 
 export async function getAdminProperties() {
   const { supabase } = await requireAdmin();
-  const { data, error } = await supabase
-    .from("properties")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) throw new Error(`Unable to load listings: ${error.message}`);
-  return attachSignedImages(supabase, (data ?? []) as Property[], true);
+  const rows = await queryPropertyRows(supabase, (select) =>
+    supabase.from("properties").select(select).order("created_at", { ascending: false }),
+  );
+  return attachSignedImages(supabase, rows, true);
 }
 
 export async function getAdminProperty(id: string) {
   const { supabase } = await requireAdmin();
-  const { data, error } = await supabase.from("properties").select("*").eq("id", id).maybeSingle();
+  const data = await queryPropertyRow(supabase, (select) =>
+    supabase.from("properties").select(select).eq("id", id).maybeSingle(),
+  );
 
-  if (error) throw new Error(`Unable to load this listing: ${error.message}`);
   if (!data) return null;
 
-  const [property] = await attachSignedImages(supabase, [data as Property], true, true);
+  const [property] = await attachSignedImages(supabase, [data], true, true);
   return property;
 }
 

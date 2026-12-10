@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, ExternalLink, LayoutDashboard, LogOut, Mail, Settings2, UserCog } from "lucide-react";
+import { Building2, ExternalLink, LayoutDashboard, LogOut, Mail, Settings2, Tags, UserCog } from "lucide-react";
 import Logo from "@/components/logo";
 import { logout } from "@/app/admin/login/actions";
 import type { AdminRole } from "@/lib/types";
@@ -10,6 +10,7 @@ import type { AdminRole } from "@/lib/types";
 const links = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/admin/properties", label: "Properties", icon: Building2 },
+  { href: "/admin/property-types", label: "Property types", icon: Tags },
   { href: "/admin/inquiries", label: "Inquiries", icon: Mail },
   { href: "/admin/settings", label: "Website content", icon: Settings2 },
 ];

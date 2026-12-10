@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Archive, Eye, EyeOff, House, ImagePlus, PencilLine, Plus } from "lucide-react";
+import { Archive, Eye, EyeOff, House, ImagePlus, PencilLine, Plus, Tags } from "lucide-react";
 import PropertyArchiveButton from "@/components/admin/property-archive-button";
 import { togglePublished } from "@/app/admin/actions/properties";
 import { getAdminProperties } from "@/lib/data";
@@ -28,7 +28,10 @@ export default async function AdminPropertiesPage({
           <h1 className="display-title mt-5 text-[3rem] text-navy md:text-[4rem]">Properties.</h1>
           <p className="mt-4 text-sm text-muted">Create listings, manage details, and control what appears publicly.</p>
         </div>
-        <Link href="/admin/properties/new" className="btn-primary self-start sm:self-auto"><Plus className="size-4" /> Add property</Link>
+        <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+          <Link href="/admin/property-types" className="btn-outline"><Tags className="size-4" /> Property types</Link>
+          <Link href="/admin/properties/new" className="btn-primary"><Plus className="size-4" /> Add property</Link>
+        </div>
       </div>
 
       <div className="mt-8 flex flex-wrap gap-3" aria-label="Property collections">

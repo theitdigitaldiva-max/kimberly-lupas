@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { slugify } from "@/lib/format";
+import { getPropertyTypes } from "@/lib/data";
 import { requireAdmin } from "@/lib/supabase/auth";
 
 export type PropertyFormState = {
@@ -12,25 +13,27 @@ export type PropertyFormState = {
   propertyId?: string;
 };
 
-const propertySchema = z.object({
-  id: z.string().uuid().optional(),
-  title: z.string().trim().min(3, "Enter a property title.").max(160),
-  slug: z.string().trim().min(1).max(90).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers, and hyphens only."),
-  description: z.string().trim().min(20, "Add a description of at least 20 characters.").max(10000),
-  location: z.string().trim().min(2, "Enter the location.").max(160),
-  address: z.string().trim().min(3, "Enter the property address.").max(255),
-  property_type: z.enum(["house", "condominium", "apartment", "townhouse", "lot", "commercial"]),
-  status: z.enum(["for-sale", "for-rent", "pending", "sold"]),
-  price: z.number().positive("Enter a price greater than zero.").max(999999999999.99),
-  currency: z.string().trim().length(3, "Use a three-letter currency code.").transform((value) => value.toUpperCase()),
-  bedrooms: z.number().int().min(0).max(100).nullable(),
-  bathrooms: z.number().min(0).max(100).nullable(),
-  floor_area: z.number().min(0).max(100000000).nullable(),
-  lot_area: z.number().min(0).max(100000000).nullable(),
-  amenities: z.array(z.string().trim().min(1).max(100)).max(50),
-  featured: z.boolean(),
-  published: z.boolean(),
-});
+function buildPropertySchema(allowedPropertyTypes: Set<string>) {
+  return z.object({
+    id: z.string().uuid().optional(),
+    title: z.string().trim().min(3, "Enter a property title.").max(160),
+    slug: z.string().trim().min(1).max(90).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers, and hyphens only."),
+    description: z.string().trim().min(20, "Add a description of at least 20 characters.").max(10000),
+    location: z.string().trim().min(2, "Enter the location.").max(160),
+    address: z.string().trim().min(3, "Enter the property address.").max(255),
+    property_type: z.string().trim().refine((value) => allowedPropertyTypes.has(value), "Choose a property type."),
+    status: z.enum(["for-sale", "for-rent", "pending", "sold"]),
+    price: z.number().positive("Enter a price greater than zero.").max(999999999999.99),
+    currency: z.string().trim().length(3, "Use a three-letter currency code.").transform((value) => value.toUpperCase()),
+    bedrooms: z.number().int().min(0).max(100).nullable(),
+    bathrooms: z.number().min(0).max(100).nullable(),
+    floor_area: z.number().min(0).max(100000000).nullable(),
+    lot_area: z.number().min(0).max(100000000).nullable(),
+    amenities: z.array(z.string().trim().min(1).max(100)).max(50),
+    featured: z.boolean(),
+    published: z.boolean(),
+  });
+}
 
 function text(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -49,7 +52,24 @@ export async function saveProperty(
 ): Promise<PropertyFormState> {
   const { supabase, user } = await requireAdmin();
   const title = text(formData, "title");
-  const parsed = propertySchema.safeParse({
+  const rawId = text(formData, "id");
+  const hasRawId = z.string().uuid().safeParse(rawId).success;
+  const [activeTypes, existingTypeResult] = await Promise.all([
+    getPropertyTypes(),
+    hasRawId
+      ? supabase.from("properties").select("property_type").eq("id", rawId).maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
+  ]);
+
+  if (existingTypeResult.error) {
+    return { status: "error", message: "The property could not be saved. Please try again." };
+  }
+
+  const allowedPropertyTypes = new Set(activeTypes.map((type) => type.value));
+  const existingPropertyType = (existingTypeResult.data as { property_type?: string } | null)?.property_type;
+  if (existingPropertyType) allowedPropertyTypes.add(existingPropertyType);
+
+  const parsed = buildPropertySchema(allowedPropertyTypes).safeParse({
     id: text(formData, "id") || undefined,
     title,
     slug: slugify(text(formData, "slug") || title),

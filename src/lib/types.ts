@@ -8,26 +8,31 @@ export interface AdminUser {
   created_at: string
 }
 
-export type PropertyType =
-  | 'house'
-  | 'condominium'
-  | 'apartment'
-  | 'townhouse'
-  | 'lot'
-  | 'commercial'
+export type PropertyType = string
 
 export type PropertyStatus = 'for-sale' | 'for-rent' | 'pending' | 'sold'
 
 export type InquiryStatus = 'new' | 'contacted' | 'closed'
 
-export const PROPERTY_TYPES = [
-  { value: 'house', label: 'House' },
-  { value: 'condominium', label: 'Condominium' },
+export interface PropertyTypeOption {
+  value: string
+  label: string
+}
+
+export interface PropertyTypeRecord extends PropertyTypeOption {
+  id: string
+  archived_at: string | null
+  property_count?: number
+}
+
+export const DEFAULT_PROPERTY_TYPES: PropertyTypeOption[] = [
   { value: 'apartment', label: 'Apartment' },
-  { value: 'townhouse', label: 'Townhouse' },
-  { value: 'lot', label: 'Lot' },
   { value: 'commercial', label: 'Commercial' },
-] as const satisfies ReadonlyArray<{ value: PropertyType; label: string }>
+  { value: 'condominium', label: 'Condominium' },
+  { value: 'house', label: 'House' },
+  { value: 'lot', label: 'Lot' },
+  { value: 'townhouse', label: 'Townhouse' },
+]
 
 export const PROPERTY_STATUSES = [
   { value: 'for-sale', label: 'For Sale' },
@@ -50,6 +55,7 @@ export interface Property {
   location: string
   address: string
   property_type: PropertyType
+  property_type_label?: string | null
   status: PropertyStatus
   price: number
   currency: string
