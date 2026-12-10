@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Building2, Compass, HeartHandshake, KeyRound } from "lucide-react";
+import { ArrowRight, Building2, Compass, HeartHandshake, KeyRound } from "lucide-react";
 import PropertyCard from "@/components/property-card";
 import RecoveryRedirect from "@/components/recovery-redirect";
 import SearchForm from "@/components/search-form";
@@ -21,30 +21,6 @@ export default async function HomePage() {
     getPropertyTypes(),
   ]);
   const aboutIntro = settings.about_text.split(/\n{2,}/)[0] ?? settings.about_text;
-
-  const collections = [
-    {
-      title: "City sophistication",
-      text: "Refined condominiums and residences with everything within reach.",
-      image: "/images/lounge.jpg",
-      href: "/properties?type=condominium",
-      className: "md:col-span-7 md:row-span-2",
-    },
-    {
-      title: "Space to breathe",
-      text: "Thoughtful homes shaped by light, landscape, and room to live.",
-      image: "/images/garden-house.jpg",
-      href: "/properties?type=house",
-      className: "md:col-span-5",
-    },
-    {
-      title: "Considered interiors",
-      text: "Details that make every day feel a little more extraordinary.",
-      image: "/images/bedroom.jpg",
-      href: "/properties",
-      className: "md:col-span-5",
-    },
-  ];
 
   return (
     <SiteShell>
@@ -106,41 +82,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="pb-24 md:pb-32">
-        <div className="container-wide">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow">Explore your options</p>
-              <h2 className="display-title mt-5 max-w-2xl text-[2.9rem] text-navy md:text-[4.2rem]">
-                A collection for every way of living.
-              </h2>
-            </div>
-            <Link href="/properties" className="btn-outline self-start md:self-auto">
-              Browse all properties <ArrowUpRight className="size-4" />
-            </Link>
-          </div>
-          <div className="mt-12 grid auto-rows-[18rem] gap-5 md:grid-cols-12 md:auto-rows-[16rem]">
-            {collections.map((collection) => (
-              <Link
-                key={collection.title}
-                href={collection.href}
-                className={`image-zoom group relative isolate overflow-hidden ${collection.className}`}
-              >
-                <Image src={collection.image} alt={collection.title} fill sizes="(max-width: 768px) 100vw, 60vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-white">
-                  <div>
-                    <h3 className="font-serif text-3xl font-medium">{collection.title}</h3>
-                    <p className="mt-2 max-w-md text-sm leading-6 text-white/72">{collection.text}</p>
-                  </div>
-                  <ArrowUpRight className="mb-1 size-6 shrink-0 text-gold-light" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="bg-ivory py-24 md:py-32">
         <div className="container-wide">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -149,7 +90,7 @@ export default async function HomePage() {
               <h2 className="display-title mt-5 text-[2.9rem] text-navy md:text-[4.2rem]">Featured properties.</h2>
             </div>
             <Link href="/properties" className="inline-flex items-center gap-2 self-start text-xs font-bold tracking-[0.12em] text-navy uppercase hover:text-gold md:self-auto">
-              Explore the collection <ArrowRight className="size-4" />
+              Browse all properties <ArrowRight className="size-4" />
             </Link>
           </div>
           {featured.length > 0 ? (
