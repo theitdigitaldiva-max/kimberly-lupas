@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -13,7 +14,19 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-export default function SiteHeader({ brandName }: { brandName: string }) {
+type BrokerageBadge = {
+  show: boolean;
+  name: string;
+  logoSrc: string;
+};
+
+export default function SiteHeader({
+  brandName,
+  brokerage,
+}: {
+  brandName: string;
+  brokerage: BrokerageBadge;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -23,7 +36,24 @@ export default function SiteHeader({ brandName }: { brandName: string }) {
         Commercial · Office · Residential Properties
       </div>
       <div className="container-wide flex min-h-[5.25rem] items-center justify-between gap-6">
-        <Logo brandName={brandName} />
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Logo brandName={brandName} />
+          {brokerage.show && brokerage.logoSrc && (
+            <Image
+              src={brokerage.logoSrc}
+              alt={`Powered by ${brokerage.name || "our brokerage"}`}
+              width={236}
+              height={28}
+              unoptimized
+              className="h-4 w-auto max-w-[236px] object-contain sm:h-5"
+            />
+          )}
+          {brokerage.show && !brokerage.logoSrc && brokerage.name && (
+            <p className="text-[0.55rem] font-bold tracking-[0.12em] text-muted uppercase">
+              Powered by {brokerage.name}
+            </p>
+          )}
+        </div>
         <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
           {links.map((link) => {
             const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);

@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/supabase/auth";
+import { detectImageSignature } from "@/lib/image-signature";
 
 const MAX_IMAGE_SIZE = 4 * 1024 * 1024;
 const BUCKET = "property-images";
@@ -27,24 +28,6 @@ type ImageActionResult = { error?: string; success?: boolean };
 
 function text(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
-}
-
-function imageMimeType(bytes: Buffer) {
-  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
-    return { mime: "image/jpeg", extension: "jpg" };
-  }
-  if (
-    bytes.length >= 8 &&
-    bytes[0] === 0x89 &&
-    bytes.toString("ascii", 1, 4) === "PNG" &&
-    bytes.toString("ascii", 4, 8) === "\r\n\u001a\n"
-  ) {
-    return { mime: "image/png", extension: "png" };
-  }
-  if (bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP") {
-    return { mime: "image/webp", extension: "webp" };
-  }
-  return null;
 }
 
 async function revalidateProperty(propertyId: string, slug?: string) {
@@ -74,7 +57,7 @@ export async function uploadPropertyImage(
   }
 
   const bytes = Buffer.from(await file.arrayBuffer());
-  const detected = imageMimeType(bytes);
+  const detected = detectImageSignature(new Uint8Array(bytes));
   if (!detected) {
     return { status: "error", message: "Use a valid JPEG, PNG, or WebP image." };
   }

@@ -45,40 +45,42 @@ export default async function HomePage() {
   return (
     <SiteShell>
       <RecoveryRedirect />
-      <section className="relative isolate overflow-hidden bg-navy">
-        <Image
-          src="/images/hero-house.jpg"
-          alt="Contemporary luxury home with warm stone accents"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover object-center"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/65 to-navy/15" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/65 via-transparent to-navy/20" />
-        <div className="container-wide flex min-h-[42rem] items-center pt-20 pb-44 md:min-h-[46rem] md:pt-24 md:pb-40">
-          <div className="max-w-3xl animate-rise">
-            <p className="eyebrow !text-gold-light">{settings.hero_eyebrow}</p>
-            <h1 className="display-title mt-7 text-balance text-[3.6rem] text-white sm:text-[4.7rem] lg:text-[6rem]">
-              {settings.hero_title}
-            </h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/78 md:text-lg">
-              {settings.hero_description}
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/properties" className="btn-primary">
-                View our collection <ArrowRight className="size-4" />
-              </Link>
-              <Link href="/about" className="btn-light">
-                Discover our approach
-              </Link>
+      <div className="relative isolate">
+        <section className="relative overflow-hidden bg-navy">
+          <Image
+            src="/images/hero-house.jpg"
+            alt="Contemporary luxury home with warm stone accents"
+            fill
+            priority
+            sizes="100vw"
+            className="-z-20 object-cover object-center"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/65 to-navy/15" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/65 via-transparent to-navy/20" />
+          <div className="container-wide flex min-h-[42rem] items-center pt-20 pb-44 md:min-h-[46rem] md:pt-24 md:pb-40">
+            <div className="max-w-3xl animate-rise">
+              <p className="eyebrow !text-gold-light">{settings.hero_eyebrow}</p>
+              <h1 className="display-title mt-7 text-balance text-[3.6rem] text-white sm:text-[4.7rem] lg:text-[6rem]">
+                {settings.hero_title}
+              </h1>
+              <p className="mt-7 max-w-xl text-base leading-8 text-white/78 md:text-lg">
+                {settings.hero_description}
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link href="/properties" className="btn-primary">
+                  View our collection <ArrowRight className="size-4" />
+                </Link>
+                <Link href="/about" className="btn-light">
+                  Discover our approach
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="container-wide absolute inset-x-0 bottom-0 translate-y-1/2">
+        </section>
+        <div className="container-wide absolute inset-x-0 bottom-0 z-20 translate-y-1/2">
           <SearchForm />
         </div>
-      </section>
+      </div>
 
       <section className="pt-40 pb-20 md:pt-44 md:pb-28">
         <div className="container-wide">

@@ -1,15 +1,26 @@
 "use client";
 
-import { useActionState } from "react";
-import { CheckCircle2, LoaderCircle, Save } from "lucide-react";
+import Image from "next/image";
+import { useActionState, useState } from "react";
+import { CheckCircle2, ImagePlus, LoaderCircle, Save } from "lucide-react";
 import { saveSiteSettings, type SettingsFormState } from "@/app/admin/actions/settings";
 import type { SiteSettings } from "@/lib/types";
 
 const initialState: SettingsFormState = { status: "idle", message: "" };
 
-export default function SettingsForm({ settings }: { settings: SiteSettings }) {
+export default function SettingsForm({
+  settings,
+  brokerageLogoUrl,
+}: {
+  settings: SiteSettings;
+  brokerageLogoUrl: string;
+}) {
   const [state, formAction, pending] = useActionState(saveSiteSettings, initialState);
-  const error = (field: keyof SiteSettings) => state.fieldErrors?.[field];
+  const [badgeEnabled, setBadgeEnabled] = useState(settings.show_brokerage_badge);
+  const [removeLogo, setRemoveLogo] = useState(false);
+  const [selectedLogoUrl, setSelectedLogoUrl] = useState<string | null>(null);
+  const error = (field: keyof SiteSettings | "brokerage_logo") => state.fieldErrors?.[field];
+  const previewLogoUrl = removeLogo ? "" : selectedLogoUrl ?? brokerageLogoUrl;
 
   return (
     <form action={formAction} className="space-y-7">
@@ -32,6 +43,93 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
             <label htmlFor="brand_tagline" className="label">Tagline</label>
             <input id="brand_tagline" name="brand_tagline" required minLength={2} maxLength={200} defaultValue={settings.brand_tagline} className="field" aria-invalid={Boolean(error("brand_tagline"))} />
             {error("brand_tagline") && <p className="field-error">{error("brand_tagline")}</p>}
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-card p-6 md:p-8">
+        <h2 className="font-serif text-2xl text-navy">Brokerage attribution</h2>
+        <p className="mt-1 text-xs text-muted">Shown below the website name in the header. Change this when the brokerage changes.</p>
+        <div className="mt-6 space-y-6">
+          <label className="flex cursor-pointer items-start gap-3 border border-sand p-4 hover:border-gold">
+            <input
+              type="checkbox"
+              name="show_brokerage_badge"
+              defaultChecked={settings.show_brokerage_badge}
+              onChange={(event) => setBadgeEnabled(event.target.checked)}
+              className="mt-1 size-4 accent-[#b48b46]"
+            />
+            <span>
+              <span className="block text-sm font-semibold text-navy">Show the brokerage badge</span>
+              <span className="mt-1 block text-xs text-muted">Use “Powered by” with the brokerage logo or name.</span>
+            </span>
+          </label>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <div>
+              <label htmlFor="brokerage_name" className="label">Brokerage name</label>
+              <input
+                id="brokerage_name"
+                name="brokerage_name"
+                maxLength={160}
+                disabled={!badgeEnabled}
+                defaultValue={settings.brokerage_name}
+                className="field disabled:cursor-not-allowed disabled:opacity-60"
+                aria-invalid={Boolean(error("brokerage_name"))}
+              />
+              {error("brokerage_name") && <p className="field-error">{error("brokerage_name")}</p>}
+            </div>
+
+            <div>
+              <span className="label">Current badge</span>
+              <div className="flex min-h-[3.15rem] items-center border border-sand bg-ivory px-4 py-3">
+                {previewLogoUrl ? (
+                  <Image src={previewLogoUrl} alt={`Powered by ${settings.brokerage_name}`} width={236} height={28} unoptimized className="h-6 w-auto max-w-full object-contain" />
+                ) : (
+                  <p className="text-[0.62rem] font-bold tracking-[0.12em] text-navy uppercase">
+                    Powered by {settings.brokerage_name || "your brokerage"}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="brokerage_logo" className="label">Brokerage logo <span className="font-normal normal-case text-muted">(optional)</span></label>
+              <input
+                id="brokerage_logo"
+                name="brokerage_logo"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                disabled={!badgeEnabled || removeLogo}
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (selectedLogoUrl) URL.revokeObjectURL(selectedLogoUrl);
+                  setSelectedLogoUrl(file ? URL.createObjectURL(file) : null);
+                  if (file) setRemoveLogo(false);
+                }}
+                className="field file:mr-4 file:border-0 file:bg-navy file:px-4 file:py-2 file:text-[0.65rem] file:font-bold file:uppercase file:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                aria-invalid={Boolean(error("brokerage_logo"))}
+              />
+              {error("brokerage_logo") && <p className="field-error">{error("brokerage_logo")}</p>}
+              <p className="mt-2 flex items-center gap-2 text-xs text-muted"><ImagePlus className="size-3.5" /> PNG, JPEG, or WebP. Maximum 1 MB.</p>
+            </div>
+
+            <div>
+              <label className={`flex items-start gap-3 border border-sand p-4 ${badgeEnabled && !removeLogo ? "cursor-pointer hover:border-gold" : "cursor-not-allowed opacity-60"}`}>
+                <input
+                  type="checkbox"
+                  name="remove_brokerage_logo"
+                  disabled={!badgeEnabled}
+                  checked={removeLogo}
+                  onChange={(event) => setRemoveLogo(event.target.checked)}
+                  className="mt-1 size-4 accent-[#b48b46]"
+                />
+                <span>
+                  <span className="block text-sm font-semibold text-navy">Remove the uploaded logo</span>
+                  <span className="mt-1 block text-xs text-muted">Use the brokerage name as simple text instead.</span>
+                </span>
+              </label>
+            </div>
           </div>
         </div>
       </section>

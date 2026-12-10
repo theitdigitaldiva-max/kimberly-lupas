@@ -1,6 +1,7 @@
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { getSiteSettings } from "@/lib/data";
+import { resolveBrokerageLogoSrc } from "@/lib/branding";
 
 export default async function SiteShell({ children }: { children: React.ReactNode }) {
   const settings = await getSiteSettings();
@@ -13,7 +14,14 @@ export default async function SiteShell({ children }: { children: React.ReactNod
       >
         Skip to content
       </a>
-      <SiteHeader brandName={settings.brand_name} />
+      <SiteHeader
+        brandName={settings.brand_name}
+        brokerage={{
+          show: settings.show_brokerage_badge,
+          name: settings.brokerage_name,
+          logoSrc: resolveBrokerageLogoSrc(settings.brokerage_logo_path),
+        }}
+      />
       <main id="main-content" className="flex-1">
         {children}
       </main>

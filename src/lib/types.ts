@@ -116,6 +116,9 @@ export interface Inquiry {
 export interface SiteSettings {
   brand_name: string
   brand_tagline: string
+  show_brokerage_badge: boolean
+  brokerage_name: string
+  brokerage_logo_path: string
   agent_name: string
   agent_role: string
   agent_license_no: string
@@ -139,6 +142,9 @@ export interface SiteSettings {
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brand_name: 'Kimberly Lupas',
   brand_tagline: 'Commercial, office & residential real estate.',
+  show_brokerage_badge: true,
+  brokerage_name: 'Realty ONE Group Upgrade',
+  brokerage_logo_path: '/images/realty-one-group-upgrade-powered.png',
   agent_name: 'Kimberly Mikko Lupas',
   agent_role: 'Salesperson',
   agent_license_no: '15149',
