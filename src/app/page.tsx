@@ -44,10 +44,10 @@ export default async function HomePage() {
           <div className="container-wide relative z-10 flex flex-col justify-center pt-16 pb-14 lg:min-h-[46rem] lg:pt-24 lg:pb-40">
             <div className="max-w-3xl animate-rise">
               <p className="eyebrow !text-gold-light">{settings.hero_eyebrow}</p>
-              <h1 className="hero-title mt-7 text-balance text-[3.6rem] text-white sm:text-[4.7rem] lg:text-[6rem]">
+              <h1 className="hero-title mt-6 text-balance text-[1.8rem] text-white sm:text-[2.35rem] lg:text-[3rem]">
                 {settings.hero_title}
               </h1>
-              <p className="mt-7 max-w-xl text-base leading-8 text-white/78 md:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-8 text-gold-light md:text-lg">
                 {settings.hero_description}
               </p>
               <div className="mt-10 space-y-4">
@@ -154,7 +154,7 @@ export default async function HomePage() {
                 </p>
               ))}
             </div>
-            <Link href="/about" className="btn-outline mt-9">More about Kimberly <ArrowRight className="size-4" /></Link>
+            <Link href="/about" className="btn-outline mt-9">More about {settings.agent_name.split(" ")[0]} <ArrowRight className="size-4" /></Link>
           </div>
         </div>
       </section>

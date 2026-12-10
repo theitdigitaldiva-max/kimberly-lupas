@@ -8,13 +8,14 @@ import { getSiteSettings } from "@/lib/data";
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   return {
-    title: "About Kimberly",
+    title: `About ${settings.agent_name.split(" ")[0]}`,
     description: `Meet ${settings.agent_name}, a ${settings.agent_role.toLowerCase()} helping clients find commercial, office, and residential properties that fit their goals.`,
   };
 }
 
 export default async function AboutPage() {
   const settings = await getSiteSettings();
+  const firstName = settings.agent_name.split(" ")[0];
   const bioParagraphs = settings.about_text.split(/\n{2,}/).filter(Boolean);
   const facts = [
     { icon: BadgeCheck, label: "Accredited License No.", value: settings.agent_license_no },
@@ -114,7 +115,7 @@ export default async function AboutPage() {
             {[
               ["Commercial, office & residential", "Support across property types, matched to your needs, goals, and future plans."],
               ["Guidance around your goals", "Your timeline, budget, and priorities shape the conversation from the very beginning."],
-              ["Support beyond the listing", "From your first question to arranging a viewing, Kimberly helps make the next step easier."],
+              ["Support beyond the listing", `From your first question to arranging a viewing, ${firstName} helps make the next step easier.`],
             ].map(([title, text]) => (
               <div key={title} className="border-l border-gold pl-6">
                 <h3 className="font-serif text-2xl text-navy">{title}</h3>
@@ -129,7 +130,7 @@ export default async function AboutPage() {
         <div className="container-wide">
           <p className="eyebrow justify-center !text-gold-light before:hidden">Let’s talk</p>
           <h2 className="display-title mx-auto mt-5 max-w-3xl text-[3rem] md:text-[4.2rem]">Your next move starts with a simple conversation.</h2>
-          <Link href="/contact" className="btn-primary mt-8">Contact Kimberly <ArrowRight className="size-4" /></Link>
+          <Link href="/contact" className="btn-primary mt-8">Contact {firstName} <ArrowRight className="size-4" /></Link>
         </div>
       </section>
     </SiteShell>

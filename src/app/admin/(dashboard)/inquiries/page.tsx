@@ -4,6 +4,7 @@ import { ArrowUpRight, Inbox, Mail, Phone } from "lucide-react";
 import InquiryStatusForm from "@/components/admin/inquiry-status-form";
 import { getAdminInquiries } from "@/lib/data";
 import { formatDate } from "@/lib/format";
+import { inquiryNotifyEmail, isInquiryEmailConfigured } from "@/lib/notify";
 import { INQUIRY_STATUSES, type InquiryStatus } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Inquiries", robots: { index: false, follow: false } };
@@ -23,6 +24,9 @@ export default async function AdminInquiriesPage({
     ? (params.status as InquiryStatus)
     : undefined;
   const inquiries = await getAdminInquiries(status);
+  const emailNotice = isInquiryEmailConfigured()
+    ? { className: "border-gold/40 bg-gold/10 text-navy", text: `Every new inquiry is emailed to ${inquiryNotifyEmail()}, and replies go straight to the visitor.` }
+    : { className: "border-sand bg-ivory text-muted", text: "Inquiry emails are not set up yet. Add RESEND_API_KEY and RESEND_FROM_EMAIL to the Vercel project to have new inquiries sent to Gmail." };
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -30,6 +34,9 @@ export default async function AdminInquiriesPage({
         <p className="eyebrow">Conversations</p>
         <h1 className="display-title mt-5 text-[3rem] text-navy md:text-[4rem]">Inquiries.</h1>
         <p className="mt-4 text-sm text-muted">Review messages, contact visitors, and keep each conversation organized.</p>
+        <p className={`mt-4 flex items-center gap-2.5 border px-4 py-3 text-xs ${emailNotice.className}`}>
+          <Mail className="size-4 shrink-0 text-gold" /> {emailNotice.text}
+        </p>
       </div>
 
       <div className="mt-9 flex flex-wrap gap-2" aria-label="Filter inquiries">

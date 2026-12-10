@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
+import { sendInquiryNotification, siteUrl } from "@/lib/notify";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -68,6 +70,16 @@ export async function submitInquiry(
     };
   }
 
+  let listing: { title: string; slug: string } | null = null;
+  if (parsed.data.property_id) {
+    const { data } = await supabase
+      .from("properties")
+      .select("title,slug")
+      .eq("id", parsed.data.property_id)
+      .maybeSingle();
+    if (data) listing = { title: String(data.title), slug: String(data.slug) };
+  }
+
   const { error } = await supabase.from("inquiries").insert({
     property_id: parsed.data.property_id,
     name: parsed.data.name,
@@ -84,6 +96,18 @@ export async function submitInquiry(
       message: "We couldn’t send your message right now. Please try again shortly.",
     };
   }
+
+  after(async () => {
+    await sendInquiryNotification({
+      name: parsed.data.name,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      message: parsed.data.message,
+      propertyTitle: listing?.title,
+      propertyUrl: listing ? `${siteUrl()}/properties/${listing.slug}` : undefined,
+      receivedAt: new Date(),
+    });
+  });
 
   revalidatePath("/admin");
   revalidatePath("/admin/inquiries");
