@@ -4,7 +4,12 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { detectImageSignature } from "@/lib/image-signature";
-import { normalizeHeroSlides } from "@/lib/hero-slides";
+import {
+  clampHeroAutoLimit,
+  clampHeroSeconds,
+  normalizeHeroAutoId,
+  normalizeHeroSlides,
+} from "@/lib/hero-slides";
 import { SOCIAL_PLATFORM_LABELS, SOCIAL_PLATFORMS } from "@/lib/social";
 import { requireAdmin } from "@/lib/supabase/auth";
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from "@/lib/types";
@@ -227,6 +232,10 @@ export async function saveSiteSettings(
     social_links: socialLinks.data,
     brokerage_logo_path: brokerageLogoPath,
     hero_slides: normalizeHeroSlides(mergedSettings.hero_slides),
+    hero_auto_enabled: mergedSettings.hero_auto_enabled,
+    hero_auto_seconds: clampHeroSeconds(mergedSettings.hero_auto_seconds),
+    hero_auto_limit: clampHeroAutoLimit(mergedSettings.hero_auto_limit),
+    hero_auto_first_image_id: normalizeHeroAutoId(mergedSettings.hero_auto_first_image_id),
   };
   const { error } = await supabase.from("site_settings").upsert({
     id: true,

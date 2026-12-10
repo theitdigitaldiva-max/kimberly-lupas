@@ -135,6 +135,19 @@ export interface HeroSlideWithUrl extends HeroSlide {
   url: string
 }
 
+export interface ListingHeroPhoto {
+  id: string
+  url: string
+  storage_path: string
+  alt_text: string
+  sort_order: number
+  is_cover: boolean
+  created_at: string
+  property_id: string
+  property_title: string
+  property_slug: string
+}
+
 export interface SiteSettings {
   brand_name: string
   brand_tagline: string
@@ -159,6 +172,10 @@ export interface SiteSettings {
   office_hours: string
   social_links: SocialLink[]
   hero_slides: HeroSlide[]
+  hero_auto_enabled: boolean
+  hero_auto_seconds: number
+  hero_auto_limit: number
+  hero_auto_first_image_id: string
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -187,6 +204,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   office_address: 'Realty ONE Group Upgrade',
   office_hours: 'Monday–Saturday, 9:00 AM–6:00 PM',
   social_links: [],
+  hero_auto_enabled: true,
+  hero_auto_seconds: 5,
+  hero_auto_limit: 12,
+  hero_auto_first_image_id: '',
   hero_slides: [
     {
       id: 'bundled-hero-house',

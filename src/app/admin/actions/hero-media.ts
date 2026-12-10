@@ -1,7 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { HERO_BUCKET, heroObjectPaths, normalizeHeroSlides } from "@/lib/hero-slides";
+import {
+  HERO_BUCKET,
+  clampHeroAutoLimit,
+  clampHeroSeconds,
+  heroObjectPaths,
+  normalizeHeroAutoId,
+  normalizeHeroSlides,
+} from "@/lib/hero-slides";
 import { requireAdmin } from "@/lib/supabase/auth";
 import { DEFAULT_SITE_SETTINGS, type HeroSlide, type SiteSettings } from "@/lib/types";
 
@@ -66,6 +73,74 @@ export async function saveHeroSlides(payload: unknown): Promise<HeroMediaActionR
   return {
     message: `Backdrop saved. The homepage now rotates ${slides.length} ${slides.length === 1 ? "item" : "items"}.`,
   };
+}
+
+export async function saveHeroAuto(payload: unknown): Promise<HeroMediaActionResult> {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return { error: "The rotation settings could not be read. Reload the page and try again." };
+  }
+  const raw = payload as Record<string, unknown>;
+
+  const { supabase, user } = await requireAdmin();
+  const settings = await readStoredSettings(supabase);
+  if (!settings) return { error: "Website settings could not be loaded. Please try again." };
+
+  const enabled = Boolean(raw.hero_auto_enabled);
+  const nextSettings: SiteSettings = {
+    ...settings,
+    hero_auto_enabled: enabled,
+    hero_auto_seconds: clampHeroSeconds(raw.hero_auto_seconds),
+    hero_auto_limit: clampHeroAutoLimit(raw.hero_auto_limit),
+    hero_auto_first_image_id: normalizeHeroAutoId(raw.hero_auto_first_image_id),
+  };
+
+  const { error } = await supabase.from("site_settings").upsert({
+    id: true,
+    content: nextSettings,
+    updated_by: user.id,
+    updated_at: new Date().toISOString(),
+  });
+
+  if (error) return { error: "The rotation settings could not be saved. Please try again." };
+
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/hero-media");
+  return {
+    message: enabled
+      ? `Automatic rotation saved. The homepage now leads with ${nextSettings.hero_auto_first_image_id ? "your chosen listing photo" : "the first listing photo"}.`
+      : "Automatic rotation is off. The homepage now uses your custom backdrop.",
+  };
+}
+
+export async function pinHeroFirstImage(payload: unknown): Promise<HeroMediaActionResult> {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return { error: "That listing photo could not be read. Try again." };
+  }
+  const imageId = normalizeHeroAutoId((payload as Record<string, unknown>).imageId);
+  if (!imageId) return { error: "Choose a listing photo first." };
+
+  const { supabase, user } = await requireAdmin();
+  const settings = await readStoredSettings(supabase);
+  if (!settings) return { error: "Website settings could not be loaded. Please try again." };
+
+  const nextSettings: SiteSettings = {
+    ...settings,
+    hero_auto_enabled: true,
+    hero_auto_first_image_id: imageId,
+  };
+
+  const { error } = await supabase.from("site_settings").upsert({
+    id: true,
+    content: nextSettings,
+    updated_by: user.id,
+    updated_at: new Date().toISOString(),
+  });
+
+  if (error) return { error: "The opening photo could not be saved. Please try again." };
+
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/hero-media");
+  return { message: "That listing photo now opens the homepage rotation." };
 }
 
 export async function discardUploadedHeroMedia(payload: unknown): Promise<HeroMediaActionResult> {

@@ -9,7 +9,8 @@ import SearchForm from "@/components/search-form";
 import SiteShell from "@/components/site-shell";
 import SocialLinks from "@/components/social-links";
 import { resolveHeroSlides } from "@/lib/branding";
-import { getFeaturedProperties, getPropertyTypes, getSiteSettings } from "@/lib/data";
+import { getPublicProperties, getPropertyTypes, getSiteSettings } from "@/lib/data";
+import { buildListingHeroSlides, collectListingHeroPhotos } from "@/lib/hero-slides";
 
 export const dynamic = "force-dynamic";
 
@@ -18,13 +19,21 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [settings, featured, propertyTypes] = await Promise.all([
+  const [settings, properties, propertyTypes] = await Promise.all([
     getSiteSettings(),
-    getFeaturedProperties(3),
+    getPublicProperties(),
     getPropertyTypes(),
   ]);
   const aboutIntro = settings.about_text.split(/\n{2,}/)[0] ?? settings.about_text;
-  const heroSlides = resolveHeroSlides(settings.hero_slides);
+  const featured = properties.slice(0, 3);
+  const autoSlides = settings.hero_auto_enabled
+    ? buildListingHeroSlides(collectListingHeroPhotos(properties), {
+        seconds: settings.hero_auto_seconds,
+        limit: settings.hero_auto_limit,
+        firstImageId: settings.hero_auto_first_image_id,
+      })
+    : [];
+  const heroSlides = autoSlides.length > 0 ? autoSlides : resolveHeroSlides(settings.hero_slides);
 
   return (
     <SiteShell>
@@ -64,14 +73,14 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-        <div className="container-wide relative z-20 pb-14 lg:absolute lg:inset-x-0 lg:bottom-0 lg:translate-y-1/2 lg:pb-0">
+        <div className="container-wide relative z-20 pb-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:translate-y-1/2 lg:pb-0">
           <SearchForm propertyTypes={propertyTypes} />
         </div>
       </div>
 
-      <section className="pt-14 pb-14 lg:pt-40 lg:pb-16">
+      <section className="pt-8 pb-4 lg:pt-40 lg:pb-10">
         <div className="container-wide">
-          <div className="grid gap-8 border-b border-sand pb-12 md:grid-cols-3 md:gap-12">
+          <div className="grid gap-8 border-b border-sand pb-9 md:grid-cols-3 md:gap-12">
             {[
               { icon: Compass, title: "Local insight", text: "Guidance grounded in the neighborhoods and communities we know." },
               { icon: HeartHandshake, title: "Personal service", text: "A considered, unhurried experience built around your priorities." },
@@ -89,7 +98,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-ivory pt-16 pb-14 md:pt-20 md:pb-16">
+      <section className="bg-ivory pt-10 pb-14 md:pt-12 md:pb-16">
         <div className="container-wide">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>

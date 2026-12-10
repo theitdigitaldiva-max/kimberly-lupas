@@ -258,11 +258,6 @@ export async function getPublicProperties(filters: PropertyFilters = {}): Promis
   return attachSignedImages(supabase, rows);
 }
 
-export async function getFeaturedProperties(limit = 3) {
-  const properties = await getPublicProperties();
-  return properties.slice(0, limit);
-}
-
 export async function getPropertyBySlug(slug: string) {
   if (!isSupabaseConfigured()) {
     return canPreviewStarterProperties()

@@ -166,6 +166,7 @@ export default function HeroMediaManager({ slides }: { slides: HeroSlide[] }) {
     if (!window.confirm(message)) return;
 
     setItems((current) => current.filter((candidate) => candidate.id !== id));
+    setStatus(null);
     if (stillSaved) {
       setPendingRemovals((current) => [...new Set([...current, item.path])]);
       return;

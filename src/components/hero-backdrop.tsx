@@ -22,12 +22,14 @@ function readMotionPreferenceOnServer() {
 
 export default function HeroBackdrop({ slides }: { slides: HeroSlideWithUrl[] }) {
   const [active, setActive] = useState(0);
+  const [outgoing, setOutgoing] = useState<number | null>(null);
   const reduceMotion = useSyncExternalStore(subscribeMotionQuery, readMotionPreference, readMotionPreferenceOnServer);
   const count = slides.length;
 
   const advance = useCallback(() => {
+    setOutgoing(active);
     setActive((index) => (index + 1) % count);
-  }, [count]);
+  }, [active, count]);
 
   useEffect(() => {
     if (count < 2 || reduceMotion) return;
@@ -37,6 +39,8 @@ export default function HeroBackdrop({ slides }: { slides: HeroSlideWithUrl[] })
   }, [active, advance, count, reduceMotion, slides]);
 
   if (count === 0) return null;
+
+  const nextIndex = (active + 1) % count;
 
   return (
     <div aria-hidden className="absolute inset-0 z-0 overflow-hidden bg-navy">
@@ -57,6 +61,7 @@ export default function HeroBackdrop({ slides }: { slides: HeroSlideWithUrl[] })
           );
         }
 
+        if (index !== active && index !== nextIndex && index !== outgoing) return null;
         const visible = index === active;
         return (
           <Image
