@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, Compass, HeartHandshake, KeyRound, MapPin, Phone } from "lucide-react";
+import HeroBackdrop from "@/components/hero-backdrop";
 import PropertyCard from "@/components/property-card";
 import RecoveryRedirect from "@/components/recovery-redirect";
 import SearchForm from "@/components/search-form";
 import SiteShell from "@/components/site-shell";
 import SocialLinks from "@/components/social-links";
+import { resolveHeroSlides } from "@/lib/branding";
 import { getFeaturedProperties, getPropertyTypes, getSiteSettings } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -22,23 +24,15 @@ export default async function HomePage() {
     getPropertyTypes(),
   ]);
   const aboutIntro = settings.about_text.split(/\n{2,}/)[0] ?? settings.about_text;
+  const heroSlides = resolveHeroSlides(settings.hero_slides);
 
   return (
     <SiteShell>
       <RecoveryRedirect />
       <div className="relative isolate">
-        <section className="relative overflow-hidden bg-navy">
-          <Image
-            src="/images/hero-house.jpg"
-            alt="Contemporary luxury home with warm stone accents"
-            fill
-            priority
-            sizes="100vw"
-            className="-z-20 object-cover object-center"
-          />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/65 to-navy/15" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/65 via-transparent to-navy/20" />
-          <div className="container-wide flex flex-col justify-center pt-16 pb-14 lg:min-h-[46rem] lg:pt-24 lg:pb-40">
+        <section className="relative isolate overflow-hidden bg-navy">
+          <HeroBackdrop slides={heroSlides} />
+          <div className="container-wide relative z-10 flex flex-col justify-center pt-16 pb-14 lg:min-h-[46rem] lg:pt-24 lg:pb-40">
             <div className="max-w-3xl animate-rise">
               <p className="eyebrow !text-gold-light">{settings.hero_eyebrow}</p>
               <h1 className="hero-title mt-7 text-balance text-[3.6rem] text-white sm:text-[4.7rem] lg:text-[6rem]">
@@ -75,7 +69,7 @@ export default async function HomePage() {
         </div>
       </div>
 
-      <section className="pt-16 pb-20 lg:pt-44 lg:pb-28">
+      <section className="pt-14 pb-14 lg:pt-40 lg:pb-16">
         <div className="container-wide">
           <div className="grid gap-8 border-b border-sand pb-12 md:grid-cols-3 md:gap-12">
             {[
@@ -95,7 +89,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-24 md:py-32">
+      <section className="bg-ivory pt-16 pb-14 md:pt-20 md:pb-16">
         <div className="container-wide">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
@@ -123,7 +117,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-24 md:py-32">
+      <section className="bg-ivory pt-14 pb-24 md:pt-16 md:pb-32">
         <div className="container-wide grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
           <div className="relative mx-auto w-full max-w-lg">
             <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-full border-8 border-background shadow-xl">

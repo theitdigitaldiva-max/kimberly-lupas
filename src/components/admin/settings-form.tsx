@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useActionState, useState } from "react";
-import { CheckCircle2, ImagePlus, LoaderCircle, Plus, Save, Trash2 } from "lucide-react";
+import { useEffect, useActionState, useRef, useState } from "react";
+import { AlertTriangle, CheckCircle2, ImagePlus, LoaderCircle, Plus, Save, Trash2 } from "lucide-react";
 import { saveSiteSettings, type SettingsFormState } from "@/app/admin/actions/settings";
 import SocialLinks from "@/components/social-links";
 import {
@@ -26,23 +26,71 @@ export default function SettingsForm({
   settings: SiteSettings;
   brokerageLogoUrl: string;
 }) {
-  const [state, formAction, pending] = useActionState(saveSiteSettings, initialState);
+  const [dirty, setDirty] = useState(false);
+  const [state, formAction, pending] = useActionState(
+    async (previousState: SettingsFormState, formData: FormData) => {
+      const result = await saveSiteSettings(previousState, formData);
+      if (result.status === "success") setDirty(false);
+      return result;
+    },
+    initialState,
+  );
   const [badgeEnabled, setBadgeEnabled] = useState(settings.show_brokerage_badge);
   const [links, setLinks] = useState<SocialLink[]>(settings.social_links);
   const [removeLogo, setRemoveLogo] = useState(false);
   const [selectedLogoUrl, setSelectedLogoUrl] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const error = (field: keyof SiteSettings | "brokerage_logo") => state.fieldErrors?.[field];
   const previewLogoUrl = removeLogo ? "" : selectedLogoUrl ?? brokerageLogoUrl;
 
+  useEffect(() => {
+    if (!dirty) return;
+    const warnOnLeave = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warnOnLeave);
+    return () => window.removeEventListener("beforeunload", warnOnLeave);
+  }, [dirty]);
+
   function updateLink(index: number, patch: Partial<SocialLink>) {
-    setLinks((current) => current.map((link, i) => (i === index ? { ...link, ...patch } : link)));
+    setDirty(true);
+    setLinks((list) => list.map((link, i) => (i === index ? { ...link, ...patch } : link)));
+  }
+
+  function revertChanges() {
+    if (!window.confirm("Discard your unsaved edits and return to the saved website content?")) return;
+    if (selectedLogoUrl) URL.revokeObjectURL(selectedLogoUrl);
+    formRef.current?.reset();
+    setLinks(settings.social_links);
+    setBadgeEnabled(settings.show_brokerage_badge);
+    setRemoveLogo(false);
+    setSelectedLogoUrl(null);
+    setDirty(false);
   }
 
   return (
-    <form action={formAction} className="space-y-7">
+    <form
+      ref={formRef}
+      action={formAction}
+      onChange={() => setDirty(true)}
+      className="space-y-7 pb-2"
+    >
       {state.message && (
         <div role={state.status === "error" ? "alert" : "status"} className={`form-alert ${state.status === "error" ? "form-alert-error" : "form-alert-success"} flex items-center gap-2`}>
           {state.status === "success" && <CheckCircle2 className="size-4 shrink-0" />} {state.message}
+        </div>
+      )}
+
+      {dirty && (
+        <div className="form-alert form-alert-error flex flex-wrap items-center justify-between gap-3">
+          <span className="flex items-center gap-2">
+            <AlertTriangle className="size-4 shrink-0" />
+            You have unsaved changes. They are not visible on the website yet.
+          </span>
+          <button type="submit" disabled={pending} className="btn-primary !min-h-[2.4rem] px-4 text-[0.62rem]">
+            <Save className="size-3.5" /> Save changes now
+          </button>
         </div>
       )}
 
@@ -100,7 +148,7 @@ export default function SettingsForm({
               <span className="label">Current badge</span>
               <div className="flex min-h-[3.15rem] items-center border border-sand bg-ivory px-4 py-3">
                 {previewLogoUrl ? (
-                  <Image src={previewLogoUrl} alt={`Powered by ${settings.brokerage_name}`} width={236} height={28} unoptimized className="h-6 w-auto max-w-full object-contain" />
+                  <Image src={previewLogoUrl} alt={`Powered by ${settings.brokerage_name}`} width={236} height={28} unoptimized className="h-6 w-auto max-w-full object-contain mix-blend-multiply" />
                 ) : (
                   <p className="text-[0.62rem] font-bold tracking-[0.12em] text-navy uppercase">
                     Powered by {settings.brokerage_name || "your brokerage"}
@@ -128,6 +176,11 @@ export default function SettingsForm({
               />
               {error("brokerage_logo") && <p className="field-error">{error("brokerage_logo")}</p>}
               <p className="mt-2 flex items-center gap-2 text-xs text-muted"><ImagePlus className="size-3.5" /> PNG, JPEG, or WebP. Maximum 1 MB.</p>
+              {selectedLogoUrl && (
+                <p className="mt-1 text-xs font-semibold text-[#8b3129]">
+                  Logo preview only — it is not uploaded until you press “Save website content”.
+                </p>
+              )}
             </div>
 
             <div>
@@ -137,7 +190,13 @@ export default function SettingsForm({
                   name="remove_brokerage_logo"
                   disabled={!badgeEnabled}
                   checked={removeLogo}
-                  onChange={(event) => setRemoveLogo(event.target.checked)}
+                  onChange={(event) => {
+                    if (event.target.checked && !window.confirm("Remove the uploaded brokerage logo? The brokerage name will be shown as plain text instead. This takes effect only after you press “Save website content”.")) {
+                      event.target.checked = false;
+                      return;
+                    }
+                    setRemoveLogo(event.target.checked);
+                  }}
                   className="mt-1 size-4 accent-[#b48b46]"
                 />
                 <span>
@@ -301,7 +360,12 @@ export default function SettingsForm({
               </div>
               <button
                 type="button"
-                onClick={() => setLinks((current) => current.filter((_, i) => i !== index))}
+                onClick={() => {
+                  const label = SOCIAL_PLATFORM_LABELS[link.platform];
+                  if (!window.confirm(`Remove the ${label} link? It disappears from the homepage and footer only after you press “Save website content”.`)) return;
+                  setDirty(true);
+                  setLinks((list) => list.filter((_, i) => i !== index));
+                }}
                 className="grid h-[3.15rem] w-[3.15rem] place-items-center border border-sand text-muted hover:border-[#e4b7b0] hover:text-[#8b3129]"
                 aria-label={`Remove the ${SOCIAL_PLATFORM_LABELS[link.platform]} link`}
               >
@@ -314,7 +378,10 @@ export default function SettingsForm({
         <div className="mt-6 flex flex-wrap items-center gap-6">
           <button
             type="button"
-            onClick={() => setLinks((current) => [...current, { platform: nextAvailablePlatform(current), url: "" }])}
+            onClick={() => {
+              setDirty(true);
+              setLinks((list) => [...list, { platform: nextAvailablePlatform(list), url: "" }]);
+            }}
             disabled={links.length >= 10}
             className="btn-outline !min-h-[2.75rem] px-5 text-[0.65rem]"
           >
@@ -329,12 +396,21 @@ export default function SettingsForm({
         </div>
       </section>
 
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="sticky bottom-0 z-30 -mx-2 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-sand bg-background/95 px-2 py-4 backdrop-blur">
         <button type="submit" disabled={pending} className="btn-primary">
           {pending ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}
           {pending ? "Saving…" : "Save website content"}
         </button>
-        <a href="/" target="_blank" className="text-xs font-bold tracking-wider text-navy uppercase hover:text-gold">View public website</a>
+        <p className={`flex items-center gap-2 text-xs font-semibold ${dirty ? "text-[#8b3129]" : "text-muted"}`}>
+          <span className={`size-2 rounded-full ${dirty ? "bg-[#8b3129]" : "bg-[#2f7a54]"}`} />
+          {dirty ? "Unsaved changes — press Save to publish them." : "Everything on this page is saved."}
+        </p>
+        {dirty && (
+          <button type="button" onClick={revertChanges} className="text-xs font-bold tracking-wider text-muted uppercase hover:text-navy">
+            Discard changes
+          </button>
+        )}
+        <a href="/" target="_blank" className="ml-auto text-xs font-bold tracking-wider text-navy uppercase hover:text-gold">View public website</a>
       </div>
     </form>
   );

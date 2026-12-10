@@ -121,6 +121,20 @@ export interface Inquiry {
   created_at: string
 }
 
+export type HeroSlideKind = 'image' | 'video'
+
+export interface HeroSlide {
+  id: string
+  kind: HeroSlideKind
+  path: string
+  alt: string
+  seconds: number
+}
+
+export interface HeroSlideWithUrl extends HeroSlide {
+  url: string
+}
+
 export interface SiteSettings {
   brand_name: string
   brand_tagline: string
@@ -144,6 +158,7 @@ export interface SiteSettings {
   office_address: string
   office_hours: string
   social_links: SocialLink[]
+  hero_slides: HeroSlide[]
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -172,4 +187,13 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   office_address: 'Realty ONE Group Upgrade',
   office_hours: 'Monday–Saturday, 9:00 AM–6:00 PM',
   social_links: [],
+  hero_slides: [
+    {
+      id: 'bundled-hero-house',
+      kind: 'image',
+      path: '/images/hero-house.jpg',
+      alt: 'Contemporary luxury home with warm stone accents',
+      seconds: 6,
+    },
+  ],
 }

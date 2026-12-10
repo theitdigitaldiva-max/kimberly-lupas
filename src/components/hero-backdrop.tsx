@@ -1,0 +1,80 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import type { HeroSlideWithUrl } from "@/lib/types";
+
+const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeMotionQuery(onChange: () => void) {
+  const query = window.matchMedia(MOTION_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function readMotionPreference() {
+  return window.matchMedia(MOTION_QUERY).matches;
+}
+
+function readMotionPreferenceOnServer() {
+  return false;
+}
+
+export default function HeroBackdrop({ slides }: { slides: HeroSlideWithUrl[] }) {
+  const [active, setActive] = useState(0);
+  const reduceMotion = useSyncExternalStore(subscribeMotionQuery, readMotionPreference, readMotionPreferenceOnServer);
+  const count = slides.length;
+
+  const advance = useCallback(() => {
+    setActive((index) => (index + 1) % count);
+  }, [count]);
+
+  useEffect(() => {
+    if (count < 2 || reduceMotion) return;
+    const seconds = slides[active]?.seconds ?? 6;
+    const timer = window.setTimeout(advance, seconds * 1000);
+    return () => window.clearTimeout(timer);
+  }, [active, advance, count, reduceMotion, slides]);
+
+  if (count === 0) return null;
+
+  return (
+    <div aria-hidden className="absolute inset-0 z-0 overflow-hidden bg-navy">
+      {slides.map((slide, index) => {
+        if (slide.kind === "video") {
+          if (index !== active) return null;
+          return (
+            <video
+              key={`${slide.id}-${slide.path}`}
+              src={slide.url}
+              muted
+              autoPlay
+              playsInline
+              preload="auto"
+              onEnded={count > 1 ? advance : undefined}
+              className="hero-fade-in absolute inset-0 size-full object-cover object-center"
+            />
+          );
+        }
+
+        const visible = index === active;
+        return (
+          <Image
+            key={`${slide.id}-${slide.path}`}
+            src={slide.url}
+            alt={slide.alt || "Homepage background"}
+            fill
+            priority={index === 0}
+            sizes="100vw"
+            unoptimized
+            className={`absolute inset-0 object-cover object-center transition-opacity duration-[1100ms] ease-out ${
+              visible ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        );
+      })}
+      <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/65 to-navy/15" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy/65 via-transparent to-navy/20" />
+    </div>
+  );
+}

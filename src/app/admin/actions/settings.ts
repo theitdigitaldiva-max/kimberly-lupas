@@ -4,9 +4,10 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { detectImageSignature } from "@/lib/image-signature";
+import { normalizeHeroSlides } from "@/lib/hero-slides";
 import { SOCIAL_PLATFORM_LABELS, SOCIAL_PLATFORMS } from "@/lib/social";
 import { requireAdmin } from "@/lib/supabase/auth";
-import type { SiteSettings } from "@/lib/types";
+import { DEFAULT_SITE_SETTINGS, type SiteSettings } from "@/lib/types";
 
 export type SettingsFormState = {
   status: "idle" | "error" | "success";
@@ -117,8 +118,9 @@ export async function saveSiteSettings(
   const existingContent = existingRow?.content && typeof existingRow.content === "object" && !Array.isArray(existingRow.content)
     ? existingRow.content as Partial<SiteSettings>
     : {};
-  const existingLogoPath = typeof existingContent.brokerage_logo_path === "string"
-    ? existingContent.brokerage_logo_path.trim()
+  const mergedSettings: SiteSettings = { ...DEFAULT_SITE_SETTINGS, ...existingContent };
+  const existingLogoPath = typeof mergedSettings.brokerage_logo_path === "string"
+    ? mergedSettings.brokerage_logo_path.trim()
     : "";
   let brokerageLogoPath = removeBrokerageLogo ? "" : existingLogoPath;
 
@@ -224,6 +226,7 @@ export async function saveSiteSettings(
     ...parsed.data,
     social_links: socialLinks.data,
     brokerage_logo_path: brokerageLogoPath,
+    hero_slides: normalizeHeroSlides(mergedSettings.hero_slides),
   };
   const { error } = await supabase.from("site_settings").upsert({
     id: true,

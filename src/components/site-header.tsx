@@ -45,7 +45,7 @@ export default function SiteHeader({
               width={236}
               height={28}
               unoptimized
-              className="h-4 w-auto max-w-[236px] object-contain sm:h-5"
+              className="h-4 w-auto max-w-[236px] object-contain mix-blend-multiply sm:h-5"
             />
           )}
           {brokerage.show && !brokerage.logoSrc && brokerage.name && (
