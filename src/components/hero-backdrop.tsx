@@ -78,8 +78,8 @@ export default function HeroBackdrop({ slides }: { slides: HeroSlideWithUrl[] })
           />
         );
       })}
-      <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/65 to-navy/15" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy/65 via-transparent to-navy/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy/60 via-navy/15 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent" />
     </div>
   );
 }

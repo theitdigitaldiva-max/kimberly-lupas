@@ -42,7 +42,7 @@ export default async function HomePage() {
         <section className="relative isolate overflow-hidden bg-navy">
           <HeroBackdrop slides={heroSlides} />
           <div className="container-wide relative z-10 flex flex-col justify-center pt-16 pb-14 lg:min-h-[46rem] lg:pt-24 lg:pb-40">
-            <div className="max-w-3xl animate-rise">
+            <div className="hero-copy max-w-3xl animate-rise">
               <p className="eyebrow !text-gold-light">{settings.hero_eyebrow}</p>
               <h1 className="hero-title mt-6 text-balance text-[1.8rem] text-white sm:text-[2.35rem] lg:text-[3rem]">
                 {settings.hero_title}

@@ -110,6 +110,11 @@ button:not(:disabled),
   line-height: 1.05;
 }
 
+/* Keeps hero copy legible now that the backdrop scrim is much lighter. */
+.hero-copy {
+  text-shadow: 0 1px 16px rgb(6 26 42 / 0.55);
+}
+
 .btn-primary,
 .btn-outline {
   display: inline-flex;
