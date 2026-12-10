@@ -1,7 +1,7 @@
 import listings from "./starter-listings.json";
 import type { Property, PropertyImageWithUrl, PropertyStatus, PropertyType, PropertyWithImages } from "./types";
 
-type StarterListing = Omit<Property, "created_by" | "created_at" | "updated_at"> & {
+type StarterListing = Omit<Property, "created_by" | "created_at" | "updated_at" | "archived_at"> & {
   images: Array<{
     id: string;
     file: string;
@@ -20,8 +20,10 @@ export const STARTER_PROPERTIES: PropertyWithImages[] = (
   property_type: property.property_type as PropertyType,
   status: property.status as PropertyStatus,
   created_by: null,
+  archived_at: null,
   created_at: createdAt,
   updated_at: createdAt,
+  videos: [],
   images: images.map((image): PropertyImageWithUrl => ({
     id: image.id,
     property_id: property.id,
@@ -29,6 +31,7 @@ export const STARTER_PROPERTIES: PropertyWithImages[] = (
     alt_text: image.alt_text,
     sort_order: image.sort_order,
     is_cover: image.is_cover,
+    archived_at: null,
     created_at: createdAt,
     url: `/images/listings/${image.file}`,
   })),

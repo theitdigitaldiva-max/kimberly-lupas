@@ -22,7 +22,7 @@ export default async function AdminDashboardPage() {
 
       <div className="mt-10 grid gap-5 sm:grid-cols-3">
         {[
-          { label: "Total properties", value: totals.properties, icon: Building2, href: "/admin/properties" },
+          { label: "Active properties", value: totals.properties, icon: Building2, href: "/admin/properties" },
           { label: "All inquiries", value: totals.inquiries, icon: Inbox, href: "/admin/inquiries" },
           { label: "New inquiries", value: totals.newInquiries, icon: Mail, href: "/admin/inquiries?status=new" },
         ].map((stat) => (
@@ -77,7 +77,7 @@ export default async function AdminDashboardPage() {
           <div className="mt-6 space-y-3">
             {[
               { href: "/admin/properties/new", label: "Add a new property", icon: Plus },
-              { href: "/admin/properties", label: "Manage property images", icon: ImagePlus },
+              { href: "/admin/properties", label: "Manage property media", icon: ImagePlus },
               { href: "/admin/settings", label: "Edit website content", icon: PencilLine },
               { href: "/admin/inquiries", label: "Review inquiries", icon: Mail },
             ].map((action) => (

@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import ImageManager from "@/components/admin/image-manager";
 import { getAdminProperty } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Property images", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Property media", robots: { index: false, follow: false } };
 
 export default async function PropertyImagesPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -18,11 +18,11 @@ export default async function PropertyImagesPage({ params }: { params: Promise<{
         <ArrowLeft className="size-3.5" /> Back to property details
       </Link>
       <div className="mt-8">
-        <p className="eyebrow">Photography</p>
+        <p className="eyebrow">Photography & video</p>
         <h1 className="display-title mt-5 text-[3rem] text-navy md:text-[4rem]">{property.title}</h1>
-        <p className="mt-4 text-sm text-muted">Manage the images visitors see and choose the cover for listings and search results.</p>
+        <p className="mt-4 text-sm text-muted">Manage the images and videos visitors see, archive media, and choose the cover for listings and search results.</p>
       </div>
-      <ImageManager propertyId={property.id} images={property.images} />
+      <ImageManager propertyId={property.id} images={property.images} videos={property.videos} />
     </div>
   );
 }

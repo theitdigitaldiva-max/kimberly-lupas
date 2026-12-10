@@ -1,20 +1,26 @@
--- First administrator setup (manual only; this file intentionally contains no active SQL).
---
--- After applying 0001_initial.sql to the new Supabase project:
--- 1. Create the owner in Supabase Authentication > Users with Auto Confirm User enabled.
--- 2. Copy that Auth user's UUID and email.
--- 3. Replace both placeholders below, uncomment the statement, and run it in the SQL Editor.
---
--- This creates the immutable super administrator. Database triggers prevent this account
--- from being deleted, demoted, or reassigned through the admin website or Auth cascade.
+begin;
 
--- MANUAL SUPER ADMIN GRANT — replace both placeholders before uncommenting:
--- INSERT INTO public.admin_users (user_id, email, role)
--- VALUES (
---   'REPLACE_WITH_AUTH_USER_UUID',
---   'REPLACE_WITH_ADMIN_EMAIL',
---   'super_admin'
--- )
--- ON CONFLICT (user_id) DO UPDATE
--- SET email = EXCLUDED.email,
---     role = 'super_admin';
+do $$
+declare
+  auth_user_count integer;
+  admin_user_id uuid;
+  admin_email text;
+begin
+  select count(*) into auth_user_count from auth.users;
+
+  if auth_user_count <> 1 then
+    raise exception 'Expected exactly one Auth user before super-admin bootstrap.';
+  end if;
+
+  select id, email into admin_user_id, admin_email
+  from auth.users;
+
+  insert into public.admin_users (user_id, email, role)
+  values (admin_user_id, admin_email, 'super_admin')
+  on conflict (user_id) do update
+  set email = excluded.email,
+      role = 'super_admin';
+end;
+$$;
+
+commit;

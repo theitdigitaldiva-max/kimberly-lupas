@@ -1,15 +1,15 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { z } from "zod";
 import { slugify } from "@/lib/format";
 import { requireAdmin } from "@/lib/supabase/auth";
 
 export type PropertyFormState = {
-  status: "idle" | "error";
+  status: "idle" | "error" | "success";
   message: string;
   fieldErrors?: Record<string, string>;
+  propertyId?: string;
 };
 
 const propertySchema = z.object({
@@ -79,6 +79,19 @@ export async function saveProperty(
   }
 
   const { id, ...values } = parsed.data;
+
+  if (id) {
+    const { data: existing, error: existingError } = await supabase
+      .from("properties")
+      .select("archived_at")
+      .eq("id", id)
+      .maybeSingle();
+    if (existingError || !existing) {
+      return { status: "error", message: "The property could not be saved. Please try again." };
+    }
+    if (existing.archived_at) values.published = false;
+  }
+
   const query = id
     ? supabase.from("properties").update({ ...values, updated_at: new Date().toISOString() }).eq("id", id).select("id").maybeSingle()
     : supabase.from("properties").insert({ ...values, created_by: user.id }).select("id").single();
@@ -92,44 +105,73 @@ export async function saveProperty(
   }
 
   const propertyId = data?.id ?? id;
+  if (!propertyId) {
+    return { status: "error", message: "The property could not be saved. Please try again." };
+  }
+
   revalidatePath("/");
   revalidatePath("/properties");
   revalidatePath("/admin/properties");
-  if (propertyId) {
-    revalidatePath(`/properties/${parsed.data.slug}`);
-    revalidatePath(`/admin/properties/${propertyId}/edit`);
-    redirect(`/admin/properties/${propertyId}/edit?saved=1`);
-  }
-  redirect("/admin/properties");
+  revalidatePath(`/properties/${parsed.data.slug}`);
+  revalidatePath(`/admin/properties/${propertyId}/edit`);
+  revalidatePath(`/admin/properties/${propertyId}/images`);
+  return { status: "success", message: "Property saved.", propertyId };
 }
 
 export async function togglePublished(formData: FormData) {
   const { supabase } = await requireAdmin();
   const id = text(formData, "id");
   const published = text(formData, "published") === "true";
-  const { error } = await supabase.from("properties").update({ published, updated_at: new Date().toISOString() }).eq("id", id);
+  const { error } = await supabase
+    .from("properties")
+    .update({ published, updated_at: new Date().toISOString() })
+    .eq("id", id)
+    .is("archived_at", null);
   if (error) throw new Error("Unable to update the publishing status.");
   revalidatePath("/");
   revalidatePath("/properties");
   revalidatePath("/admin/properties");
 }
 
-export async function deleteProperty(id: string): Promise<{ error: string } | void> {
+export async function archiveProperty(id: string): Promise<{ error: string } | void> {
+  if (!z.string().uuid().safeParse(id).success) return { error: "This property could not be identified." };
   const { supabase } = await requireAdmin();
-  const { data: images, error: imageError } = await supabase.from("property_images").select("storage_path").eq("property_id", id);
-  if (imageError) return { error: "Unable to prepare this property for deletion." };
-
-  if (images?.length) {
-    const { error: storageError } = await supabase.storage.from("property-images").remove(images.map((image) => image.storage_path));
-    if (storageError) return { error: "The property images could not be removed. Please try again." };
-  }
-
-  const { error } = await supabase.from("properties").delete().eq("id", id);
-  if (error) return { error: "The property could not be deleted. Please try again." };
+  const { data, error } = await supabase
+    .from("properties")
+    .update({ archived_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+    .eq("id", id)
+    .is("archived_at", null)
+    .select("slug")
+    .maybeSingle();
+  if (error) return { error: "The property could not be archived. Please try again." };
+  if (!data) return { error: "This property could not be found or is already archived." };
 
   revalidatePath("/");
   revalidatePath("/properties");
   revalidatePath("/admin/properties");
-  redirect("/admin/properties");
+  revalidatePath(`/properties/${data.slug}`);
+  revalidatePath(`/admin/properties/${id}/edit`);
+  revalidatePath(`/admin/properties/${id}/images`);
+}
+
+export async function restoreProperty(id: string): Promise<{ error: string } | void> {
+  if (!z.string().uuid().safeParse(id).success) return { error: "This property could not be identified." };
+  const { supabase } = await requireAdmin();
+  const { data, error } = await supabase
+    .from("properties")
+    .update({ archived_at: null, updated_at: new Date().toISOString() })
+    .eq("id", id)
+    .not("archived_at", "is", null)
+    .select("slug")
+    .maybeSingle();
+  if (error) return { error: "The property could not be restored. Please try again." };
+  if (!data) return { error: "This property could not be found or is not archived." };
+
+  revalidatePath("/");
+  revalidatePath("/properties");
+  revalidatePath("/admin/properties");
+  revalidatePath(`/properties/${data.slug}`);
+  revalidatePath(`/admin/properties/${id}/edit`);
+  revalidatePath(`/admin/properties/${id}/images`);
 }
 

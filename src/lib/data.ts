@@ -12,6 +12,8 @@ import {
   type Property,
   type PropertyImage,
   type PropertyImageWithUrl,
+  type PropertyVideo,
+  type PropertyVideoWithUrl,
   type PropertyWithImages,
   type SiteSettings,
 } from "@/lib/types";
@@ -52,30 +54,56 @@ async function attachSignedImages(
   supabase: SupabaseClient,
   properties: Property[],
   includeUnsigned = false,
+  includeVideos = false,
 ): Promise<PropertyWithImages[]> {
   if (properties.length === 0) return [];
 
   const propertyIds = properties.map((property) => property.id);
-  const { data, error } = await supabase
+  let imageQuery = supabase
     .from("property_images")
     .select("*")
     .in("property_id", propertyIds)
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });
+  let videoQuery = supabase
+    .from("property_videos")
+    .select("*")
+    .in("property_id", propertyIds)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
 
-  if (error) throw new Error(`Unable to load property images: ${error.message}`);
+  if (!includeUnsigned) {
+    imageQuery = imageQuery.is("archived_at", null);
+    videoQuery = videoQuery.is("archived_at", null);
+  }
 
-  const images = (data ?? []) as PropertyImage[];
+  const [{ data: imageData, error: imageError }, { data: videoData, error: videoError }] = await Promise.all([
+    imageQuery,
+    includeVideos ? videoQuery : Promise.resolve({ data: [] as PropertyVideo[], error: null }),
+  ]);
+
+  if (imageError) throw new Error(`Unable to load property images: ${imageError.message}`);
+  if (videoError) throw new Error(`Unable to load property videos: ${videoError.message}`);
+
+  const images = (imageData ?? []) as PropertyImage[];
+  const videos = (videoData ?? []) as PropertyVideo[];
   const signedUrls = new Map<string, string>();
+  const signedVideoUrls = new Map<string, string>();
 
-  await Promise.all(
-    images.map(async (image) => {
+  await Promise.all([
+    ...images.map(async (image) => {
       const { data: signed, error: signError } = await supabase.storage
         .from("property-images")
         .createSignedUrl(image.storage_path, 3600);
       if (!signError && signed?.signedUrl) signedUrls.set(image.id, signed.signedUrl);
     }),
-  );
+    ...videos.map(async (video) => {
+      const { data: signed, error: signError } = await supabase.storage
+        .from("property-videos")
+        .createSignedUrl(video.storage_path, 3600);
+      if (!signError && signed?.signedUrl) signedVideoUrls.set(video.id, signed.signedUrl);
+    }),
+  ]);
 
   return properties.map((property) => {
     const imagesWithUrls = images
@@ -84,9 +112,16 @@ async function attachSignedImages(
         ...image,
         url: signedUrls.get(image.id) ?? "",
       }));
+    const videosWithUrls = videos
+      .filter((video) => video.property_id === property.id)
+      .map((video): PropertyVideoWithUrl => ({
+        ...video,
+        url: signedVideoUrls.get(video.id) ?? "",
+      }));
     return {
       ...property,
       images: includeUnsigned ? imagesWithUrls : imagesWithUrls.filter((image) => image.url),
+      videos: includeUnsigned ? videosWithUrls : videosWithUrls.filter((video) => video.url),
     };
   });
 }
@@ -111,7 +146,7 @@ export async function getPublicProperties(filters: PropertyFilters = {}): Promis
   }
 
   const supabase = await createServerSupabaseClient();
-  let query = supabase.from("properties").select("*").eq("published", true);
+  let query = supabase.from("properties").select("*").eq("published", true).is("archived_at", null);
 
   if (filters.q?.trim()) {
     const value = filters.q.trim().replace(/\\/g, "\\\\").replace(/"/g, '\\"');
@@ -149,12 +184,13 @@ export async function getPropertyBySlug(slug: string) {
     .select("*")
     .eq("slug", slug)
     .eq("published", true)
+    .is("archived_at", null)
     .maybeSingle();
 
   if (error) throw new Error(`Unable to load this property: ${error.message}`);
   if (!data) return null;
 
-  const [property] = await attachSignedImages(supabase, [data as Property]);
+  const [property] = await attachSignedImages(supabase, [data as Property], false, true);
   return property;
 }
 
@@ -184,7 +220,7 @@ export async function getAdminProperty(id: string) {
   if (error) throw new Error(`Unable to load this listing: ${error.message}`);
   if (!data) return null;
 
-  const [property] = await attachSignedImages(supabase, [data as Property], true);
+  const [property] = await attachSignedImages(supabase, [data as Property], true, true);
   return property;
 }
 
@@ -216,7 +252,7 @@ export async function getAdminUsers(): Promise<AdminUser[]> {
 export async function getDashboardData() {
   const { supabase } = await requireAdmin();
   const [properties, inquiries, newInquiries] = await Promise.all([
-    supabase.from("properties").select("*", { count: "exact", head: true }),
+    supabase.from("properties").select("*", { count: "exact", head: true }).is("archived_at", null),
     supabase.from("inquiries").select("*", { count: "exact", head: true }),
     supabase.from("inquiries").select("*", { count: "exact", head: true }).eq("status", "new"),
   ]);
@@ -252,7 +288,7 @@ export async function getPublicPropertySlugs() {
   }
 
   const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase.from("properties").select("slug").eq("published", true);
+  const { data, error } = await supabase.from("properties").select("slug").eq("published", true).is("archived_at", null);
   if (error) throw new Error(`Unable to load property URLs: ${error.message}`);
   return (data ?? []) as { slug: string }[];
 }

@@ -13,6 +13,11 @@ const imageIdsSchema = z.object({
   imageId: z.string().uuid(),
 });
 
+const videoIdsSchema = z.object({
+  propertyId: z.string().uuid(),
+  videoId: z.string().uuid(),
+});
+
 export type ImageFormState = {
   status: "idle" | "error" | "success";
   message: string;
@@ -46,6 +51,7 @@ async function revalidateProperty(propertyId: string, slug?: string) {
   revalidatePath("/");
   revalidatePath("/properties");
   revalidatePath(`/admin/properties/${propertyId}/images`);
+  revalidatePath(`/admin/properties/${propertyId}/edit`);
   if (slug) revalidatePath(`/properties/${slug}`);
 }
 
@@ -146,6 +152,7 @@ export async function updatePropertyImage(formData: FormData): Promise<ImageActi
     .select("property_id, properties(slug)")
     .eq("id", parsed.data.imageId)
     .eq("property_id", parsed.data.propertyId)
+    .is("archived_at", null)
     .maybeSingle();
   if (imageError || !image) return { error: "This image could not be found." };
 
@@ -153,7 +160,8 @@ export async function updatePropertyImage(formData: FormData): Promise<ImageActi
     .from("property_images")
     .update({ alt_text: altText, sort_order: sortOrder })
     .eq("id", parsed.data.imageId)
-    .eq("property_id", parsed.data.propertyId);
+    .eq("property_id", parsed.data.propertyId)
+    .is("archived_at", null);
   if (error) return { error: "The image details could not be saved." };
 
   const slug = image.properties[0]?.slug;
@@ -174,20 +182,23 @@ export async function setPropertyCover(formData: FormData): Promise<ImageActionR
     .select("property_id, properties(slug)")
     .eq("id", parsed.data.imageId)
     .eq("property_id", parsed.data.propertyId)
+    .is("archived_at", null)
     .maybeSingle();
   if (imageError || !image) return { error: "This image could not be found." };
 
   const { error: clearError } = await supabase
     .from("property_images")
     .update({ is_cover: false })
-    .eq("property_id", parsed.data.propertyId);
+    .eq("property_id", parsed.data.propertyId)
+    .is("archived_at", null);
   if (clearError) return { error: "The cover image could not be changed." };
 
   const { error } = await supabase
     .from("property_images")
     .update({ is_cover: true })
     .eq("id", parsed.data.imageId)
-    .eq("property_id", parsed.data.propertyId);
+    .eq("property_id", parsed.data.propertyId)
+    .is("archived_at", null);
   if (error) return { error: "The cover image could not be changed." };
 
   const slug = image.properties[0]?.slug;
@@ -195,7 +206,7 @@ export async function setPropertyCover(formData: FormData): Promise<ImageActionR
   return { success: true };
 }
 
-export async function deletePropertyImage(formData: FormData): Promise<ImageActionResult> {
+export async function archivePropertyImage(formData: FormData): Promise<ImageActionResult> {
   const { supabase } = await requireAdmin();
   const parsed = imageIdsSchema.safeParse({
     propertyId: text(formData, "propertyId"),
@@ -205,23 +216,143 @@ export async function deletePropertyImage(formData: FormData): Promise<ImageActi
 
   const { data: image, error: imageError } = await supabase
     .from("property_images")
-    .select("storage_path, property_id, properties(slug)")
+    .select("property_id, is_cover, properties(slug)")
     .eq("id", parsed.data.imageId)
     .eq("property_id", parsed.data.propertyId)
+    .is("archived_at", null)
     .maybeSingle();
   if (imageError || !image) return { error: "This image could not be found." };
 
-  const { error: storageError } = await supabase.storage.from(BUCKET).remove([image.storage_path]);
-  if (storageError) return { error: "The image file could not be removed. Please try again." };
+  const { error } = await supabase
+    .from("property_images")
+    .update({ archived_at: new Date().toISOString(), is_cover: false })
+    .eq("id", parsed.data.imageId)
+    .eq("property_id", parsed.data.propertyId);
+  if (error) return { error: "The image could not be archived. Please try again." };
+  await revalidateProperty(parsed.data.propertyId, image.properties[0]?.slug);
+
+  if (image.is_cover) {
+    const { data: nextCover } = await supabase
+      .from("property_images")
+      .select("id")
+      .eq("property_id", parsed.data.propertyId)
+      .is("archived_at", null)
+      .order("sort_order", { ascending: true })
+      .limit(1)
+      .maybeSingle();
+    if (nextCover) {
+      const { error: coverError } = await supabase
+        .from("property_images")
+        .update({ is_cover: true })
+        .eq("id", nextCover.id);
+      if (coverError) return { error: "The image was archived, but the next cover could not be selected." };
+    }
+  }
+
+  const slug = image.properties[0]?.slug;
+  await revalidateProperty(parsed.data.propertyId, slug);
+  return { success: true };
+}
+
+export async function restorePropertyImage(formData: FormData): Promise<ImageActionResult> {
+  const { supabase } = await requireAdmin();
+  const parsed = imageIdsSchema.safeParse({
+    propertyId: text(formData, "propertyId"),
+    imageId: text(formData, "imageId"),
+  });
+  if (!parsed.success) return { error: "This image could not be identified." };
+
+  const { data: image, error: imageError } = await supabase
+    .from("property_images")
+    .select("property_id, properties(slug)")
+    .eq("id", parsed.data.imageId)
+    .eq("property_id", parsed.data.propertyId)
+    .not("archived_at", "is", null)
+    .maybeSingle();
+  if (imageError || !image) return { error: "This archived image could not be found." };
 
   const { error } = await supabase
     .from("property_images")
-    .delete()
+    .update({ archived_at: null, is_cover: false })
     .eq("id", parsed.data.imageId)
     .eq("property_id", parsed.data.propertyId);
-  if (error) return { error: "The image record could not be removed. Please try again." };
+  if (error) return { error: "The image could not be restored. Please try again." };
+  await revalidateProperty(parsed.data.propertyId, image.properties[0]?.slug);
+
+  const { data: currentCover } = await supabase
+    .from("property_images")
+    .select("id")
+    .eq("property_id", parsed.data.propertyId)
+    .is("archived_at", null)
+    .eq("is_cover", true)
+    .maybeSingle();
+  if (!currentCover) {
+    const { error: coverError } = await supabase
+      .from("property_images")
+      .update({ is_cover: true })
+      .eq("id", parsed.data.imageId);
+    if (coverError) return { error: "The image was restored, but it could not be selected as the cover." };
+  }
 
   const slug = image.properties[0]?.slug;
+  await revalidateProperty(parsed.data.propertyId, slug);
+  return { success: true };
+}
+
+export async function archivePropertyVideo(formData: FormData): Promise<ImageActionResult> {
+  const { supabase } = await requireAdmin();
+  const parsed = videoIdsSchema.safeParse({
+    propertyId: text(formData, "propertyId"),
+    videoId: text(formData, "videoId"),
+  });
+  if (!parsed.success) return { error: "This video could not be identified." };
+
+  const { data: video, error: videoError } = await supabase
+    .from("property_videos")
+    .select("property_id, properties(slug)")
+    .eq("id", parsed.data.videoId)
+    .eq("property_id", parsed.data.propertyId)
+    .is("archived_at", null)
+    .maybeSingle();
+  if (videoError || !video) return { error: "This video could not be found." };
+
+  const { error } = await supabase
+    .from("property_videos")
+    .update({ archived_at: new Date().toISOString() })
+    .eq("id", parsed.data.videoId)
+    .eq("property_id", parsed.data.propertyId);
+  if (error) return { error: "The video could not be archived. Please try again." };
+
+  const slug = video.properties[0]?.slug;
+  await revalidateProperty(parsed.data.propertyId, slug);
+  return { success: true };
+}
+
+export async function restorePropertyVideo(formData: FormData): Promise<ImageActionResult> {
+  const { supabase } = await requireAdmin();
+  const parsed = videoIdsSchema.safeParse({
+    propertyId: text(formData, "propertyId"),
+    videoId: text(formData, "videoId"),
+  });
+  if (!parsed.success) return { error: "This video could not be identified." };
+
+  const { data: video, error: videoError } = await supabase
+    .from("property_videos")
+    .select("property_id, properties(slug)")
+    .eq("id", parsed.data.videoId)
+    .eq("property_id", parsed.data.propertyId)
+    .not("archived_at", "is", null)
+    .maybeSingle();
+  if (videoError || !video) return { error: "This archived video could not be found." };
+
+  const { error } = await supabase
+    .from("property_videos")
+    .update({ archived_at: null })
+    .eq("id", parsed.data.videoId)
+    .eq("property_id", parsed.data.propertyId);
+  if (error) return { error: "The video could not be restored. Please try again." };
+
+  const slug = video.properties[0]?.slug;
   await revalidateProperty(parsed.data.propertyId, slug);
   return { success: true };
 }

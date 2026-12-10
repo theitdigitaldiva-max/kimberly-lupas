@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Building2, Compass, HeartHandshake, KeyRound } from "lucide-react";
 import PropertyCard from "@/components/property-card";
+import RecoveryRedirect from "@/components/recovery-redirect";
 import SearchForm from "@/components/search-form";
 import SiteShell from "@/components/site-shell";
 import { getFeaturedProperties, getSiteSettings } from "@/lib/data";
@@ -43,6 +44,7 @@ export default async function HomePage() {
 
   return (
     <SiteShell>
+      <RecoveryRedirect />
       <section className="relative isolate overflow-hidden bg-navy">
         <Image
           src="/images/hero-house.jpg"

@@ -28,7 +28,7 @@ export default async function EditPropertyPage({
           <h1 className="display-title mt-5 text-[3rem] text-navy md:text-[4rem]">{property.title}</h1>
           {query.saved && <p className="mt-4 inline-flex items-center gap-2 text-sm text-[#286044]"><CheckCircle2 className="size-4" /> Changes saved.</p>}
         </div>
-        <Link href={`/admin/properties/${property.id}/images`} className="btn-outline self-start sm:self-auto"><ImagePlus className="size-4" /> Manage images</Link>
+        <Link href={`/admin/properties/${property.id}/images`} className="btn-outline self-start sm:self-auto"><ImagePlus className="size-4" /> Manage media</Link>
       </div>
       <div className="mt-9"><PropertyForm property={property} action={saveProperty} /></div>
     </div>

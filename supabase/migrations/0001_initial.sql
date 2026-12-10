@@ -206,7 +206,6 @@ alter table public.properties enable row level security;
 alter table public.property_images enable row level security;
 alter table public.inquiries enable row level security;
 alter table public.site_settings enable row level security;
-alter table storage.objects enable row level security;
 
 -- Remove broad default table privileges and grant only the operations each role needs.
 -- RLS policies below remain the authoritative row-level authorization layer.

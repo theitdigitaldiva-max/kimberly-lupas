@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Administrator sign in", robots: { in
 export default async function AdminLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; reset?: string }>;
 }) {
   const params = await searchParams;
   const settings = await getSiteSettings();
@@ -46,6 +46,7 @@ export default async function AdminLoginPage({
           </div>
           {params.error === "unauthorized" && <div role="alert" className="form-alert form-alert-error mt-6">This account does not have administrator access.</div>}
           {params.error === "setup" && <div role="alert" className="form-alert form-alert-error mt-6">Supabase is not configured yet. Add the project URL and public anon key, then try again.</div>}
+          {params.reset === "success" && <div role="status" className="form-alert form-alert-success mt-6">Your password was updated successfully. Sign in with your new password.</div>}
           <LoginForm configured={configured} />
           <p className="mt-8 border-t border-sand pt-6 text-xs leading-6 text-muted">Access is limited to approved administrators. There is no public account registration.</p>
         </div>

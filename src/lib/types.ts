@@ -60,6 +60,7 @@ export interface Property {
   amenities: string[]
   featured: boolean
   published: boolean
+  archived_at: string | null
   created_by: string | null
   created_at: string
   updated_at: string
@@ -67,6 +68,7 @@ export interface Property {
 
 export interface PropertyWithImages extends Property {
   images: PropertyImageWithUrl[]
+  videos: PropertyVideoWithUrl[]
 }
 
 export interface PropertyImage {
@@ -76,10 +78,26 @@ export interface PropertyImage {
   alt_text: string
   sort_order: number
   is_cover: boolean
+  archived_at: string | null
   created_at: string
 }
 
 export interface PropertyImageWithUrl extends PropertyImage {
+  url: string
+}
+
+export interface PropertyVideo {
+  id: string
+  property_id: string
+  storage_path: string
+  title: string
+  mime_type: string
+  sort_order: number
+  archived_at: string | null
+  created_at: string
+}
+
+export interface PropertyVideoWithUrl extends PropertyVideo {
   url: string
 }
 

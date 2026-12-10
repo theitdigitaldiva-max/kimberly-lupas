@@ -29,6 +29,7 @@ export default async function PropertyDetailPage({ params }: Props) {
   if (!property) notFound();
 
   const related = await getRelatedProperties(property);
+  const cover = property.images.find((image) => image.is_cover) ?? property.images[0];
   const facts = [
     { icon: BedDouble, label: "Bedrooms", value: property.bedrooms === null ? "—" : property.bedrooms },
     { icon: Bath, label: "Bathrooms", value: property.bathrooms === null ? "—" : property.bathrooms },
@@ -66,6 +67,23 @@ export default async function PropertyDetailPage({ params }: Props) {
       <div className="container-wide grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
         <div>
           <PropertyGallery images={property.images} title={property.title} />
+          {property.videos.length > 0 && (
+            <section className="mt-8">
+              <p className="eyebrow">Property tour</p>
+              <h2 className="mt-3 font-serif text-3xl text-navy">Watch the video.</h2>
+              <div className="mt-6 grid gap-6">
+                {property.videos.map((video) => (
+                  <figure key={video.id} className="border border-sand bg-white p-3">
+                    <video controls preload="metadata" poster={cover?.url} className="aspect-video w-full bg-navy object-contain">
+                      <source src={video.url} type={video.mime_type} />
+                      Your browser does not support embedded videos.
+                    </video>
+                    {video.title && <figcaption className="px-2 py-3 text-xs font-semibold text-navy">{video.title}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
           <div className="mt-8 grid grid-cols-2 border border-sand bg-white sm:grid-cols-3 lg:grid-cols-5">
             {facts.map((fact) => (
               <div key={fact.label} className="border-b border-r border-sand p-4 last:border-r-0 sm:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n)]:border-r lg:[&:nth-child(5n)]:border-r-0">

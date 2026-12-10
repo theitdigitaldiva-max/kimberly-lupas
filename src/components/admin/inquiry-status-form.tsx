@@ -23,7 +23,7 @@ export default function InquiryStatusForm({ id, status }: { id: string; status: 
       <input type="hidden" name="id" value={id} />
       <div>
         <label htmlFor={`status-${id}`} className="label">Inquiry status</label>
-        <select id={`status-${id}`} name="status" defaultValue={status} disabled={pending} className="field !min-h-10 !w-auto !py-2 text-xs">
+        <select key={status} id={`status-${id}`} name="status" defaultValue={status} disabled={pending} className="field !min-h-10 !w-auto !py-2 text-xs">
           {INQUIRY_STATUSES.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
       </div>
