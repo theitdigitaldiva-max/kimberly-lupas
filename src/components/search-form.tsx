@@ -1,8 +1,8 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { useState, type ChangeEvent, type ClipboardEvent, type Dispatch, type SetStateAction } from "react";
-import { normalizeNumberText, trimNumericInput } from "@/lib/format";
+import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
+import { formatNumberText, trimNumericInput } from "@/lib/format";
 import { PROPERTY_STATUSES, type PropertyTypeOption } from "@/lib/types";
 
 export type SearchValues = {
@@ -17,13 +17,7 @@ export type SearchValues = {
 function numericField(set: Dispatch<SetStateAction<string>>) {
   return {
     onChange: (event: ChangeEvent<HTMLInputElement>) => set(trimNumericInput(event.target.value)),
-    onBlur: () => set((current) => normalizeNumberText(current)),
-    onPaste: (event: ClipboardEvent<HTMLInputElement>) => {
-      const pasted = normalizeNumberText(event.clipboardData.getData("text"));
-      if (!pasted) return;
-      event.preventDefault();
-      set(pasted);
-    },
+    onBlur: () => set((current) => formatNumberText(current)),
   };
 }
 
@@ -36,8 +30,8 @@ export default function SearchForm({
   compact?: boolean;
   propertyTypes: PropertyTypeOption[];
 }) {
-  const [minPrice, setMinPrice] = useState(normalizeNumberText(initialValues.minPrice ?? ""));
-  const [maxPrice, setMaxPrice] = useState(normalizeNumberText(initialValues.maxPrice ?? ""));
+  const [minPrice, setMinPrice] = useState(formatNumberText(initialValues.minPrice ?? ""));
+  const [maxPrice, setMaxPrice] = useState(formatNumberText(initialValues.maxPrice ?? ""));
   const prefix = compact ? "compact-" : "hero-";
 
   return (

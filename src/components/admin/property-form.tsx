@@ -4,7 +4,7 @@ import { useActionState, useCallback, useEffect, useMemo, useRef, useState } fro
 import { useRouter } from "next/navigation";
 import { Film, ImagePlus, LoaderCircle, RotateCcw, Save, Upload, X } from "lucide-react";
 import type { PropertyFormState } from "@/app/admin/actions/properties";
-import { normalizeNumberText, titleCase, trimNumericInput } from "@/lib/format";
+import { formatNumberText, titleCase, trimNumericInput } from "@/lib/format";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { PROPERTY_STATUSES, type PropertyTypeOption, type PropertyWithImages } from "@/lib/types";
 
@@ -17,13 +17,6 @@ const VIDEO_TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"]);
 type Action = (state: PropertyFormState, formData: FormData) => Promise<PropertyFormState>;
 type DetectedMedia = { mime: string; extension: string };
 type MediaFile = { id: string; file: File; detected: DetectedMedia };
-
-function groupForPreview(value: string) {
-  const parsed = Number(normalizeNumberText(value));
-  return Number.isFinite(parsed) && parsed > 0
-    ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(parsed)
-    : "";
-}
 
 function formatBytes(bytes: number) {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -86,8 +79,7 @@ export default function PropertyForm({
       { value: property.property_type, label: property.property_type_label || titleCase(property.property_type) },
     ].sort((a, b) => a.label.localeCompare(b.label));
   }, [property, propertyTypes]);
-  const [price, setPrice] = useState(property ? String(property.price) : "");
-  const pricePreview = groupForPreview(price);
+  const [price, setPrice] = useState(property ? formatNumberText(String(property.price)) : "");
   const [selectedImages, setSelectedImages] = useState<MediaFile[]>([]);
   const [selectedVideos, setSelectedVideos] = useState<MediaFile[]>([]);
   const [createdPropertyId, setCreatedPropertyId] = useState<string | null>(null);
@@ -308,15 +300,9 @@ export default function PropertyForm({
           </div>
           <div>
             <label htmlFor="property-price" className="label">Price</label>
-            <input id="property-price" name="price" required inputMode="decimal" value={price} onChange={(event) => setPrice(trimNumericInput(event.target.value))} onBlur={() => setPrice((current) => normalizeNumberText(current))} onPaste={(event) => { const pasted = normalizeNumberText(event.clipboardData.getData("text")); if (pasted) { event.preventDefault(); setPrice(pasted); } }} className="field" placeholder="25000000" aria-invalid={Boolean(error("price"))} />
+            <input id="property-price" name="price" required inputMode="decimal" value={price} onChange={(event) => setPrice(trimNumericInput(event.target.value))} onBlur={() => setPrice((current) => formatNumberText(current))} className="field" placeholder="25,000,000" aria-invalid={Boolean(error("price"))} />
             {error("price") && <p className="field-error">{error("price")}</p>}
-            {!error("price") && (
-              <p className="mt-1 text-xs text-muted">
-                {pricePreview
-                  ? `Shows as ${pricePreview} — commas and decimals are handled for you.`
-                  : "Type or paste the amount any way you like; the site adds the formatting."}
-              </p>
-            )}
+            {!error("price") && <p className="mt-1 text-xs text-muted">Type or paste the amount however you like — the commas are added when you move to another field.</p>}
           </div>
           <div>
             <label htmlFor="property-currency" className="label">Currency code</label>

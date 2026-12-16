@@ -62,6 +62,18 @@ export function normalizeNumberText(value: string) {
   return `${whole}.${tail}`;
 }
 
+// Keeps the amount she meant and writes it back with the separators she didn't have to type.
+export function formatNumberText(value: string) {
+  const normalized = normalizeNumberText(value);
+  if (!normalized) return "";
+
+  const [wholePart, fraction = ""] = normalized.split(".");
+  const digits = (wholePart || "0").replace(/^0+(?=\d)/, "");
+  const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+  return fraction ? `${grouped}.${fraction}` : grouped;
+}
+
 export function formatDate(value: string) {
   return new Intl.DateTimeFormat("en-PH", {
     month: "short",
