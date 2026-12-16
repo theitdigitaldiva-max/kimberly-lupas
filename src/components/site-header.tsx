@@ -72,7 +72,7 @@ export default function SiteHeader({
             );
           })}
         </nav>
-        <Link href="/properties" className="btn-primary hidden !min-h-[2.85rem] !px-5 md:inline-flex">
+        <Link href="/properties" className="btn-primary hidden! md:inline-flex! min-h-[2.85rem]! px-5!">
           Explore properties
         </Link>
         <button
@@ -104,7 +104,7 @@ export default function SiteHeader({
                 {link.label}
               </Link>
             ))}
-            <Link href="/properties" onClick={() => setOpen(false)} className="btn-primary mt-5 md:hidden">
+            <Link href="/properties" onClick={() => setOpen(false)} className="btn-primary mt-5 md:hidden!">
               Explore properties
             </Link>
           </div>
