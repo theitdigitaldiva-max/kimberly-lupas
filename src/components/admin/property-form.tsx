@@ -4,7 +4,7 @@ import { useActionState, useCallback, useEffect, useMemo, useRef, useState } fro
 import { useRouter } from "next/navigation";
 import { Film, ImagePlus, LoaderCircle, RotateCcw, Save, Upload, X } from "lucide-react";
 import type { PropertyFormState } from "@/app/admin/actions/properties";
-import { formatIntegerInput, titleCase } from "@/lib/format";
+import { digitsOnly, titleCase } from "@/lib/format";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { PROPERTY_STATUSES, type PropertyTypeOption, type PropertyWithImages } from "@/lib/types";
 
@@ -79,7 +79,7 @@ export default function PropertyForm({
       { value: property.property_type, label: property.property_type_label || titleCase(property.property_type) },
     ].sort((a, b) => a.label.localeCompare(b.label));
   }, [property, propertyTypes]);
-  const [price, setPrice] = useState(property ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(property.price) : "");
+  const [price, setPrice] = useState(property ? String(property.price) : "");
   const [selectedImages, setSelectedImages] = useState<MediaFile[]>([]);
   const [selectedVideos, setSelectedVideos] = useState<MediaFile[]>([]);
   const [createdPropertyId, setCreatedPropertyId] = useState<string | null>(null);
@@ -300,8 +300,9 @@ export default function PropertyForm({
           </div>
           <div>
             <label htmlFor="property-price" className="label">Price</label>
-            <input id="property-price" name="price" required inputMode="numeric" value={price} onChange={(event) => setPrice(formatIntegerInput(event.target.value))} className="field" placeholder="25,000,000" aria-invalid={Boolean(error("price"))} />
+            <input id="property-price" name="price" required inputMode="numeric" value={price} onChange={(event) => setPrice(digitsOnly(event.target.value))} className="field" placeholder="25000000" aria-invalid={Boolean(error("price"))} />
             {error("price") && <p className="field-error">{error("price")}</p>}
+            {!error("price") && <p className="mt-1 text-xs text-muted">Type digits only. The price is formatted automatically where it is shown.</p>}
           </div>
           <div>
             <label htmlFor="property-currency" className="label">Currency code</label>

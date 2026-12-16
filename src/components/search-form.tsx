@@ -2,7 +2,7 @@
 
 import { Search } from "lucide-react";
 import { useState } from "react";
-import { formatIntegerInput } from "@/lib/format";
+import { digitsOnly } from "@/lib/format";
 import { PROPERTY_STATUSES, type PropertyTypeOption } from "@/lib/types";
 
 export type SearchValues = {
@@ -23,8 +23,8 @@ export default function SearchForm({
   compact?: boolean;
   propertyTypes: PropertyTypeOption[];
 }) {
-  const [minPrice, setMinPrice] = useState(initialValues.minPrice ?? "");
-  const [maxPrice, setMaxPrice] = useState(initialValues.maxPrice ?? "");
+  const [minPrice, setMinPrice] = useState(digitsOnly(initialValues.minPrice ?? ""));
+  const [maxPrice, setMaxPrice] = useState(digitsOnly(initialValues.maxPrice ?? ""));
   const prefix = compact ? "compact-" : "hero-";
 
   return (
@@ -53,11 +53,11 @@ export default function SearchForm({
       </div>
       <div className="lg:basis-36">
         <label htmlFor={`${prefix}minPrice`} className="label">Min price</label>
-        <input id={`${prefix}minPrice`} name="minPrice" type="text" inputMode="numeric" autoComplete="off" value={minPrice} onChange={(event) => setMinPrice(formatIntegerInput(event.target.value))} placeholder="No minimum" className="field" />
+        <input id={`${prefix}minPrice`} name="minPrice" type="text" inputMode="numeric" autoComplete="off" value={minPrice} onChange={(event) => setMinPrice(digitsOnly(event.target.value))} placeholder="No minimum" className="field" />
       </div>
       <div className="lg:basis-36">
         <label htmlFor={`${prefix}maxPrice`} className="label">Max price</label>
-        <input id={`${prefix}maxPrice`} name="maxPrice" type="text" inputMode="numeric" autoComplete="off" value={maxPrice} onChange={(event) => setMaxPrice(formatIntegerInput(event.target.value))} placeholder="No maximum" className="field" />
+        <input id={`${prefix}maxPrice`} name="maxPrice" type="text" inputMode="numeric" autoComplete="off" value={maxPrice} onChange={(event) => setMaxPrice(digitsOnly(event.target.value))} placeholder="No maximum" className="field" />
       </div>
       <div className="lg:basis-28">
         <label htmlFor={`${prefix}beds`} className="label">Bedrooms</label>

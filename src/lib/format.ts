@@ -41,9 +41,8 @@ export function slugify(value: string) {
     .slice(0, 90);
 }
 
-export function formatIntegerInput(value: string) {
-  const digits = value.replace(/\D/g, "").slice(0, 12);
-  return digits ? new Intl.NumberFormat("en-US").format(Number(digits)) : "";
+export function digitsOnly(value: string) {
+  return value.replace(/\D/g, "").slice(0, 12);
 }
 
 export function parseNumericInput(value: FormDataEntryValue | null) {
