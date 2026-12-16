@@ -1,8 +1,8 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { useState } from "react";
-import { digitsOnly } from "@/lib/format";
+import { useState, type ChangeEvent, type ClipboardEvent, type Dispatch, type SetStateAction } from "react";
+import { normalizeNumberText, trimNumericInput } from "@/lib/format";
 import { PROPERTY_STATUSES, type PropertyTypeOption } from "@/lib/types";
 
 export type SearchValues = {
@@ -14,6 +14,19 @@ export type SearchValues = {
   beds?: string;
 };
 
+function numericField(set: Dispatch<SetStateAction<string>>) {
+  return {
+    onChange: (event: ChangeEvent<HTMLInputElement>) => set(trimNumericInput(event.target.value)),
+    onBlur: () => set((current) => normalizeNumberText(current)),
+    onPaste: (event: ClipboardEvent<HTMLInputElement>) => {
+      const pasted = normalizeNumberText(event.clipboardData.getData("text"));
+      if (!pasted) return;
+      event.preventDefault();
+      set(pasted);
+    },
+  };
+}
+
 export default function SearchForm({
   initialValues = {},
   compact = false,
@@ -23,8 +36,8 @@ export default function SearchForm({
   compact?: boolean;
   propertyTypes: PropertyTypeOption[];
 }) {
-  const [minPrice, setMinPrice] = useState(digitsOnly(initialValues.minPrice ?? ""));
-  const [maxPrice, setMaxPrice] = useState(digitsOnly(initialValues.maxPrice ?? ""));
+  const [minPrice, setMinPrice] = useState(normalizeNumberText(initialValues.minPrice ?? ""));
+  const [maxPrice, setMaxPrice] = useState(normalizeNumberText(initialValues.maxPrice ?? ""));
   const prefix = compact ? "compact-" : "hero-";
 
   return (
@@ -53,11 +66,11 @@ export default function SearchForm({
       </div>
       <div className="lg:basis-36">
         <label htmlFor={`${prefix}minPrice`} className="label">Min price</label>
-        <input id={`${prefix}minPrice`} name="minPrice" type="text" inputMode="numeric" autoComplete="off" value={minPrice} onChange={(event) => setMinPrice(digitsOnly(event.target.value))} placeholder="No minimum" className="field" />
+        <input id={`${prefix}minPrice`} name="minPrice" type="text" inputMode="decimal" autoComplete="off" value={minPrice} {...numericField(setMinPrice)} placeholder="No minimum" className="field" />
       </div>
       <div className="lg:basis-36">
         <label htmlFor={`${prefix}maxPrice`} className="label">Max price</label>
-        <input id={`${prefix}maxPrice`} name="maxPrice" type="text" inputMode="numeric" autoComplete="off" value={maxPrice} onChange={(event) => setMaxPrice(digitsOnly(event.target.value))} placeholder="No maximum" className="field" />
+        <input id={`${prefix}maxPrice`} name="maxPrice" type="text" inputMode="decimal" autoComplete="off" value={maxPrice} {...numericField(setMaxPrice)} placeholder="No maximum" className="field" />
       </div>
       <div className="lg:basis-28">
         <label htmlFor={`${prefix}beds`} className="label">Bedrooms</label>

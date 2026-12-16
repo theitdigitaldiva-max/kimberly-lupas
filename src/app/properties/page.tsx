@@ -5,6 +5,7 @@ import PropertyCard from "@/components/property-card";
 import SearchForm, { type SearchValues } from "@/components/search-form";
 import SiteShell from "@/components/site-shell";
 import { getPublicProperties, getPropertyTypes, type PropertyFilters } from "@/lib/data";
+import { normalizeNumberText } from "@/lib/format";
 import { brandOgImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +28,7 @@ function first(value: string | string[] | undefined) {
 
 function numberParam(value: string | undefined) {
   if (!value) return undefined;
-  const parsed = Number(value.replace(/,/g, ""));
+  const parsed = Number(normalizeNumberText(value));
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
 }
 

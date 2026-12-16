@@ -41,14 +41,25 @@ export function slugify(value: string) {
     .slice(0, 90);
 }
 
-export function digitsOnly(value: string) {
-  return value.replace(/\D/g, "").slice(0, 12);
+export function trimNumericInput(value: string) {
+  return value.replace(/[^0-9.,]/g, "").slice(0, 20);
 }
 
-export function parseNumericInput(value: FormDataEntryValue | null) {
-  if (typeof value !== "string" || !value.trim()) return null;
-  const parsed = Number(value.replace(/,/g, ""));
-  return Number.isFinite(parsed) ? parsed : null;
+// Reads "49,105,780", "₱ 49.105.780", "12,500.00" and "49105780" as the same amount.
+export function normalizeNumberText(value: string) {
+  const cleaned = trimNumericInput(value);
+  if (!cleaned) return "";
+
+  const cut = Math.max(cleaned.lastIndexOf(","), cleaned.lastIndexOf("."));
+  if (cut === -1) return cleaned.slice(0, 12);
+
+  const tail = cleaned.slice(cut + 1);
+  const separatorCount = (cleaned.match(/[.,]/g) ?? []).length;
+  const isDecimal = tail.length > 0 && tail.length <= 2 && (cleaned[cut] === "." || separatorCount === 1);
+  if (!isDecimal) return cleaned.replace(/[.,]/g, "").slice(0, 12);
+
+  const whole = cleaned.slice(0, cut).replace(/[.,]/g, "").slice(0, 12);
+  return `${whole}.${tail}`;
 }
 
 export function formatDate(value: string) {

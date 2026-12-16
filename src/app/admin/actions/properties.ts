@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { slugify } from "@/lib/format";
+import { normalizeNumberText, slugify } from "@/lib/format";
 import { getPropertyTypes } from "@/lib/data";
 import { requireAdmin } from "@/lib/supabase/auth";
 
@@ -42,7 +42,9 @@ function text(formData: FormData, key: string) {
 function number(formData: FormData, key: string) {
   const value = text(formData, key);
   if (!value) return null;
-  const parsed = Number(value.replace(/,/g, ""));
+  const normalized = normalizeNumberText(value);
+  if (!normalized || normalized === ".") return Number.NaN;
+  const parsed = Number(normalized);
   return Number.isFinite(parsed) ? parsed : Number.NaN;
 }
 
