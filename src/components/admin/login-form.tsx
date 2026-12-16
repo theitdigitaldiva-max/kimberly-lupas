@@ -20,7 +20,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
       <div>
         <label htmlFor="admin-password" className="label">Password</label>
         <div className="relative">
-          <input id="admin-password" name="password" type={showPassword ? "text" : "password"} required autoComplete="current-password" className="field !pr-12" placeholder="Your password" disabled={!configured} />
+          <input id="admin-password" name="password" type={showPassword ? "text" : "password"} required autoComplete="current-password" className="field pr-12" placeholder="Your password" disabled={!configured} />
           <button
             type="button"
             onClick={() => setShowPassword((visible) => !visible)}

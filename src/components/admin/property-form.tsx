@@ -252,7 +252,7 @@ export default function PropertyForm({
         <div role="alert" className="form-alert form-alert-error">
           <p>Your property details were saved, but the media upload did not finish.</p>
           <p className="mt-1">{mediaError}</p>
-          <button type="button" onClick={() => void uploadMedia(activePropertyId)} className="btn-outline mt-4 !min-h-10 !px-4 text-xs">
+          <button type="button" onClick={() => void uploadMedia(activePropertyId)} className="btn-outline mt-4 min-h-10 px-4 text-xs">
             <RotateCcw className="size-3.5" /> Retry uploads
           </button>
         </div>
@@ -332,12 +332,12 @@ export default function PropertyForm({
         </div>
         <div className="mt-6">
           <label htmlFor="property-description" className="label">Description</label>
-          <textarea id="property-description" name="description" required minLength={20} maxLength={10000} defaultValue={property?.description} className="field !min-h-[12rem]" placeholder="Describe the home, setting, and what makes it distinctive." aria-invalid={Boolean(error("description"))} />
+          <textarea id="property-description" name="description" required minLength={20} maxLength={10000} defaultValue={property?.description} className="field min-h-[12rem]" placeholder="Describe the home, setting, and what makes it distinctive." aria-invalid={Boolean(error("description"))} />
           {error("description") && <p className="field-error">{error("description")}</p>}
         </div>
         <div className="mt-6">
           <label htmlFor="property-amenities" className="label">Features & amenities</label>
-          <textarea id="property-amenities" name="amenities" defaultValue={property?.amenities.join("\n")} className="field !min-h-[8rem]" placeholder={"Private garden\nCovered parking\n24-hour security"} />
+          <textarea id="property-amenities" name="amenities" defaultValue={property?.amenities.join("\n")} className="field min-h-[8rem]" placeholder={"Private garden\nCovered parking\n24-hour security"} />
           <p className="mt-2 text-xs text-muted">Add one feature per line.</p>
         </div>
       </section>
@@ -351,7 +351,7 @@ export default function PropertyForm({
           <div className="border border-sand p-5">
             <div className="flex items-center gap-3"><ImagePlus className="size-5 text-gold" /><h3 className="text-sm font-semibold text-navy">Property images</h3></div>
             <p className="mt-2 text-xs text-muted">JPEG, PNG, or WebP. Maximum 4 MB each. These photos also feed the homepage rotation, so use at least 1600 px wide.</p>
-            <label className="btn-outline mt-5 w-full cursor-pointer !justify-center">
+            <label className="btn-outline mt-5 w-full cursor-pointer justify-center">
               <Upload className="size-4" /> Choose images
               <input type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(event) => { void selectFiles(event.currentTarget.files, "image"); event.currentTarget.value = ""; }} />
             </label>
@@ -369,7 +369,7 @@ export default function PropertyForm({
           <div className="border border-sand p-5">
             <div className="flex items-center gap-3"><Film className="size-5 text-gold" /><h3 className="text-sm font-semibold text-navy">Property videos</h3></div>
             <p className="mt-2 text-xs text-muted">MP4, WebM, or QuickTime. Maximum 50 MB each.</p>
-            <label className="btn-outline mt-5 w-full cursor-pointer !justify-center">
+            <label className="btn-outline mt-5 w-full cursor-pointer justify-center">
               <Upload className="size-4" /> Choose videos
               <input type="file" accept="video/mp4,video/webm,video/quicktime" multiple className="sr-only" onChange={(event) => { void selectFiles(event.currentTarget.files, "video"); event.currentTarget.value = ""; }} />
             </label>

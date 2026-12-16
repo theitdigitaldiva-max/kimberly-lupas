@@ -41,7 +41,7 @@ export default async function AboutPage() {
             </div>
           </div>
           <div className="text-center lg:text-left">
-            <p className="eyebrow justify-center !text-gold-light lg:justify-start">Your real estate advisor</p>
+            <p className="eyebrow justify-center text-gold-light lg:justify-start">Your real estate advisor</p>
             <h1 className="display-title mt-6 text-balance text-[3.4rem] md:text-[5.2rem]">{settings.agent_name}</h1>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <span className="status-pill bg-gold text-white">{settings.agent_role}</span>
@@ -128,7 +128,7 @@ export default async function AboutPage() {
 
       <section className="bg-navy py-20 text-center text-white">
         <div className="container-wide">
-          <p className="eyebrow justify-center !text-gold-light before:hidden">Let’s talk</p>
+          <p className="eyebrow justify-center text-gold-light before:hidden">Let’s talk</p>
           <h2 className="display-title mx-auto mt-5 max-w-3xl text-[3rem] md:text-[4.2rem]">Your next move starts with a simple conversation.</h2>
           <Link href="/contact" className="btn-primary mt-8">Contact {firstName} <ArrowRight className="size-4" /></Link>
         </div>

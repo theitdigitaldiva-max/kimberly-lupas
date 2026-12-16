@@ -43,7 +43,7 @@ export default async function HomePage() {
           <HeroBackdrop slides={heroSlides} />
           <div className="container-wide relative z-10 flex flex-col justify-center pt-16 pb-14 lg:min-h-[46rem] lg:pt-24 lg:pb-40">
             <div className="hero-copy max-w-3xl animate-rise">
-              <p className="eyebrow !text-gold-light">{settings.hero_eyebrow}</p>
+              <p className="eyebrow text-gold-light">{settings.hero_eyebrow}</p>
               <h1 className="hero-title mt-6 text-balance text-[1.8rem] text-white sm:text-[2.35rem] lg:text-[3rem]">
                 {settings.hero_title}
               </h1>
@@ -164,7 +164,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 -z-10 bg-navy/75" />
         <div className="container-wide flex flex-col items-start justify-between gap-9 md:flex-row md:items-center">
           <div>
-            <p className="eyebrow !text-gold-light">Your next chapter</p>
+            <p className="eyebrow text-gold-light">Your next chapter</p>
             <h2 className="display-title mt-5 max-w-2xl text-[3rem] md:text-[4.4rem]">Let’s find a home that feels right.</h2>
           </div>
           <Link href="/contact" className="btn-primary shrink-0">Start a conversation <ArrowRight className="size-4" /></Link>

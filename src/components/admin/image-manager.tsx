@@ -129,7 +129,7 @@ export default function ImageManager({
                     <input id={`order-${image.id}`} name="sortOrder" type="number" min="0" max="100000" step="1" required defaultValue={image.sort_order} className="field" />
                   </div>
                   <div className="flex items-end">
-                    <button type="submit" disabled={pending || uploadPending} className="btn-outline w-full !px-4">
+                    <button type="submit" disabled={pending || uploadPending} className="btn-outline w-full px-4">
                       {pending ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />} Save
                     </button>
                   </div>

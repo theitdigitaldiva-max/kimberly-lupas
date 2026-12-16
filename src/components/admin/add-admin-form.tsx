@@ -37,7 +37,7 @@ export default function AddAdminForm({ configured }: { configured: boolean }) {
         <div>
           <label htmlFor="new-admin-password" className="label">Temporary password</label>
           <div className="relative">
-            <input id="new-admin-password" name="password" type={showPassword ? "text" : "password"} required minLength={12} maxLength={128} autoComplete="new-password" className="field !pr-12" placeholder="At least 12 characters" aria-invalid={Boolean(error("password"))} disabled={!configured} />
+            <input id="new-admin-password" name="password" type={showPassword ? "text" : "password"} required minLength={12} maxLength={128} autoComplete="new-password" className="field pr-12" placeholder="At least 12 characters" aria-invalid={Boolean(error("password"))} disabled={!configured} />
             <button
               type="button"
               onClick={() => setShowPassword((visible) => !visible)}

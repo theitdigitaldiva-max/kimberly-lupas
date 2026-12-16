@@ -26,7 +26,7 @@ export default async function AdminLoginPage({
         <div className="flex h-full flex-col justify-between p-12 text-white xl:p-16">
           <Logo brandName={settings.brand_name} light />
           <div>
-            <p className="eyebrow !text-gold-light">{settings.brand_name} administration</p>
+            <p className="eyebrow text-gold-light">{settings.brand_name} administration</p>
             <h1 className="display-title mt-6 max-w-xl text-[3.8rem] xl:text-[5rem]">Your collection, beautifully managed.</h1>
             <p className="mt-6 max-w-md text-sm leading-7 text-white/70">Publish properties, care for every inquiry, and keep your website current from one secure workspace.</p>
           </div>

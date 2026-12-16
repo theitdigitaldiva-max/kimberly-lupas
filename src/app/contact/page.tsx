@@ -26,7 +26,7 @@ export default async function ContactPage() {
     <SiteShell>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="container-wide">
-          <p className="eyebrow !text-gold-light">Get in touch</p>
+          <p className="eyebrow text-gold-light">Get in touch</p>
           <h1 className="display-title mt-6 max-w-4xl text-balance text-[3.4rem] md:text-[5.4rem]">{settings.contact_heading}</h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/70">{settings.contact_text}</p>
         </div>

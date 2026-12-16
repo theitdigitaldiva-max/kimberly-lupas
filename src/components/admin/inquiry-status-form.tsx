@@ -23,11 +23,11 @@ export default function InquiryStatusForm({ id, status }: { id: string; status: 
       <input type="hidden" name="id" value={id} />
       <div>
         <label htmlFor={`status-${id}`} className="label">Inquiry status</label>
-        <select key={status} id={`status-${id}`} name="status" defaultValue={status} disabled={pending} className="field !min-h-10 !w-auto !py-2 text-xs">
+        <select key={status} id={`status-${id}`} name="status" defaultValue={status} disabled={pending} className="field min-h-10 w-auto py-2 text-xs">
           {INQUIRY_STATUSES.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
       </div>
-      <button type="submit" disabled={pending} className="btn-outline !min-h-10 !px-4 !py-2 text-[0.65rem]">
+      <button type="submit" disabled={pending} className="btn-outline min-h-10 px-4 py-2 text-[0.65rem]">
         {pending ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
         {pending ? "Saving…" : "Save status"}
       </button>

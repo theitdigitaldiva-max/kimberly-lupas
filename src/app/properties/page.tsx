@@ -57,7 +57,7 @@ export default async function PropertiesPage({ searchParams }: { searchParams: P
     <SiteShell>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="container-wide">
-          <p className="eyebrow !text-gold-light">The collection</p>
+          <p className="eyebrow text-gold-light">The collection</p>
           <h1 className="display-title mt-6 text-[3.4rem] md:text-[5.4rem]">Find your place.</h1>
           <p className="mt-5 max-w-xl text-sm leading-7 text-white/68 md:text-base">
             Explore a considered selection of homes, each with its own character and possibilities.

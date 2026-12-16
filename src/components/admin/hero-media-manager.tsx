@@ -352,7 +352,7 @@ export default function HeroMediaManager({ slides }: { slides: HeroSlide[] }) {
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={busy || Boolean(progress) || items.length >= MAX_HERO_SLIDES}
-            className="btn-outline !min-h-[2.75rem] px-5 text-[0.65rem]"
+            className="btn-outline min-h-[2.75rem] px-5 text-[0.65rem]"
           >
             <Plus className="size-4" /> Add images or videos
           </button>

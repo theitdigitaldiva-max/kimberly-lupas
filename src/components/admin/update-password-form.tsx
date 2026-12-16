@@ -123,7 +123,7 @@ export default function UpdatePasswordForm() {
             minLength={12}
             maxLength={128}
             autoComplete="new-password"
-            className="field !pr-12"
+            className="field pr-12"
             placeholder="At least 12 characters"
             disabled={pending}
           />
@@ -150,7 +150,7 @@ export default function UpdatePasswordForm() {
             minLength={12}
             maxLength={128}
             autoComplete="new-password"
-            className="field !pr-12"
+            className="field pr-12"
             placeholder="Type the password again"
             disabled={pending}
           />

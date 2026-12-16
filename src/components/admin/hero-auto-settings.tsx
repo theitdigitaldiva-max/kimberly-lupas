@@ -281,7 +281,7 @@ export default function HeroAutoSettings({
                       type="button"
                       onClick={() => pinFirst(photo)}
                       disabled={busy || Boolean(pinnedId)}
-                      className="btn-outline !min-h-[2.5rem] px-4 text-[0.6rem]"
+                      className="btn-outline min-h-[2.5rem] px-4 text-[0.6rem]"
                     >
                       {showing ? <LoaderCircle className="size-3.5 animate-spin" /> : <Pin className="size-3.5" />}
                       {showing ? "Setting…" : "Show this first"}

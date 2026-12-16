@@ -88,7 +88,7 @@ export default function SettingsForm({
             <AlertTriangle className="size-4 shrink-0" />
             You have unsaved changes. They are not visible on the website yet.
           </span>
-          <button type="submit" disabled={pending} className="btn-primary !min-h-[2.4rem] px-4 text-[0.62rem]">
+          <button type="submit" disabled={pending} className="btn-primary min-h-[2.4rem] px-4 text-[0.62rem]">
             <Save className="size-3.5" /> Save changes now
           </button>
         </div>
@@ -274,7 +274,7 @@ export default function SettingsForm({
           </div>
           <div>
             <label htmlFor="about_text" className="label">About text</label>
-            <textarea id="about_text" name="about_text" required minLength={20} maxLength={5000} defaultValue={settings.about_text} className="field !min-h-[12rem]" aria-invalid={Boolean(error("about_text"))} />
+            <textarea id="about_text" name="about_text" required minLength={20} maxLength={5000} defaultValue={settings.about_text} className="field min-h-[12rem]" aria-invalid={Boolean(error("about_text"))} />
             {error("about_text") && <p className="field-error">{error("about_text")}</p>}
           </div>
         </div>
@@ -383,7 +383,7 @@ export default function SettingsForm({
               setLinks((list) => [...list, { platform: nextAvailablePlatform(list), url: "" }]);
             }}
             disabled={links.length >= 10}
-            className="btn-outline !min-h-[2.75rem] px-5 text-[0.65rem]"
+            className="btn-outline min-h-[2.75rem] px-5 text-[0.65rem]"
           >
             <Plus className="size-4" /> Add social link
           </button>
