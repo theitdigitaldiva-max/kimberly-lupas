@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { getSiteSettings } from "@/lib/data";
+import { siteUrl } from "@/lib/notify";
 import "./globals.css";
 
 const display = localFont({
@@ -22,6 +23,7 @@ const manrope = localFont({
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   return {
+    metadataBase: new URL(siteUrl()),
     title: {
       default: `${settings.brand_name} | ${settings.brand_tagline}`,
       template: `%s | ${settings.brand_name}`,

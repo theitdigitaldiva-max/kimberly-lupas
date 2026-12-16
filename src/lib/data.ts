@@ -369,12 +369,16 @@ export async function getLatestInquiries(limit = 5): Promise<InquiryWithProperty
 export async function getPublicPropertySlugs() {
   if (!isSupabaseConfigured()) {
     return canPreviewStarterProperties()
-      ? STARTER_PROPERTIES.map(({ slug }) => ({ slug }))
+      ? STARTER_PROPERTIES.map(({ slug, updated_at }) => ({ slug, updated_at }))
       : [];
   }
 
   const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase.from("properties").select("slug").eq("published", true).is("archived_at", null);
+  const { data, error } = await supabase
+    .from("properties")
+    .select("slug, updated_at")
+    .eq("published", true)
+    .is("archived_at", null);
   if (error) throw new Error(`Unable to load property URLs: ${error.message}`);
-  return (data ?? []) as { slug: string }[];
+  return (data ?? []) as { slug: string; updated_at: string }[];
 }
