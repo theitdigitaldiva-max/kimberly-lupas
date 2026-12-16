@@ -18,8 +18,6 @@ import {
   MAX_HERO_SECONDS,
   MIN_HERO_AUTO_LIMIT,
   MIN_HERO_SECONDS,
-  clampHeroAutoLimit,
-  clampHeroSeconds,
 } from "@/lib/hero-slides";
 import type { HeroSlideWithUrl, ListingHeroPhoto } from "@/lib/types";
 
@@ -183,7 +181,11 @@ export default function HeroAutoSettings({
                   max={MAX_HERO_SECONDS}
                   step={1}
                   value={form.hero_auto_seconds}
-                  onChange={(event) => patch({ hero_auto_seconds: clampHeroSeconds(event.target.valueAsNumber || event.target.value) })}
+                  onChange={(event) => {
+                    // Clamping per keystroke rewrote a cleared field to the minimum; save clamps instead.
+                    const next = event.target.valueAsNumber;
+                    if (Number.isFinite(next)) patch({ hero_auto_seconds: next });
+                  }}
                   className="field"
                 />
               </div>
@@ -198,7 +200,10 @@ export default function HeroAutoSettings({
                   max={MAX_HERO_AUTO_LIMIT}
                   step={1}
                   value={form.hero_auto_limit}
-                  onChange={(event) => patch({ hero_auto_limit: clampHeroAutoLimit(event.target.valueAsNumber || event.target.value) })}
+                  onChange={(event) => {
+                    const next = event.target.valueAsNumber;
+                    if (Number.isFinite(next)) patch({ hero_auto_limit: next });
+                  }}
                   className="field"
                 />
                 <p className="mt-1 text-[0.62rem] text-muted">Up to {MAX_HERO_AUTO_LIMIT}. Extra photos wait until you raise the limit.</p>

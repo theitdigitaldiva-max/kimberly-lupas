@@ -304,7 +304,11 @@ export default function HeroMediaManager({ slides }: { slides: HeroSlide[] }) {
                     max={20}
                     step={1}
                     value={item.seconds}
-                    onChange={(event) => patchItem(item.id, { seconds: clampHeroSeconds(event.target.valueAsNumber || event.target.value) })}
+                    onChange={(event) => {
+                      // Clamping per keystroke rewrote a cleared field to the minimum; save clamps instead.
+                      const next = event.target.valueAsNumber;
+                      if (Number.isFinite(next)) patchItem(item.id, { seconds: next });
+                    }}
                     className="field"
                   />
                   {item.kind === "video" && <p className="mt-1 text-[0.62rem] text-muted">Ends earlier if the clip finishes.</p>}
