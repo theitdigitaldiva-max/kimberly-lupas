@@ -350,7 +350,7 @@ export default function PropertyForm({
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="border border-sand p-5">
             <div className="flex items-center gap-3"><ImagePlus className="size-5 text-gold" /><h3 className="text-sm font-semibold text-navy">Property images</h3></div>
-            <p className="mt-2 text-xs text-muted">JPEG, PNG, or WebP. Maximum 4 MB each.</p>
+            <p className="mt-2 text-xs text-muted">JPEG, PNG, or WebP. Maximum 4 MB each. These photos also feed the homepage rotation, so use at least 1600 px wide.</p>
             <label className="btn-outline mt-5 w-full cursor-pointer !justify-center">
               <Upload className="size-4" /> Choose images
               <input type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(event) => { void selectFiles(event.currentTarget.files, "image"); event.currentTarget.value = ""; }} />

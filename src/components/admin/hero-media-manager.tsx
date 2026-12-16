@@ -234,7 +234,7 @@ export default function HeroMediaManager({ slides }: { slides: HeroSlide[] }) {
           <div>
             <h2 className="font-serif text-2xl text-navy">Rotating backdrop</h2>
             <p className="mt-1 max-w-2xl text-xs text-muted">
-              The homepage cycles through these images and videos behind the heading, oldest duration first. Videos play silently and move on when they finish or when their seconds are up.
+              The homepage cycles through these images and videos behind the heading, oldest duration first. Videos play silently and move on when they finish or when their seconds are up. Use images at least 1600 px wide and 1080p videos — anything smaller is stretched across the screen and looks soft.
             </p>
           </div>
           <p className="text-[0.62rem] font-bold tracking-[0.16em] text-muted uppercase">

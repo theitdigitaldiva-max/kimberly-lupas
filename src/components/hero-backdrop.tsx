@@ -56,13 +56,15 @@ export default function HeroBackdrop({ slides }: { slides: HeroSlideWithUrl[] })
               playsInline
               preload="auto"
               onEnded={count > 1 ? advance : undefined}
-              className="hero-fade-in absolute inset-0 size-full object-cover object-center"
+              className="hero-fade-in absolute inset-0 z-10 size-full object-cover object-center"
             />
           );
         }
 
         if (index !== active && index !== nextIndex && index !== outgoing) return null;
-        const visible = index === active;
+        // The outgoing slide stays fully opaque underneath so the incoming one
+        // dissolves over real picture detail instead of through a dark frame.
+        const isActive = index === active;
         return (
           <Image
             key={`${slide.id}-${slide.path}`}
@@ -73,13 +75,13 @@ export default function HeroBackdrop({ slides }: { slides: HeroSlideWithUrl[] })
             sizes="100vw"
             unoptimized
             className={`absolute inset-0 object-cover object-center transition-opacity duration-[1100ms] ease-out ${
-              visible ? "opacity-100" : "opacity-0"
+              isActive ? "z-10 opacity-100" : index === nextIndex ? "z-0 opacity-0" : "z-0 opacity-100"
             }`}
           />
         );
       })}
-      <div className="absolute inset-0 bg-gradient-to-r from-navy/60 via-navy/15 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent" />
+      <div className="absolute inset-0 z-20 bg-gradient-to-r from-navy/70 via-navy/30 via-35% to-transparent to-72%" />
+      <div className="absolute inset-0 z-20 bg-gradient-to-t from-navy/25 via-transparent to-transparent" />
     </div>
   );
 }

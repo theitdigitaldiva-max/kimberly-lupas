@@ -72,7 +72,7 @@ export default function ImageManager({
           <span className="grid size-11 shrink-0 place-items-center bg-ivory text-gold"><ImagePlus className="size-5" /></span>
           <div>
             <h2 className="font-serif text-2xl text-navy">Upload property images</h2>
-            <p className="mt-1 text-xs leading-6 text-muted">JPEG, PNG, or WebP. Maximum 4 MB per image. The first usable image is shown until you choose a cover. You can also upload images and videos directly from the property form.</p>
+            <p className="mt-1 text-xs leading-6 text-muted">JPEG, PNG, or WebP. Maximum 4 MB per image. These photos also feed the homepage rotation, so use at least 1600 px wide. The first usable image is shown until you choose a cover. You can also upload images and videos directly from the property form.</p>
           </div>
         </div>
         <form action={uploadAction} className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
