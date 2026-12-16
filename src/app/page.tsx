@@ -11,12 +11,22 @@ import SocialLinks from "@/components/social-links";
 import { resolveHeroSlides } from "@/lib/branding";
 import { getPublicProperties, getPropertyTypes, getSiteSettings } from "@/lib/data";
 import { buildListingHeroSlides, collectListingHeroPhotos } from "@/lib/hero-slides";
+import { brandDescription, brandTitle } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Distinctive homes, thoughtfully selected",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const title = brandTitle(settings);
+  const description = brandDescription(settings);
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description, url: "/" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 export default async function HomePage() {
   const [settings, properties, propertyTypes] = await Promise.all([

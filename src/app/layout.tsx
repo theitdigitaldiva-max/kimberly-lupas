@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { getSiteSettings } from "@/lib/data";
 import { siteUrl } from "@/lib/notify";
+import { brandDescription, brandTitle } from "@/lib/seo";
 import "./globals.css";
 
 const display = localFont({
@@ -22,13 +23,27 @@ const manrope = localFont({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
+  const description = brandDescription(settings);
   return {
     metadataBase: new URL(siteUrl()),
     title: {
-      default: `${settings.brand_name} | ${settings.brand_tagline}`,
+      default: brandTitle(settings),
       template: `%s | ${settings.brand_name}`,
     },
-    description: `Discover commercial, office, and residential properties with ${settings.agent_name}. Explore distinctive listings and receive personal guidance for your next move.`,
+    description,
+    openGraph: {
+      type: "website",
+      siteName: settings.brand_name,
+      locale: "en_PH",
+      url: siteUrl(),
+      title: brandTitle(settings),
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: brandTitle(settings),
+      description,
+    },
   };
 }
 

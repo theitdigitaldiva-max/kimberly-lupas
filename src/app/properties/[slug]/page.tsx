@@ -17,9 +17,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const property = await getPropertyBySlug(slug);
   if (!property) return { title: "Property not found" };
+  const description = property.description.slice(0, 155);
   return {
     title: property.title,
-    description: property.description.slice(0, 155),
+    description,
+    alternates: { canonical: `/properties/${slug}` },
+    openGraph: {
+      type: "article",
+      title: property.title,
+      description,
+      url: `/properties/${slug}`,
+    },
+    twitter: { card: "summary_large_image", title: property.title, description },
   };
 }
 

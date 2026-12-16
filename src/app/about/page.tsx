@@ -4,12 +4,18 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, Building2, Compass, HeartHandshake, Languages, Phone, ShieldCheck } from "lucide-react";
 import SiteShell from "@/components/site-shell";
 import { getSiteSettings } from "@/lib/data";
+import { brandOgImages } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
+  const title = `About ${settings.agent_name.split(" ")[0]}`;
+  const description = `Meet ${settings.agent_name}, a ${settings.agent_role.toLowerCase()} helping clients find commercial, office, and residential properties that fit their goals.`;
   return {
-    title: `About ${settings.agent_name.split(" ")[0]}`,
-    description: `Meet ${settings.agent_name}, a ${settings.agent_role.toLowerCase()} helping clients find commercial, office, and residential properties that fit their goals.`,
+    title,
+    description,
+    alternates: { canonical: "/about" },
+    openGraph: { title, description, url: "/about", images: brandOgImages },
+    twitter: { card: "summary_large_image", title, description, images: brandOgImages },
   };
 }
 

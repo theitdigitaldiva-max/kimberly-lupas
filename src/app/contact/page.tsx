@@ -4,12 +4,18 @@ import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import InquiryForm from "@/components/inquiry-form";
 import SiteShell from "@/components/site-shell";
 import { getSiteSettings } from "@/lib/data";
+import { brandOgImages } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
+  const title = "Contact";
+  const description = `Contact ${settings.brand_name} to ask about a property, arrange a viewing, or discuss your property goals.`;
   return {
-    title: "Contact",
-    description: `Contact ${settings.brand_name} to ask about a property, arrange a viewing, or discuss your property goals.`,
+    title,
+    description,
+    alternates: { canonical: "/contact" },
+    openGraph: { title, description, url: "/contact", images: brandOgImages },
+    twitter: { card: "summary_large_image", title, description, images: brandOgImages },
   };
 }
 

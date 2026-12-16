@@ -5,12 +5,18 @@ import PropertyCard from "@/components/property-card";
 import SearchForm, { type SearchValues } from "@/components/search-form";
 import SiteShell from "@/components/site-shell";
 import { getPublicProperties, getPropertyTypes, type PropertyFilters } from "@/lib/data";
+import { brandOgImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+const description = "Browse homes and properties for sale or rent. Filter by location, property type, price, and bedrooms.";
+
 export const metadata: Metadata = {
   title: "Property collection",
-  description: "Browse homes and properties for sale or rent. Filter by location, property type, price, and bedrooms.",
+  description,
+  alternates: { canonical: "/properties" },
+  openGraph: { title: "Property collection", description, url: "/properties", images: brandOgImages },
+  twitter: { card: "summary_large_image", title: "Property collection", description, images: brandOgImages },
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
