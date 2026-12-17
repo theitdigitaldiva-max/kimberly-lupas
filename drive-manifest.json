@@ -1,0 +1,3280 @@
+[
+ {
+  "building": "M.T",
+  "district": "BGC, Taguig",
+  "units": [
+   "Unit A (11F) 265.15",
+   "Unit B (11F) 346.57",
+   "Unit CD (11F) 538.58",
+   "Unit CD (21F) 538.58",
+   "Unit AB (11F) 611.72"
+  ],
+  "photos": [
+   {
+    "id": "1PbVnWJsd48UsAZq4GgEdTMhtVccVnqpJ",
+    "name": "20260224_153019.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1E7qGDAxyP_Mnap4f2-HURiqDuk14T2PL",
+    "name": "20260224_153019.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1WzxK9n9CIntS8zxP3Ie173ZKhgLSpX0t",
+    "name": "20260224_153144.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1ONp3M-p0RGWXYZB7a6Dq8aWB9t68ZhdM",
+    "name": "20260224_153144.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1cHeIH9uESFcuiLm-a550xsf-RO5gTbuR",
+    "name": "20260224_153147.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1vrB9wd6KH9xm1WnCPYFUmV72tnvTpAP4",
+    "name": "20260224_153147.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1M-sKg7Nqi_xkpy3mT5xzHC18_6J_rDBS",
+    "name": "20260224_153155.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1VkbotBAn2bqFcSDERfCf3obSC9xv3irb",
+    "name": "20260224_153155.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1g5DlyJBz-vvG2XzIXRIyENQaGfBkPtA5",
+    "name": "20260224_153159.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1bvesRceJsVgs_yeF2XREuanfHer861h1",
+    "name": "20260224_153159.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1kOr2betBYBSE1eiaTjInFqyaXmXltTq5",
+    "name": "20260224_153234.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "10SLJMZBLpUxI_mfEsisGJCCO0D8apWoB",
+    "name": "20260224_153234.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "18PdbsjGWxtLtOnQvu4u_JxHEda_DqoYW",
+    "name": "20260224_153321.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1xWhF94JMIiPk9oWlMyBC9J0_LCcRAXuD",
+    "name": "20260224_153321.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1jsx5bQMSpDu_aQVXIGV_OLHYIz9CKcuO",
+    "name": "20260224_153323.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1oFHe09xzCMsxHp7yAIx3HKZb3dDO3Mow",
+    "name": "20260224_153323.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1C-ix3zl3rgRer99nfVef_BlsUiVZD2Va",
+    "name": "20260224_153326.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "153arkk2dR39wtDUFOMHL_s2uzbUVEU3D",
+    "name": "20260224_153326.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1MSnpkYgzm8QQYgjssHZhU6tA9_KFLLeG",
+    "name": "20260224_153328.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1WdCMFmsoHZGCm4K1wGUPF1URpINn3vU9",
+    "name": "20260224_153328.jpg",
+    "where": "M.T #0"
+   },
+   {
+    "id": "1ew8Ax-bxN5khrXHe4M7J_IHLAYBGMX0v",
+    "name": "IMG-20260716-WA0012.jpg",
+    "where": "M.T > 11F Unit CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "17du0-Ic9bUumUzUmBOS7rqnOB9PHK2du",
+    "name": "IMG-20260716-WA0014.jpg",
+    "where": "M.T > 11F Unit CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1b81dHp-I-4itphyC2B_QJtgHMjg77N5s",
+    "name": "IMG-20260718-WA0000.jpg",
+    "where": "M.T > 11F Unit CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "173dL1lRh5oMXSymX_gNX_Unz7Tp3yEO2",
+    "name": "IMG-20260718-WA0008.jpg",
+    "where": "M.T > 11F Unit CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1_1Qdhvd4s6Tam_SBOEYGhBuemuIFQEji",
+    "name": "IMG-20260718-WA0010.jpg",
+    "where": "M.T > 11F Unit CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1WgEEtNcYqfrTSP__cgQI0QZ56G4qqAfz",
+    "name": "IMG-20260718-WA0011.jpg",
+    "where": "M.T > 11F Unit CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1flHTP1cw3iGCX8E1fUG83_VVrWLaXTbX",
+    "name": "IMG-20260718-WA0012.jpg",
+    "where": "M.T > 11F Unit CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1EKO8uWa2iEDLezhny9EmKSqhm83MbUPT",
+    "name": "IMG-20260716-WA0000.jpg",
+    "where": "M.T > 21F UNIT CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "13RSP-2Fulul-VRL72rBlgo32yeSeOrxW",
+    "name": "IMG-20260716-WA0002.jpg",
+    "where": "M.T > 21F UNIT CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1SNJrYLEcPJgDQYyl2r1i2AVopfy9mdB7",
+    "name": "IMG-20260716-WA0003.jpg",
+    "where": "M.T > 21F UNIT CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1lrsEz-AWWhzJL-cyFNZoshKaLZBYMXFO",
+    "name": "IMG-20260716-WA0009.jpg",
+    "where": "M.T > 21F UNIT CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1hbi-85VaGoG4CsPbZI6wUE66OYooCgND",
+    "name": "IMG-20260716-WA0012.jpg",
+    "where": "M.T > 21F UNIT CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1RkKwAEDDke6vkD8xrUFEXZrv5ds5s23l",
+    "name": "IMG-20260716-WA0014.jpg",
+    "where": "M.T > 21F UNIT CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1SoX-8vs1Gg-9wPctXy9LLAB6rLSdFxLR",
+    "name": "IMG-20260718-WA0000.jpg",
+    "where": "M.T > 21F UNIT CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1ck53BSkwiMQ0ZqHpDyNS_uXExn608z7F",
+    "name": "IMG-20260718-WA0008.jpg",
+    "where": "M.T > 21F UNIT CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1d8MYYGRPNBMC37f3OAkJg9bS0H37rmEX",
+    "name": "IMG-20260718-WA0009.jpg",
+    "where": "M.T > 21F UNIT CD - 538.58 SQM Bareshell"
+   },
+   {
+    "id": "1TL0EdhghIl0x8K7pp7vwmn2tpUx6_vZ2",
+    "name": "IMG-20260716-WA0014.jpg",
+    "where": "M.T > Unit A 11F - 265.15 sqm"
+   },
+   {
+    "id": "1qkYZRh6be27x0q5vYIe02Fxl8BPfTQZo",
+    "name": "IMG-20260718-WA0000.jpg",
+    "where": "M.T > Unit A 11F - 265.15 sqm"
+   },
+   {
+    "id": "1jZmkARBvuycbnP9nUjAmdmvbL5KinSGe",
+    "name": "IMG-20260718-WA0010.jpg",
+    "where": "M.T > Unit A 11F - 265.15 sqm"
+   },
+   {
+    "id": "1wEv0mclxTdNKiB4upZzq0_xwRPL7OavT",
+    "name": "IMG-20260718-WA0008.jpg",
+    "where": "M.T > Unit AB - 611.72 Sqm"
+   },
+   {
+    "id": "1MZqz2hDHJMeOBnidDEGeNG142hSMTMxx",
+    "name": "IMG-20260718-WA0010.jpg",
+    "where": "M.T > Unit AB - 611.72 Sqm"
+   },
+   {
+    "id": "1Tvuk-QADRBhxLcpKAhforWc9UUn_2cFb",
+    "name": "IMG-20260718-WA0011.jpg",
+    "where": "M.T > Unit AB - 611.72 Sqm"
+   },
+   {
+    "id": "17mLBfkWxWfaoF2V1Z2GiZSWuOrD30uBo",
+    "name": "IMG-20260718-WA0012.jpg",
+    "where": "M.T > Unit AB - 611.72 Sqm"
+   },
+   {
+    "id": "1_0zMwhX2lF83xX1yklrbstPA__WmlH8_",
+    "name": "IMG-20260718-WA0013.jpg",
+    "where": "M.T > Unit AB - 611.72 Sqm"
+   },
+   {
+    "id": "1_qS81vswa59vzCBl-I0d3N1zTJooUYgb",
+    "name": "IMG-20260718-WA0015.jpg",
+    "where": "M.T > Unit AB - 611.72 Sqm"
+   },
+   {
+    "id": "1U-bgD4F-EkvEszNnVix6YHcfiCdYJUbT",
+    "name": "IMG-20260716-WA0012.jpg",
+    "where": "M.T > Unit B 11F - 346.57 sqm"
+   },
+   {
+    "id": "1aBLzJa62_VurMzewJ5kXHwlFgIvPe6k8",
+    "name": "IMG-20260716-WA0014.jpg",
+    "where": "M.T > Unit B 11F - 346.57 sqm"
+   },
+   {
+    "id": "1qvBDaeGAG3RnRk-TYzv1TCBdmojkp4lj",
+    "name": "IMG-20260718-WA0010.jpg",
+    "where": "M.T > Unit B 11F - 346.57 sqm"
+   },
+   {
+    "id": "1G8kxxXd1Aha7ACf3QZK-Ld9mO0C_aOgG",
+    "name": "IMG-20260718-WA0013.jpg",
+    "where": "M.T > Unit B 11F - 346.57 sqm"
+   },
+   {
+    "id": "1d80p39DIa45rbtEBlDu5rznI2Vtm7O27",
+    "name": "IMG-20260718-WA0015.jpg",
+    "where": "M.T > Unit B 11F - 346.57 sqm"
+   }
+  ]
+ },
+ {
+  "building": "U.P. Tower 1",
+  "district": "BGC, Taguig",
+  "units": [
+   "6F Unit F 240.40",
+   "6F Unit C 368.90"
+  ],
+  "photos": [
+   {
+    "id": "1EZDnTHcz2FQcPwaAYW7XCx2IAmmJ4Te_",
+    "name": "20260615_125602.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "18hmEKz3D0y0-SeopTNx0kqNqkufcVxi4",
+    "name": "20260615_125612.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "19wIFpa46Keasfz17toDR8bTfMQk4ebhP",
+    "name": "20260615_125649.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "1wx67GPcImaUvSP72eFr84_87oaMwVuGL",
+    "name": "20260615_125701.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "12ZnOnBB0nOgQQvtHCCN1JC1Eg8-ueKn-",
+    "name": "20260615_125717.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "1iSIHKyT4rkdrjCeUMGJ5Wis-GxkZO95v",
+    "name": "20260615_125842.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "1MIH6CaAr9ZwqEEBYDb4hIyRXFdeTHUgb",
+    "name": "20260615_125849.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "19DVoa0Z_wKSYVwF96QW0-zQlq0Ttu8eL",
+    "name": "20260615_125903.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "1uSZ3_-pV-SBMM4jGe_mKPurr4FNRNYwh",
+    "name": "20260615_125912.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "11BA2iiG7AzJDTWinIFh3Y4Yl2CfB0mQ2",
+    "name": "20260615_125917.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "1oauXyzBPxmWQWcceFc_2B00Br0cSwAdM",
+    "name": "20260615_125929.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "1Vjzd7YySMbDl0sQ3rlH7NfCxUVzoJn3N",
+    "name": "20260615_125936.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "1HTR5G8J82afUkVwNjufJBZHWXm59TXoq",
+    "name": "20260615_125953.jpg",
+    "where": "U.P. Tower 1 > 10F - (326.73 sqm) Fully-fitted"
+   },
+   {
+    "id": "1rUzmNmcMQ4UJtG_Twp2EJnQRXY_HQL3h",
+    "name": "20260615_124811.jpg",
+    "where": "U.P. Tower 1 > 6F Unit C - (368.90 sqm)"
+   },
+   {
+    "id": "1_XJ2jp2ZLhMczH3BApYM99MJIY3fOZ7S",
+    "name": "20260615_124816.jpg",
+    "where": "U.P. Tower 1 > 6F Unit C - (368.90 sqm)"
+   },
+   {
+    "id": "1txk1NZwGQzA-o7zy5RRrT9uSJZmMcngJ",
+    "name": "20260615_124904.jpg",
+    "where": "U.P. Tower 1 > 6F Unit C - (368.90 sqm)"
+   },
+   {
+    "id": "1RBsbfxXbZeZ0dUIZCHdfiR_ojSSbLfJd",
+    "name": "20260615_124940.jpg",
+    "where": "U.P. Tower 1 > 6F Unit C - (368.90 sqm)"
+   },
+   {
+    "id": "17PXQj_YfX5XfwYjgyq4fT3mjP7EKlusi",
+    "name": "20260615_124945.jpg",
+    "where": "U.P. Tower 1 > 6F Unit C - (368.90 sqm)"
+   },
+   {
+    "id": "1tkB5-v1i2FheD-LiDyW6GniqmdPhuZvo",
+    "name": "20260615_125029.jpg",
+    "where": "U.P. Tower 1 > 6F Unit C - (368.90 sqm)"
+   },
+   {
+    "id": "1mzKE5qKpMqcDppjp-VDQDxshauaWKXhq",
+    "name": "20260615_125112.jpg",
+    "where": "U.P. Tower 1 > 6F Unit C - (368.90 sqm)"
+   },
+   {
+    "id": "1ZlhQ2lgZsXmvBUnY7muDRQTad9TBIoOD",
+    "name": "20260615_125122.jpg",
+    "where": "U.P. Tower 1 > 6F Unit C - (368.90 sqm)"
+   },
+   {
+    "id": "16VnV7izB2qKzlMET1aGd-xI2XOMOtdGi",
+    "name": "20260615_124811.jpg",
+    "where": "U.P. Tower 1 > 6F Unit F - (240.40)"
+   },
+   {
+    "id": "1DJNaGmcSwl0L5CZ4eJy7moKRGIB-T3zV",
+    "name": "20260615_124816.jpg",
+    "where": "U.P. Tower 1 > 6F Unit F - (240.40)"
+   },
+   {
+    "id": "1sOGG6ZXjwL2AWg4hHOsJ-b2QIWz3HBGE",
+    "name": "20260615_124904.jpg",
+    "where": "U.P. Tower 1 > 6F Unit F - (240.40)"
+   },
+   {
+    "id": "1U9pvTH_4azWwiWVdFqh-3pJaYmqPBpHu",
+    "name": "20260615_124940.jpg",
+    "where": "U.P. Tower 1 > 6F Unit F - (240.40)"
+   },
+   {
+    "id": "1j7SK5DumguDNv5vihqhRr3jqxB_K1wbt",
+    "name": "20260615_124945.jpg",
+    "where": "U.P. Tower 1 > 6F Unit F - (240.40)"
+   },
+   {
+    "id": "1X0nJgt2bLmyFFq-mWU7UBm9o2qlzYlsR",
+    "name": "20260615_125029.jpg",
+    "where": "U.P. Tower 1 > 6F Unit F - (240.40)"
+   },
+   {
+    "id": "1N1EhVwUq0b2_ic2Q3pnhZbu1mG5RO3XT",
+    "name": "20260615_125112.jpg",
+    "where": "U.P. Tower 1 > 6F Unit F - (240.40)"
+   },
+   {
+    "id": "1SeIYrPF6HJeP6-gHHL_dMe5nIvFxm_8_",
+    "name": "20260615_125122.jpg",
+    "where": "U.P. Tower 1 > 6F Unit F - (240.40)"
+   }
+  ]
+ },
+ {
+  "building": "Uptown Eastgate",
+  "district": "BGC, Taguig",
+  "units": [
+   "Bare shell unit 363.30"
+  ],
+  "photos": [
+   {
+    "id": "1CZ7AHHF4XZi13NImEbTPOsNH4_Dwq1IX",
+    "name": "20260615_122448.jpg",
+    "where": "Uptown Eastgate #0"
+   },
+   {
+    "id": "1ONq0b9lAZ8LyFOHXhC4e8hLtFMB6-lYv",
+    "name": "20260615_122458.jpg",
+    "where": "Uptown Eastgate #0"
+   },
+   {
+    "id": "1lBWKh41qDEnGJHkTDcvbvzd4hEosSz-G",
+    "name": "20260615_122503.jpg",
+    "where": "Uptown Eastgate #0"
+   },
+   {
+    "id": "1C-nRhIP5y2SXiSbKT-U8Rnl5cDAdvfjV",
+    "name": "20260615_122841.jpg",
+    "where": "Uptown Eastgate #0"
+   }
+  ]
+ },
+ {
+  "building": "LFuer Building",
+  "district": "Makati City",
+  "units": [
+   "2nd Floor 60"
+  ],
+  "photos": [
+   {
+    "id": "1SecdhwsO4646tJCza4p85wPCr1uKoFs1",
+    "name": "IMG_20260706_103121.jpg",
+    "where": "LFuer Building #0"
+   },
+   {
+    "id": "1jYLeI4SU6A2vLiDQCfF73f9Ka-FYYlUO",
+    "name": "IMG_20260706_103144.jpg",
+    "where": "LFuer Building #0"
+   },
+   {
+    "id": "12VRTNQvZIwehK-bWm2N65T61afSQXLRY",
+    "name": "IMG_20260706_103146.jpg",
+    "where": "LFuer Building #0"
+   },
+   {
+    "id": "1pz3uQBkTkCuL-aLYnY6rmYdQSuAOtoh7",
+    "name": "IMG_20260706_103147.jpg",
+    "where": "LFuer Building #0"
+   },
+   {
+    "id": "1TsLLgRYkpVUTWZveJQ648j0X-4e0SKrR",
+    "name": "IMG_20260706_103147.jpg",
+    "where": "LFuer Building #0"
+   }
+  ]
+ },
+ {
+  "building": "Arnaiz Street (near Greenbelt)",
+  "district": "Makati City",
+  "units": [
+   "Office 102.87"
+  ],
+  "photos": [
+   {
+    "id": "1OkxG4mi9l5dDSHIrGEcuCpPlIL1HKh2W",
+    "name": "20260128_104419.jpg",
+    "where": "Arnaiz Street (near Greenbelt) #0"
+   },
+   {
+    "id": "1A9tB-tm4T0395wfII3PpwC6KBk_HGw9D",
+    "name": "20260128_104425.jpg",
+    "where": "Arnaiz Street (near Greenbelt) #0"
+   },
+   {
+    "id": "1Zoz1PLWfMIyafxW7VOXDEWXK5kDPHWUa",
+    "name": "20260128_104432.jpg",
+    "where": "Arnaiz Street (near Greenbelt) #0"
+   }
+  ]
+ },
+ {
+  "building": "ALPP Salcedo",
+  "district": "Makati City",
+  "units": [
+   "Basement 59",
+   "Upper floor 106.27",
+   "Upper floor 240.75",
+   "Upper floor 243.82",
+   "Upper floor 256.03"
+  ],
+  "photos": [
+   {
+    "id": "1nkPfnT30wPtgEGbtPRLDtMelDIYolLHD",
+    "name": "IMG_20260723_111042.jpg",
+    "where": "ALPP Salcedo > 106.27 sqm"
+   },
+   {
+    "id": "1pLZUd-kXoTC0Em-y7s455M1fDWx7nVqv",
+    "name": "IMG_20260723_111044.jpg",
+    "where": "ALPP Salcedo > 106.27 sqm"
+   },
+   {
+    "id": "1bSGQOOmpsx5hU4IfQk9-2_PhidNHe_g1",
+    "name": "IMG_20260723_111048.jpg",
+    "where": "ALPP Salcedo > 106.27 sqm"
+   },
+   {
+    "id": "12rzyzShlIYophGL1EKEOL6wDgQ5nqSGv",
+    "name": "IMG_20260723_111115.jpg",
+    "where": "ALPP Salcedo > 106.27 sqm"
+   },
+   {
+    "id": "1JYTcGf6WbDiLHJs_35ErmpcI_2uY-kH0",
+    "name": "IMG_20260723_111117.jpg",
+    "where": "ALPP Salcedo > 106.27 sqm"
+   },
+   {
+    "id": "101Fl_3rEg2_pDIBzs5wYBHHOWUenJAf9",
+    "name": "IMG_20260723_111130.jpg",
+    "where": "ALPP Salcedo > 106.27 sqm"
+   },
+   {
+    "id": "1WkMA1SFW6MqF1HMuo9xOSFXeUPHtHDHw",
+    "name": "IMG_20260723_111140.jpg",
+    "where": "ALPP Salcedo > 106.27 sqm"
+   },
+   {
+    "id": "1UyZC9lKm29E5SGNSL0P7USgd0VzB2Fz3",
+    "name": "IMG_20260723_111142.jpg",
+    "where": "ALPP Salcedo > 106.27 sqm"
+   },
+   {
+    "id": "10IOd7bvySePfvs2Z86CVyvc94rfD7tnu",
+    "name": "IMG_20260723_111148.jpg",
+    "where": "ALPP Salcedo > 106.27 sqm"
+   },
+   {
+    "id": "1AVPIDW_j9s6QTgKJPkNZUT1Gxz0OpEUB",
+    "name": "IMG-20260723-WA0002.jpg",
+    "where": "ALPP Salcedo > 177.78 sqm"
+   },
+   {
+    "id": "1n8yrpVaDbRjEmNgMxVsEFUpOa1Y0NZrY",
+    "name": "IMG-20260723-WA0003.jpg",
+    "where": "ALPP Salcedo > 177.78 sqm"
+   },
+   {
+    "id": "1L4mXx5QHwHKyecgVm7ZpSPziGrs7RGlW",
+    "name": "IMG-20260723-WA0004.jpg",
+    "where": "ALPP Salcedo > 177.78 sqm"
+   },
+   {
+    "id": "1jd5jZE70colWRVVUJQd7idDPuaQMSyhM",
+    "name": "IMG-20260723-WA0005.jpg",
+    "where": "ALPP Salcedo > 177.78 sqm"
+   },
+   {
+    "id": "1Y7DarHVfiXJFHVWVInwiUoborUqVcyLG",
+    "name": "IMG-20260723-WA0006.jpg",
+    "where": "ALPP Salcedo > 177.78 sqm"
+   },
+   {
+    "id": "1HUZx_UBTFeRX2lUj_geLOhSfe0szVmlS",
+    "name": "IMG-20260723-WA0007.jpg",
+    "where": "ALPP Salcedo > 177.78 sqm"
+   },
+   {
+    "id": "1qKmiKfJmz-cJAWZgqtaX2puja02eRYSI",
+    "name": "IMG_20260723_111710.jpg",
+    "where": "ALPP Salcedo > 177.78 sqm"
+   },
+   {
+    "id": "1vUF9xstE7DEDqwP6sOWjTtLKm__iUKjI",
+    "name": "IMG_20260723_111714.jpg",
+    "where": "ALPP Salcedo > 177.78 sqm"
+   },
+   {
+    "id": "15Rj3GYEy6npptcCONVaeuRZ6HdpdWpjJ",
+    "name": "IMG_20260723_111719.jpg",
+    "where": "ALPP Salcedo > 177.78 sqm"
+   }
+  ]
+ },
+ {
+  "building": "MGM Building",
+  "district": "Makati City",
+  "units": [
+   "51",
+   "60",
+   "100",
+   "130",
+   "160.75"
+  ],
+  "photos": [
+   {
+    "id": "1SVKWU_b5D6TKcFGUiS2Q3ThDDyAjO--s",
+    "name": "IMG-0dc7ac751babce19391a86d022cc32ef-V.jpg",
+    "where": "MGM Building #0"
+   },
+   {
+    "id": "1VzTedKyzSdUPppkfwigiAFNA1Ad00_RB",
+    "name": "IMG-780c4ca00b5a2ae1906ecc22765c6c0e-V.jpg",
+    "where": "MGM Building #0"
+   },
+   {
+    "id": "1ZIwIyiObrQCyLF6YHKvye_W-jB_Rf2Z2",
+    "name": "IMG-7bbb8ed396c6c56b5b300eae2bda4e95-V.jpg",
+    "where": "MGM Building #0"
+   },
+   {
+    "id": "1YBrsaK0qSNZxCG2kgbZdhW_P98ab8Rzo",
+    "name": "IMG-7df93bf79e1f126d9a4abfcb75488da7-V.jpg",
+    "where": "MGM Building #0"
+   },
+   {
+    "id": "1rg_i9nkBXVkzAB_BacngqHyUm7_q_3A8",
+    "name": "IMG-c79834766a8a8aa8da586b8d0b7ffa76-V.jpg",
+    "where": "MGM Building #0"
+   },
+   {
+    "id": "1lZ_7cGUsBYFzsIyHHNTYU79XjhoLLI8R",
+    "name": "IMG-20260702-WA0036.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1Owoy3UWm0_M3FYKKFEuV-q1rvOOmMcQH",
+    "name": "IMG-20260702-WA0037.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1jxNPT29F3HW-J_uU5r-iwqnAFuoN2HMo",
+    "name": "IMG-20260702-WA0039.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1AfkvnDK8FBUs3p72r5ONXLCDNcqltEM3",
+    "name": "IMG-20260702-WA0040.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1QrjwAsNCqGZvamjrzdCKdXFEhggDcc6g",
+    "name": "IMG-20260702-WA0041.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1uJKVuKpcXZxNGE6z0pW2cNpMBWiLZVqK",
+    "name": "IMG-20260702-WA0042.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1mKiWApF9heup8F6J8YuRNObI1M-tvFYw",
+    "name": "IMG_20260702_174131.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1cy5ohN_Xo_8NGdhw7aq8b7JXYfAidgcc",
+    "name": "IMG_20260702_174140.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1TcHyzjtSKM6ExnrEUrEWz7MWzeTEOuhm",
+    "name": "IMG_20260702_174143.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "18Lkc8qOvfQ2KzOpGL3HvKqRWQMfchc62",
+    "name": "IMG_20260702_174146.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "168fj8GL8g-84-RflW-mHkIZmgtrrao8i",
+    "name": "IMG_20260702_174150.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1bv7W-oY5RXkYMzybTOqrEkXIXDbPl6m-",
+    "name": "IMG_20260702_174154.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1Pcfl8qAeDHKDK5sVmNS42HNRvfooUF4-",
+    "name": "IMG_20260702_174204.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1y7J0DSOEwS319XE8UKV-afTg-OeqYmQr",
+    "name": "IMG_20260702_174214.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1--oVs_FNxflyj0EKZrHWS77SbPPVvGaQ",
+    "name": "IMG_20260702_174222.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1lzc0vQgEXd16Mc0pDdn40nobCBaAdrwQ",
+    "name": "IMG_20260702_174224.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "19hTbvZ9R_EYSCRojXPcnUU6lbnS_N_pE",
+    "name": "IMG_20260702_174232.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1msPfbo-DzBr6sXfDL6WR5kBXy6_g-JHr",
+    "name": "IMG_20260702_174239.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1_e8T2KPmDT7g7KA8TGSwJIx0fS83K3GG",
+    "name": "IMG_20260702_174247.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1L0AU5H682wL9ZxzqZH6wligmK_LcDOI-",
+    "name": "IMG_20260702_174253.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1ERoH8zejoyeJCEebU-5LVBZTiyQUMCkl",
+    "name": "IMG_20260702_174305.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1b5MN8xowcGT_WoIm7ipWAIhZqhdZY1LC",
+    "name": "IMG_20260702_174311.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1EeCSzjgzPaSZG0JAU1-Zgiq1jvKq15u0",
+    "name": "IMG_20260702_174332.jpg",
+    "where": "MGM Building > 3F Demi Eviota - 160.75"
+   },
+   {
+    "id": "1yCDhHjI8MubXzu1InJXeaMlyd2_tpR4B",
+    "name": "IMG-20260702-WA0031.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1aNkSICWY062d8pks3potKHPFml4QKjER",
+    "name": "IMG-20260702-WA0032.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1XtiEa4uRZZx8X0NydXQRkodS9irl2K5o",
+    "name": "IMG-20260702-WA0034.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1txXmwG_E9zmXL6K21KgtvCsY53NVAx02",
+    "name": "IMG-20260702-WA0035.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1FeM7BDVg4DuvRZiU7MIOUgVm9c3tYR8l",
+    "name": "IMG_20260702_173910.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1rXNQBWaMXrPP59oHvYDY_2tBYLfZvbwv",
+    "name": "IMG_20260702_173940.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1nJjOskgixqNHu2Jcl1nSwGxM952hdds-",
+    "name": "IMG_20260702_173946.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1fCp62ULPIvLpuBiyAI9P-FyJouwlT4j9",
+    "name": "IMG_20260702_173950.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1Nes_9ZmSEEp2qgoAgOpmwW5lPy_W9ywO",
+    "name": "IMG_20260702_174002.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1S0J7ITbZL6hYlG-FnZ8ekP1RZi7RhABk",
+    "name": "IMG_20260702_174014.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1HolEaod4BBJy2suok1V1ti1SdNRYLRYr",
+    "name": "IMG_20260702_174026.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1jwrZ7xikCAaZA4WPlkUfMV5DnrLuJYBA",
+    "name": "IMG_20260813_112927.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "12QJhy_CBZRWxxln3H34mHpJ31MqD44Rp",
+    "name": "IMG_20260813_112954.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1YNbJLSSNk8s_aLur-Ue4mr3BGqSXx4Yg",
+    "name": "IMG_20260813_113052.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1a6MMPBc-SFAViZP3Zvb7Gdroqg2LAb9L",
+    "name": "IMG_20260813_113137.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1gir9Q9bJTyCWUduAzJ3dHucVsvWB17Dj",
+    "name": "IMG_20260813_113146.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "15Kd6vCLEDybZF9LOdTWes9s6_DbD4l3A",
+    "name": "IMG_20260813_113202.jpg",
+    "where": "MGM Building > 3F Enlife - 60sqm"
+   },
+   {
+    "id": "1PQEwb5tJ70qnvfzbMm2qOwCP2M1LuXwi",
+    "name": "IMG-20260702-WA0043.jpg",
+    "where": "MGM Building > 3F Pacific Trader - 96.96"
+   },
+   {
+    "id": "1z3VkXQoCk9aC9EvUehaRLB9aufEUXZcP",
+    "name": "IMG_20260702_174400.jpg",
+    "where": "MGM Building > 3F Pacific Trader - 96.96"
+   },
+   {
+    "id": "1WDr53HTZ2QhCoAkoBXcma5AwaAxTwVwV",
+    "name": "IMG_20260702_174424.jpg",
+    "where": "MGM Building > 3F Pacific Trader - 96.96"
+   },
+   {
+    "id": "1u1TPG1IFO-3cmz8Cd5keT-U4AhDir5A_",
+    "name": "IMG_20260702_174430.jpg",
+    "where": "MGM Building > 3F Pacific Trader - 96.96"
+   },
+   {
+    "id": "1kZ0H9olzKb-XqIFvHxOhEJQkAzarPnwO",
+    "name": "IMG_20260702_174438.jpg",
+    "where": "MGM Building > 3F Pacific Trader - 96.96"
+   },
+   {
+    "id": "1uqXKD_SbaDvRyceAsLcWum5WCtg5dNeN",
+    "name": "IMG_20260702_174449.jpg",
+    "where": "MGM Building > 3F Pacific Trader - 96.96"
+   },
+   {
+    "id": "1R64YhhGkgQuYCU-KGttEyyYD0mypqLqn",
+    "name": "IMG_20260702_174452.jpg",
+    "where": "MGM Building > 3F Pacific Trader - 96.96"
+   },
+   {
+    "id": "1VcinMTBbhe9N8QYEAZsU32jU1Tbcfj7t",
+    "name": "IMG_20260702_174503.jpg",
+    "where": "MGM Building > 3F Pacific Trader - 96.96"
+   },
+   {
+    "id": "1xMJWxIpbituqKdWqQWUF6hrMD2xE1-wa",
+    "name": "IMG_20260702_174551.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1CNrXmiwPhTgSx6gaqtQbD9YwTQ5j-7G5",
+    "name": "IMG_20260702_174557.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1Ct-gRu1YpEySzLd5FEAQowJLL9JJtpnJ",
+    "name": "IMG_20260702_174728.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1BBR5RaHtB6KR9dipulnK5GrRUKJ193aU",
+    "name": "IMG_20260702_174732.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1bF-soNs0tGV9m5cRPaXimu6XeuIUhGM3",
+    "name": "IMG_20260702_174741.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1t5tV7bOtMIZ7PP8Q80hierdtNxgWVWET",
+    "name": "IMG_20260702_174755.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "14PCBfZ6psQePUNdtaCnUTnLF6k4w9gK4",
+    "name": "IMG_20260702_174801.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1SPCqTRo3of8Q1mI5EFRcmWD3h4mo9BRb",
+    "name": "IMG_20260702_174806.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1Zpaf3qI3o7-za55XkAGlWr7iIdg33Hwx",
+    "name": "IMG_20260702_174814.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1b0X2KxRzbKB--f0KSJQyYLQWCfKVUvh3",
+    "name": "IMG_20260702_174822.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1YaQcJq_a3LP3aCq7XK290E3jcj8jDuKF",
+    "name": "IMG_20260702_174928.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1iWJz3-KNeUdtRY8RV22I-pTmlBAoRJlS",
+    "name": "IMG_20260702_174932.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1DWI1vh3vec2V5ODvfmgi1bQ_kXetcyuf",
+    "name": "IMG_20260702_175032.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1YA1jJx7u6WEQvmn_WbspK6KVjK25fV2H",
+    "name": "IMG_20260702_175034.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   },
+   {
+    "id": "1icHTbvw_dkJJkEhEntpUe5RsNoEi6y7x",
+    "name": "IMG_20260702_175039.jpg",
+    "where": "MGM Building > 5F Pantry - 160.75 sqm"
+   }
+  ]
+ },
+ {
+  "building": "BCCH",
+  "district": "Makati City",
+  "units": [
+   "2nd Floor 238",
+   "3rd Floor 83"
+  ],
+  "photos": [
+   {
+    "id": "1ddpyBxJ9IWH9baYszX8-C4y2FJkWtNg7",
+    "name": "IMG-20260520-WA0031.jpg",
+    "where": "BCCH #0"
+   },
+   {
+    "id": "1BeAPs6nDS1lQwOjE7g1XXM167sodyCt5",
+    "name": "IMG-20260520-WA0032.jpg",
+    "where": "BCCH #0"
+   },
+   {
+    "id": "1onN4g5KUrCJE4719qTbUb34T7mE1Qr3x",
+    "name": "IMG-20260520-WA0033.jpg",
+    "where": "BCCH #0"
+   },
+   {
+    "id": "10te3xv7depmHcXdryLSwt76wVzV2BAVU",
+    "name": "IMG-20260520-WA0034.jpg",
+    "where": "BCCH #0"
+   },
+   {
+    "id": "18NxrddgBK8_Rd4bzqBFPq6iaGp_jSHE2",
+    "name": "IMG-20260520-WA0035.jpg",
+    "where": "BCCH #0"
+   },
+   {
+    "id": "1E6IQYZGouGfb6a0YVQ9wcU0r3CvoW5mR",
+    "name": "IMG-20260520-WA0036.jpg",
+    "where": "BCCH #0"
+   },
+   {
+    "id": "1iUgX7pQy_w0zLWE3RFP2lS2rzwzcpsgM",
+    "name": "IMG-20260520-WA0037.jpg",
+    "where": "BCCH #0"
+   },
+   {
+    "id": "11DB8IGyfuadP8PqB65__aKR1dYaxHTta",
+    "name": "IMG-20260520-WA0038.jpg",
+    "where": "BCCH #0"
+   },
+   {
+    "id": "1C3ihyIS_36S5qyblR0G2Xkn8MZlnz4Cr",
+    "name": "IMG-20260520-WA0039.jpg",
+    "where": "BCCH #0"
+   }
+  ]
+ },
+ {
+  "building": "Chino Roces Office (in front of Beacon)",
+  "district": "Makati City",
+  "units": [
+   "Unit 1 80",
+   "Unit 2 80"
+  ],
+  "photos": [
+   {
+    "id": "1c0XDjk_YqrQVGdvr6-2ENH2oBNfiVFUq",
+    "name": "IMG_20260715_121810.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "18eREOs6uOHnOCxI6fX9YrVzkKw4n2ya3",
+    "name": "IMG_20260715_121813.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "1sbRdmtZC0L2ExmUnzwLiVjCo62r2wGRq",
+    "name": "IMG_20260715_121817.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "1oN1THwQX41R3N6rc4mhJXk6yMFkJ9bF7",
+    "name": "IMG_20260715_121819.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "1c8SPy_s-zvYDHzzCRSVqMwNyt_K9MsTg",
+    "name": "IMG_20260715_121823.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "1B2UhD7KV8swkwMJKqWKfDT4zaUh2uRnw",
+    "name": "IMG_20260715_121826.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "1neJCwUcDgxMQ7juUf7-1KSD-ke1f0PXb",
+    "name": "IMG_20260715_121845.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "1kJm6HpuV7pLaDHgrkxFwZ6_JEjPAyIgF",
+    "name": "IMG_20260715_121849.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "1hoHXA8R9gnDnI_SIGJmMBjRcR_4UHv16",
+    "name": "IMG_20260715_121852.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "17Gl6JTZq_tqNc69xrGYEp2a7MHyWmTPu",
+    "name": "IMG_20260715_121916.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous childcare school"
+   },
+   {
+    "id": "1cR2ckcl9z0irIfGjcIOdswlECnyk5wXG",
+    "name": "IMG_20260715_121819.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous fashion design office"
+   },
+   {
+    "id": "1a60bepHR7JJmQxlZd8TKfBJ9vq0KBO5o",
+    "name": "IMG_20260715_121823.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous fashion design office"
+   },
+   {
+    "id": "1MhIzbXBs4IIKWLp1l4yK88S1CuYFVMxW",
+    "name": "IMG_20260715_122300.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous fashion design office"
+   },
+   {
+    "id": "1Vs6sVGAvnp7vWyEdwYrLoz71OT6RMe9C",
+    "name": "IMG_20260715_122309.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous fashion design office"
+   },
+   {
+    "id": "1h0O20JecO4MGwry5F0V-4MdSeXWDwMFK",
+    "name": "IMG_20260715_122318.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous fashion design office"
+   },
+   {
+    "id": "19M-Bk14kYMMUAqm6f_7pWb5xStpu0fJv",
+    "name": "IMG_20260715_122323.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous fashion design office"
+   },
+   {
+    "id": "1l93_sjccnK7mPb3BIApUvI7TLXQ9nKhq",
+    "name": "IMG_20260715_122331.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous fashion design office"
+   },
+   {
+    "id": "13BQTTQG1RUKzLYYXwAmQ76DD5kn1vVJb",
+    "name": "IMG_20260715_123418.jpg",
+    "where": "Chino Roces Office (in front of Beacon) > 80 Sqm - Previous fashion design office"
+   }
+  ]
+ },
+ {
+  "building": "Fil Building",
+  "district": "Makati City",
+  "units": [
+   "100",
+   "170 (3rd Floor)",
+   "180"
+  ],
+  "photos": [
+   {
+    "id": "19hWpncpBwFA4o6MSYUMbBauo1hH1AOS3",
+    "name": "IMG-20260623-WA0001.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "12EQqcWldhPwaOZ5d_dJqIs3k4-jlUwLV",
+    "name": "IMG-20260623-WA0001.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1N2w9aN7psGZduLYc2T96NOnDKEq0yvNx",
+    "name": "IMG-20260623-WA0002.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "17UQ_Mj9G2U0ibxDOVamMIL7llqAh-qi6",
+    "name": "IMG-20260623-WA0002.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1gwU-ajCFcNmSRuBIDJbmDqqEjHfgaYNp",
+    "name": "IMG-20260623-WA0003.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "18iSK4e9-_ACX412o2jwyvD_u2BzerGyO",
+    "name": "IMG-20260623-WA0003.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1JDBPuj2_weKcxeg0AmIssSpZLGkD17h2",
+    "name": "IMG-20260623-WA0004.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1dru2uf3lv7p35GR_zVXRbpjzsJvYRKmo",
+    "name": "IMG-20260623-WA0004.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1XpAeqd_y0pWjcX1nl3Sfy9NGdeP3AD0v",
+    "name": "IMG-20260623-WA0005.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1VzwZTpEV-D6qXeD9V5dC1Fs3m1thMK8F",
+    "name": "IMG-20260623-WA0005.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1adKIZQcbsVBF0y4dvt0C_emheK21opkV",
+    "name": "IMG-20260623-WA0006.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1pKNWmvTJb9QuVbj0Dc-_ayNPHstEZ7AS",
+    "name": "IMG-20260623-WA0006.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1SUSbxNr1vulMo-H6KTvUEpQERlFXs26k",
+    "name": "IMG-20260623-WA0007.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1jgcybaKUzzGin7KcHm2sIQ5SNhTdo6TC",
+    "name": "IMG-20260623-WA0008.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1r0bJt7lPMj4nI7smfnSD__eDLpcEvbDO",
+    "name": "IMG-20260623-WA0009.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1JCvYPnQ_jd2ckXyeFNyK42Yxc2RF9bkh",
+    "name": "IMG-20260623-WA0010.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "17-yDuuVQnPuBjjeHVo4qRpMp4XyJFGee",
+    "name": "IMG-20260623-WA0011.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1snv5fwVF_sm7xi8V0AXV3IhmMhTdbvSQ",
+    "name": "IMG-20260623-WA0012.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1AhrheMPLT2nX3VmhI8vITLkyL140wmk0",
+    "name": "IMG-20260623-WA0013.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1sNV_2jZCFWdSPFDdhrZ0C5zS1nR_IlGd",
+    "name": "IMG-20260623-WA0014.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "13KQzcg0T0kBp4ibFv47c0FGnMSGWd_k8",
+    "name": "IMG-20260623-WA0015.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1SVrC6wqb99ivH_LOR8O6beeZAvJXP-uA",
+    "name": "IMG-20260623-WA0016.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1xYug7Ei2aD9xaWKzjbBqsxD3gL7-bh7y",
+    "name": "IMG-20260623-WA0017.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1egMMP7riwgiP52Qy3pMuWsjTlm1GrJOJ",
+    "name": "IMG-20260623-WA0018.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1EpWsbeDP0t8nhekkP-8iEWe2Xhx5WITt",
+    "name": "IMG-20260623-WA0019.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1N8ht6v5BekwR0QaUb1X7DZEuDZ2hucMF",
+    "name": "IMG-20260623-WA0020.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1sQ7V6zVFwjhQmYaiZ6rFWYEa87rJDaB0",
+    "name": "IMG-20260623-WA0021.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1n7kFJ7_do99K_bFPEDIlIgXQSnIK0raz",
+    "name": "IMG-20260623-WA0022.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1Sl_OTZVKNQ5wM1zTQQCGVx_L8FI1P3Jw",
+    "name": "IMG-20260623-WA0023.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1bMOxEhEzvrCQ34M25m-_HbolxStMe7bS",
+    "name": "IMG-20260623-WA0024.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1nc9kAiJxe-CT5BoIqNyBonnNJVzscmRV",
+    "name": "IMG-20260623-WA0025.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1Lo8mLNe-dLTmZrKGRMsS79JC-iYl3pS2",
+    "name": "IMG-20260623-WA0026.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1boqnOZ90wCtI0hl6aJLWwPb9PJHVcdid",
+    "name": "IMG-20260623-WA0027.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1UW2QscmWzFmfF1W0jOX_cLZZAjTyuRFO",
+    "name": "IMG-20260623-WA0028.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1ZXPjLluPZURC2JY4JAy-huU1pLBH-g2D",
+    "name": "IMG-20260623-WA0029.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1aq-eKxbOA0scrsJApZQQQK4czuv7efrm",
+    "name": "IMG-20260623-WA0030.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1gB_Xce0w11cXUrfqmAQ_h7ZrWjFvyzxv",
+    "name": "IMG-20260623-WA0031.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1j-uKQF1vU-naHa3_yrcFLe0iGOaBXMPq",
+    "name": "IMG-20260623-WA0032.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1CvzkxnXp9otynBVi0p3OqtziRwS5TEFf",
+    "name": "IMG-20260623-WA0033.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "17lQjrEqkybWcWhPov1Wq9HOa6Fuf2VmN",
+    "name": "IMG-20260623-WA0034.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1UyMp563E9yoESkQge5Mehn3HK8AJ85P3",
+    "name": "IMG-20260623-WA0035.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1Znyt1V41fbjmU2ak6xrgJEQqzPrrVch2",
+    "name": "IMG-20260623-WA0036.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1fS9gtopScTRn7BEsGi-Wwoy7BBFNbVBF",
+    "name": "IMG-20260623-WA0037.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1v2ZhhcFbvT8JDqCi2-ajTKO7eWTSzPtt",
+    "name": "IMG-20260623-WA0038.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1ip29J4GQsrWJGPxa2FYZTJJCgNbSQOTC",
+    "name": "IMG-20260623-WA0039.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "1VDwJINBujZCLsgs5UtXI0XtIKRUKA01y",
+    "name": "IMG-20260623-WA0040.jpg",
+    "where": "Fil Building > 170 sqm 3rd F"
+   },
+   {
+    "id": "13hW45V-DPMPl3-tX4TwRm6T07dz9gr23",
+    "name": "20260821_121902.jpg",
+    "where": "Fil Building > 180 sqm - 2nd F 180"
+   },
+   {
+    "id": "10cod36vBQHBe-Ar0VbHFpjG12Ei9ojU1",
+    "name": "20260821_121903.jpg",
+    "where": "Fil Building > 180 sqm - 2nd F 180"
+   },
+   {
+    "id": "1UK0_6glo5KUDd4rclh5fnrd6t9eoq0wz",
+    "name": "20260821_121904.jpg",
+    "where": "Fil Building > 180 sqm - 2nd F 180"
+   },
+   {
+    "id": "1VdpBQqjrey5eq0naXxU-9zRosyWI9ULJ",
+    "name": "20260821_121906.jpg",
+    "where": "Fil Building > 180 sqm - 2nd F 180"
+   },
+   {
+    "id": "1uxM4NCK61HxcDI3b8hKltpevauEk0t2j",
+    "name": "20260821_121902 (1).jpg",
+    "where": "Fil Building > 74 sqm 7th F"
+   },
+   {
+    "id": "1CwogO60jFRdeMIn8iPO32stvTIJXxOlF",
+    "name": "20260821_121903 (1).jpg",
+    "where": "Fil Building > 74 sqm 7th F"
+   },
+   {
+    "id": "1kKccBzQKWftEmOpJx1YmCcmuWRpuWL1Q",
+    "name": "20260821_121904 (1).jpg",
+    "where": "Fil Building > 74 sqm 7th F"
+   },
+   {
+    "id": "1jFY8STJmsmrUAn5QRYP0w3ESs-wRJkpx",
+    "name": "pic-10.jpg",
+    "where": "Fil Building > 74 sqm 7th F"
+   },
+   {
+    "id": "1rlY-tcjjI39K45F6t_g0VAotwIIN9tW8",
+    "name": "pic-19.jpg",
+    "where": "Fil Building > 74 sqm 7th F"
+   },
+   {
+    "id": "1Hm8DxY4UxKBqd_Lc4vUlYfOnp5_8QURV",
+    "name": "pic-2.png",
+    "where": "Fil Building > 74 sqm 7th F"
+   },
+   {
+    "id": "1eM4hlRtWZh1LpwM31K04VcU6BuEaN-gd",
+    "name": "pic-20.jpg",
+    "where": "Fil Building > 74 sqm 7th F"
+   },
+   {
+    "id": "1xuEc4x0bDvM6GOpN2S8cI-690G_xH_XJ",
+    "name": "IMG-20260623-WA0001.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1pEm-JlxCBX6BSvWmsPVhyQS89rZcBX1Z",
+    "name": "IMG-20260623-WA0001.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "19a-m4lMhK_9wfQdS5K9ulcVEUTRYnOd5",
+    "name": "IMG-20260623-WA0002.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1HJgcUxTy-5grUgSCa-M0MARJ3RsyAo71",
+    "name": "IMG-20260623-WA0002.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1OU43uCvV0xsfZoSr_v8sV1DFLcPIXyn5",
+    "name": "IMG-20260623-WA0003.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1ZqEhe5Vd7opATqfa9VxJIQtuqWpVN1Rf",
+    "name": "IMG-20260623-WA0003.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1P8BuSstmZ-RupEPJrdMdXfBshNtXbkiN",
+    "name": "IMG-20260623-WA0004.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1Ix9gkvJ2gFcvYOYgnL_PTggIPZdUOHeE",
+    "name": "IMG-20260623-WA0004.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1bxbOf7xiOz8SOaxSKSBi4XOPF_y2NDju",
+    "name": "IMG-20260623-WA0005.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1yumZ79QLiQHI402DttV5MlLBYmAokcE_",
+    "name": "IMG-20260623-WA0005.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1wy5GBN-CSvAmuIXG8FKDe_SrG3kFl5i3",
+    "name": "IMG-20260623-WA0006.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   },
+   {
+    "id": "1YNwA52ACnIMRJula5mVaWvFaV_U7MTav",
+    "name": "IMG-20260623-WA0006.jpg",
+    "where": "Fil Building > 75 sqm penthouse"
+   }
+  ]
+ },
+ {
+  "building": "Legazpi Office, Rada Street",
+  "district": "Makati City",
+  "units": [
+   "167",
+   "193",
+   "225",
+   "249.32",
+   "250.40",
+   "520.76"
+  ],
+  "photos": [
+   {
+    "id": "180ep73MweleeYNfwh3_-aIKBgM7reQ8J",
+    "name": "IMG-20260521-WA0027.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "1TOrYE9EZMt5c6IAi12eMGfjFdA-MiRa7",
+    "name": "IMG-20260521-WA0028.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "1_lMnQcotkp-9qgZjT6B97WahZZJKZHQ_",
+    "name": "IMG-20260521-WA0029.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "1tg3I7w65ISx_w0Uuit_8yiuIzEiw7l6W",
+    "name": "IMG-20260521-WA0030.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "198y9lk_SPs6sFPo2GXTlRgykAuc2GeXQ",
+    "name": "IMG-20260521-WA0031.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "11PP_iOnB7X_8sPPAqyrN6Y-J1pAkyt8v",
+    "name": "IMG-20260521-WA0032.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "16_hPD2nLZOKNyhWdSW-cCuLOvO98FPKS",
+    "name": "IMG-20260623-WA0041.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "1gObnrlzUcy_1RYBfanXaibWOaGWTV_KD",
+    "name": "IMG-20260623-WA0048.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "1vyQXKlZ0BOHncPulmp3NWdtdZUd4yHsC",
+    "name": "IMG-20260623-WA0049.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "1sxhAnJ-KU7-htugFrdgnucgVHkGM5rlU",
+    "name": "IMG-20260703-WA0000.jpg",
+    "where": "Legazpi Office, Rada Street > 193 sqm Penthouse A"
+   },
+   {
+    "id": "1DxNHTOd0M709YSMJsaE-2cWwT4YUYnnp",
+    "name": "IMG-20260623-WA0046.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1GuRac4vmp4NXJ8cwp3TEfQyOqrVJPRpe",
+    "name": "IMG-20260623-WA0073.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1K8gE_70_pAC7iWvwbJfeR3mR8Bt0h72P",
+    "name": "IMG-20260623-WA0074.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1mmSLuo20KGmHYQ80DO7vLzgfubvjNpSd",
+    "name": "IMG-20260623-WA0075.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1nucUKUhaz4avOy8PVudENIuQStG-1q4K",
+    "name": "IMG-20260623-WA0076.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1eiHQJQyORtOIkKAk93FtkKAY37EUmNkS",
+    "name": "IMG-20260623-WA0077.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1P3tMfnnAMCY6g5EI5mjxCFyItxPkOXWi",
+    "name": "IMG-20260623-WA0078.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "12px9yrNOpYmDbYAwu_nNdSdvdqWrBtJY",
+    "name": "IMG-20260623-WA0079.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1Ynx8ZBEM6x62LfpmNwV0O0c0n4lEya82",
+    "name": "IMG-20260623-WA0080.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1WBetYNbEvpDlzX-vgcZs2lpheEW774R8",
+    "name": "IMG-20260623-WA0081.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1wMjVfD3orfFZxS1ajc_HUrD4jJlII3c_",
+    "name": "IMG-20260623-WA0082.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1DxX_cozHCnB8Eyz--Z5rvfIbpNKya3CT",
+    "name": "IMG-20260623-WA0083.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1YtR73CFEXOTqC4RY9AF4zfR8IYCp_Dvd",
+    "name": "IMG-20260623-WA0084.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1HNjzo2UZYOadeVlyg6NsKryoAPW_XMMC",
+    "name": "IMG-20260623-WA0085.jpg",
+    "where": "Legazpi Office, Rada Street > 225 sqm"
+   },
+   {
+    "id": "1YWcFI75OocHPBO5EY5N45iisag2_LYYb",
+    "name": "IMG-20260521-WA0049.jpg",
+    "where": "Legazpi Office, Rada Street > 249.32 sqm 3rd F"
+   },
+   {
+    "id": "1YUwH7zoP3zW7xHr5hJqgF5PzXOHgRwiW",
+    "name": "IMG-20260521-WA0051.jpg",
+    "where": "Legazpi Office, Rada Street > 249.32 sqm 3rd F"
+   },
+   {
+    "id": "1n8SRL_lxhsT7eDJkYqcoFMDohQW3VHPt",
+    "name": "IMG-20260521-WA0052.jpg",
+    "where": "Legazpi Office, Rada Street > 249.32 sqm 3rd F"
+   },
+   {
+    "id": "1ceUCjH8cV6rYVh0FP9yIci0OaJH1RENL",
+    "name": "IMG-20260623-WA0043.jpg",
+    "where": "Legazpi Office, Rada Street > 249.32 sqm 3rd F"
+   },
+   {
+    "id": "1rdPOekYTvex6JtNY-gmJfhXwChDSL9jG",
+    "name": "IMG-20260623-WA0072.jpg",
+    "where": "Legazpi Office, Rada Street > 249.32 sqm 3rd F"
+   },
+   {
+    "id": "1VFJ68LuJuyG_Is1cf0RsNuhYbskUZ2ip",
+    "name": "IMG-20260623-WA0042.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1XqsMfmDC-Qs8q7A88jOL5PMMkRLmn6cP",
+    "name": "IMG-20260623-WA0051.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1HHFp-WWpAMu1QXO-jYmTJBP7KulRjq0c",
+    "name": "IMG-20260623-WA0052.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1MjJX9yGvOtG285wIWYoQfF3X6Jfp6uYs",
+    "name": "IMG-20260623-WA0053.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1_DJMq6GIBya7mevwWtxYekrttMyRjFdJ",
+    "name": "IMG-20260623-WA0054.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1Hg9jcYkOl3adwqtT8c4JEHa9IHb5umDD",
+    "name": "IMG-20260623-WA0055.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1GxI75JD39-Hn672YuIPuRbAY-nJMys57",
+    "name": "IMG-20260623-WA0056.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1pRjUa3RT_sj1bCdewM47650dAR4UZAA9",
+    "name": "IMG-20260623-WA0057.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1rHmE1xWtqVd86xOOhq0vEacvWqz1iwRw",
+    "name": "IMG-20260623-WA0058.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1iDHAULihz3mmh6rZ7RwGt6WxqaHwKw0J",
+    "name": "IMG-20260623-WA0059.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1iC5cYWWaZvKdBwBoa0tdO_yQzWvxFu9X",
+    "name": "IMG-20260623-WA0060.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "124bHigD5JohPCzvNvyC8JT4zSzy5mcqd",
+    "name": "IMG-20260623-WA0061.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1XMCL4eDzfUfL48qr2qhAmmFOGEqXNg4E",
+    "name": "IMG-20260623-WA0062.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1f7SyNFCeXuJdN8yQtBHJHlFKGmquwr1W",
+    "name": "IMG-20260623-WA0063.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1gtSIHo5vWA9nn5-mcZBAKdI3ZGhyunT2",
+    "name": "IMG-20260623-WA0064.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1cCtlA4sa7dfpZPaFmG1doS_062uY6ehk",
+    "name": "IMG-20260623-WA0065.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "16QlSKKFtTuLVOGrR4EdIgDb0idSIIxMg",
+    "name": "IMG-20260623-WA0066.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1PnjmkTHfhVHv0VOEAbl8kDu6Lohh_xVJ",
+    "name": "IMG-20260623-WA0067.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1ivloivd_IiEoPPT8S6s1HWFbh3Ec3pjq",
+    "name": "IMG-20260623-WA0068.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "178IJQ-pvWKWZpdHh_kkHYZrLtadU2bPl",
+    "name": "IMG-20260623-WA0069.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "1kQH77Eq6-LJVLNA_1MAoHSNgr61fEDuE",
+    "name": "IMG-20260623-WA0070.jpg",
+    "where": "Legazpi Office, Rada Street > 250.40 sqm Penthouse B"
+   },
+   {
+    "id": "15PWqUC1m1TtzqkwFAmNo2Rd6-rw03Zbg",
+    "name": "IMG-20260521-WA0034.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1v6MOXApb2s26_GTKWkGQkPTJJzAfHMVN",
+    "name": "IMG-20260521-WA0035.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "13RxQdG5RB3IFzRHA2FbULCg3BmFIfcUb",
+    "name": "IMG-20260521-WA0036.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1a0TGYA2wf8s1bXQEbv3D1N4ftxZgR5L-",
+    "name": "IMG-20260521-WA0038.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1DM4JcFIHg__JKAJeVMIC724GQXPApRyu",
+    "name": "IMG-20260521-WA0040.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "14rzPWfTLIb5voxaaMvT-l0J-FFg9f2dJ",
+    "name": "IMG-20260521-WA0041.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "12VM90duabI4bX-m4tSD3lNxkPJxMwSq-",
+    "name": "IMG-20260521-WA0042.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "11ZWYrjSA6wcM93Cr7dUKj0M8GBe3x9xW",
+    "name": "IMG-20260521-WA0043.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1lPTqvR25yEoAOoodhEUFyZV_NVUBiGVf",
+    "name": "IMG-20260521-WA0044.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1_IYJVhdNNKNay1uAsTtEQKz60DaU26te",
+    "name": "IMG-20260521-WA0045.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1FU756xIOOguN_fOd7DbDAHAmwoiSkd3C",
+    "name": "IMG-20260521-WA0046.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1EDpZx4mVsk89z1bPpTy5ivrehIjg6ttW",
+    "name": "IMG-20260623-WA0044.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1fGHPKBf6tYT0VXAb0cbZYKt8Y76lZVJn",
+    "name": "IMG-20260623-WA0086.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1PAqh0MEONl4dTDHiyWCx056h08FmF3sF",
+    "name": "IMG-20260623-WA0087.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1O7E-XJ-ahl0Uo_Zlty39P9hEnk5Kv2C-",
+    "name": "IMG-20260623-WA0088.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 2nd F"
+   },
+   {
+    "id": "1BZTaY6_-X2j8bcPqF_SMOZ6paZhmDxau",
+    "name": "IMG-20260521-WA0058.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1wqD48qrfT1naFjX3boKx6rLpT5a6Iy0A",
+    "name": "IMG-20260521-WA0059.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1Dqnw1UEh8z2vi0RPvZT63MX-Ek12DCK8",
+    "name": "IMG-20260521-WA0060.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1JyIfMx3gTCpVUj1BiUZ0edAecHKv3iW7",
+    "name": "IMG-20260521-WA0063.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1Fh4GT3OZrZP2GOllmlXISMSaijeygmaq",
+    "name": "IMG-20260521-WA0064.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1M5ewfCC81Sh0vSW8R_2vbTaku4L9NZVp",
+    "name": "IMG-20260521-WA0065.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1BRAioaGiHVyyY28RUzpkBM9tnwErwg6-",
+    "name": "IMG-20260521-WA0066.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1n9LcmMLxgf56p8pmvjrVpqc_9KRZqaaX",
+    "name": "IMG-20260521-WA0068.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1baKZ_cFWxFX3OcH7QESdJC1PGZcby7of",
+    "name": "IMG-20260521-WA0070.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1X3NG6JxZFeRL8LjSXwLxY8S6TsIqiMGf",
+    "name": "IMG-20260521-WA0071.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1Bnm-NUrEzc3j6JviDnD_Lt8MxDr_TXKQ",
+    "name": "IMG-20260521-WA0072.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1GP7McWGP6quLwOY6nzaGA6jCQsZ6pvKh",
+    "name": "IMG-20260521-WA0073.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "19V5dZFe42VP0ei3mhA5vcNC9hXqLCeLQ",
+    "name": "IMG-20260521-WA0074.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "18F4FyF4-i794Q8EUqVYxj7iePRk4qShe",
+    "name": "IMG-20260521-WA0075.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "18GIGk6-UIMiD1A5pf-0MD8ND3nQOy8wT",
+    "name": "IMG-20260521-WA0076.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1AhuOQ1H9q8Kk2RsWKJcpIExLRrykei-j",
+    "name": "IMG-20260521-WA0077.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1A9JSHrgk3G6oqZ4zpNSGLjHUspr8b-8f",
+    "name": "IMG-20260521-WA0078.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1qrlytKjPmCnyazypjs4A7nos3nFyjPe2",
+    "name": "IMG-20260521-WA0079.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1yJRyA9lVbEV9TLjxvqxjmEsz6NDMugVq",
+    "name": "IMG-20260522-WA0000.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1Ky2jWAcGEX6uL6cgzJbp6USldFI2rjog",
+    "name": "IMG-20260525-WA0009.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "15G2HpeUKrKjMBx--tn7b6CLUkrIS-bNZ",
+    "name": "IMG-20260525-WA0010.jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   },
+   {
+    "id": "1rPYgMN__5IB6sn6rY7ZqijkeJpJeg5sJ",
+    "name": "IMG-20260623-WA0047(1).jpg",
+    "where": "Legazpi Office, Rada Street > 520.76 sqm 4th F"
+   }
+  ]
+ },
+ {
+  "building": "G×y, 1045 Metropolitan Ave.",
+  "district": "Makati City",
+  "units": [
+   "Bare unit 248.68"
+  ],
+  "photos": [
+   {
+    "id": "1Bu3cEwb1Ygaw7UXhAuIF9jnkHgYkv5Cz",
+    "name": "IMG-20260623-WA0101.jpg",
+    "where": "G×y, 1045 Metropolitan Ave. #0"
+   },
+   {
+    "id": "1He4zCVGwN_ZBJOAiXsjk-zPH9IT_Rn3y",
+    "name": "IMG-20260623-WA0104.jpg",
+    "where": "G×y, 1045 Metropolitan Ave. #0"
+   },
+   {
+    "id": "1-ir9cxR1T6Yk1OujaASGIU3wmYeQ0vng",
+    "name": "IMG-20260623-WA0105.jpg",
+    "where": "G×y, 1045 Metropolitan Ave. #0"
+   },
+   {
+    "id": "1N8WM8PgymoHk-VMZNVkCUvidVKdUW2Fj",
+    "name": "IMG-20260623-WA0106.jpg",
+    "where": "G×y, 1045 Metropolitan Ave. #0"
+   },
+   {
+    "id": "1pmTZsVoyrjEGwGwsTMIcZgnDY_ujcKO5",
+    "name": "IMG-20260623-WA0107.jpg",
+    "where": "G×y, 1045 Metropolitan Ave. #0"
+   },
+   {
+    "id": "1fpnZz6m7yQjfYrRmx4bXI2CsRlkvM1lK",
+    "name": "IMG-20260623-WA0108.jpg",
+    "where": "G×y, 1045 Metropolitan Ave. #0"
+   },
+   {
+    "id": "1ipCJJkDVDp2noRBcHMAzyoLyugpVGaVr",
+    "name": "IMG-20260623-WA0109.jpg",
+    "where": "G×y, 1045 Metropolitan Ave. #0"
+   },
+   {
+    "id": "1JDNOTRgyCRKAVT9sG06k-IGBgR-Ld6Im",
+    "name": "IMG-20260623-WA0110.jpg",
+    "where": "G×y, 1045 Metropolitan Ave. #0"
+   },
+   {
+    "id": "1P12TCTTfZKQpsHFnUJ7FQhHHmAaCpC2E",
+    "name": "IMG-20260623-WA0111.jpg",
+    "where": "G×y, 1045 Metropolitan Ave. #0"
+   }
+  ]
+ },
+ {
+  "building": "Metropolitan Ave San Antonio",
+  "district": "Makati City",
+  "units": [
+   "46",
+   "53",
+   "68",
+   "119",
+   "366"
+  ],
+  "photos": [
+   {
+    "id": "1kR9f9ZcOoun9J6rqKwCcDckhFWLWF5hR",
+    "name": "20251115_160632(1).jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1RkwmovTRov8gos9IzYzbOguS_IEnZrxi",
+    "name": "20251115_160852(1).jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1g28i0VTUOINCSrToiGNDKGiqZ4tNhvZH",
+    "name": "20251115_161124(1).jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1yjf7snhTgqIdQ3fnDOnZ-UEkfjZQAPT6",
+    "name": "20251115_161650(1).jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1HLj1KIbc15-8WTy2G3IyiuELNDmtCmh9",
+    "name": "IMG-20260623-WA0126.jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1kMOuKmWi7-z8oaFRJ_s6pbcrWiFg6WC8",
+    "name": "IMG-20260623-WA0127.jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1ccOpESHBZudV8X55KqcAVMAyhBlNyZgD",
+    "name": "IMG-20260623-WA0128.jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "13WDov1FU-jIqkq8tio6MoAUB72ck618p",
+    "name": "IMG-20260623-WA0129.jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1xD7FK_FdrS3lD5Er6jHu8wLlTPEqIpBy",
+    "name": "IMG-20260623-WA0130.jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1p6LbzYCe3S_JEBoWrZY5ZCDZor8s6-Cg",
+    "name": "IMG-20260623-WA0131.jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1ZwGyFFFGYTKd1-raWIQxWFuNQoXck956",
+    "name": "IMG-20260623-WA0132.jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   },
+   {
+    "id": "1AJ7CzVZ3CTIkU0A3EP27Up17ZfwNbdlG",
+    "name": "IMG-20260623-WA0133.jpg",
+    "where": "Metropolitan Ave San Antonio #0"
+   }
+  ]
+ },
+ {
+  "building": "391 Sen. Gil Puyat",
+  "district": "Makati City",
+  "units": [
+   "149",
+   "340"
+  ],
+  "photos": [
+   {
+    "id": "1H0UI3un__CbnRAwX4n5xcuI__hAeDhlZ",
+    "name": "IMG20250203161401.jpg",
+    "where": "391 Sen. Gil Puyat #0"
+   },
+   {
+    "id": "16qAZgSNOebh_FsSmuN4jm60t82Paa9-T",
+    "name": "IMG20250203161412.jpg",
+    "where": "391 Sen. Gil Puyat #0"
+   },
+   {
+    "id": "12gq7M-YTGhlyTnpFBLUpVd_TtsM1x7oz",
+    "name": "IMG20250203161428.jpg",
+    "where": "391 Sen. Gil Puyat #0"
+   },
+   {
+    "id": "1EtjpEOyGzawizNmZohQ763JWQ_6iV-6J",
+    "name": "IMG20251105174647.jpg",
+    "where": "391 Sen. Gil Puyat #0"
+   },
+   {
+    "id": "1Hr-Pm3RrdoHgs3VuawrRkELD0RqxEoZn",
+    "name": "IMG20251105174743.jpg",
+    "where": "391 Sen. Gil Puyat #0"
+   },
+   {
+    "id": "1avrwoOHb4kzriX2dSMtT4YefFi_t3TO3",
+    "name": "IMG20260401165040.jpg",
+    "where": "391 Sen. Gil Puyat #0"
+   },
+   {
+    "id": "1QGDGzetE8sK71jWota-eSuDETXVicDWs",
+    "name": "IMG_20260227_175801_935.png",
+    "where": "391 Sen. Gil Puyat #0"
+   },
+   {
+    "id": "14p8uPT1_W6DJLDjDpvcl21NgyRqm8yvr",
+    "name": "IMG20251105173410.jpg",
+    "where": "391 Sen. Gil Puyat #1"
+   },
+   {
+    "id": "1JWPrPPn1UD26NcnHxmJDIOw5tFAEo2bB",
+    "name": "IMG20251105173424.jpg",
+    "where": "391 Sen. Gil Puyat #1"
+   },
+   {
+    "id": "1Tj_LsfHXPeFw46bQlPc-pqD0rwv_FhTM",
+    "name": "IMG20251105173438.jpg",
+    "where": "391 Sen. Gil Puyat #1"
+   },
+   {
+    "id": "1AxK5dQtkrz77fLw92n5ttUh2fj3faNM9",
+    "name": "IMG20251105173455.jpg",
+    "where": "391 Sen. Gil Puyat #1"
+   },
+   {
+    "id": "1MLzKqOyScfV9VQe3bjujLD3a2__nZVJY",
+    "name": "IMG_20260227_175801_935.png",
+    "where": "391 Sen. Gil Puyat #1"
+   }
+  ]
+ },
+ {
+  "building": "Ayala Ave. – Salcedo (Large Floor Plates)",
+  "district": "Makati City",
+  "units": [
+   "215",
+   "287.81",
+   "421.19",
+   "534.32",
+   "636.65",
+   "651.58",
+   "1303.16",
+   "1500.82"
+  ],
+  "photos": [
+   {
+    "id": "1vpjebYcHyWA54ie1fnN2FYE3o7p9vuio",
+    "name": "IMG-20260623-WA0094.jpg",
+    "where": "Ayala Ave. – Salcedo (Large Floor Plates) > Bareshell"
+   },
+   {
+    "id": "1RvNpzYGfp4SNWyBXm5BigzuIAvRI6F2V",
+    "name": "IMG-20260623-WA0089.jpg",
+    "where": "Ayala Ave. – Salcedo (Large Floor Plates) > Fully-Fitted"
+   },
+   {
+    "id": "1iNmqGa_YQhNDAvRItkxeG3IpAkWmK26P",
+    "name": "IMG-20260623-WA0090.jpg",
+    "where": "Ayala Ave. – Salcedo (Large Floor Plates) > Fully-Fitted"
+   },
+   {
+    "id": "1g_BGCMI53IT12qBOWWRk4q008_Xv8U77",
+    "name": "IMG-20260623-WA0096.jpg",
+    "where": "Ayala Ave. – Salcedo (Large Floor Plates) > Inventory"
+   },
+   {
+    "id": "1VrntA5BOLkZy5XLrxb6LtqoxhRwhRsfD",
+    "name": "IMG-20260623-WA0091.jpg",
+    "where": "Ayala Ave. – Salcedo (Large Floor Plates) > Semi-Fitted"
+   },
+   {
+    "id": "1BcHNEIW4JathDVD66IDoonwEMO2yNk2G",
+    "name": "IMG-20260623-WA0092.jpg",
+    "where": "Ayala Ave. – Salcedo (Large Floor Plates) > Semi-Fitted"
+   },
+   {
+    "id": "16QWyyjGaLHTZbVSshhQ5njiB2k5jPcWG",
+    "name": "IMG-20260623-WA0093.jpg",
+    "where": "Ayala Ave. – Salcedo (Large Floor Plates) > Warmshell"
+   }
+  ]
+ },
+ {
+  "building": "DCLK 100 H.V. Dela Costa",
+  "district": "Makati City",
+  "units": [
+   "4th Floor 660",
+   "8F 660"
+  ],
+  "photos": [
+   {
+    "id": "1EqmEKhrqeucOQ6JjwRuAN9vS4fypmdkU",
+    "name": "IMG-20260325-WA0000.jpg",
+    "where": "DCLK 100 H.V. Dela Costa #0"
+   },
+   {
+    "id": "16EhMeryvcYbOz_WzQF1n9ngWK7DuvuYC",
+    "name": "IMG-20260325-WA0001.jpg",
+    "where": "DCLK 100 H.V. Dela Costa #0"
+   },
+   {
+    "id": "18YGlPhWMSaAK1NR5qKxcJNxe5ROngO0m",
+    "name": "IMG-20260325-WA0002.jpg",
+    "where": "DCLK 100 H.V. Dela Costa #0"
+   },
+   {
+    "id": "17eSfPCTQ9JI3jixVI5sKL9Q8dNSbwXDA",
+    "name": "IMG-20260325-WA0003.jpg",
+    "where": "DCLK 100 H.V. Dela Costa #0"
+   },
+   {
+    "id": "1gFBGpflKZR1H38ZQXGbcnThgi7x4BNnv",
+    "name": "IMG-20260325-WA0004.jpg",
+    "where": "DCLK 100 H.V. Dela Costa #0"
+   },
+   {
+    "id": "1LkXccF9j5zeVQJVCS3U9hreA2IbEDRYF",
+    "name": "IMG-20260623-WA0134.jpg",
+    "where": "DCLK 100 H.V. Dela Costa #0"
+   },
+   {
+    "id": "1MNpgYWoJb5_Kc-SeKHw_vcF115ZDFH-X",
+    "name": "IMG-20260623-WA0136.jpg",
+    "where": "DCLK 100 H.V. Dela Costa #0"
+   }
+  ]
+ },
+ {
+  "building": "BDO Life",
+  "district": "Makati City",
+  "units": [
+   "Fully fitted 277"
+  ],
+  "photos": [
+   {
+    "id": "1Mil-NtsQRS4IuTnIMcDVUR3PyJQRl4Dk",
+    "name": "20260706_172605.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "17r-LYNUjMbD4Ni6vYCfgsl1wYhbNEyKe",
+    "name": "20260706_172614.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1KfH0ojjWqvv45sAwVyXVAvRotM6yoQb8",
+    "name": "20260706_172625.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1v8OnNmAVlk9D7Pqf9GGIs9yyj_j0xYiN",
+    "name": "20260706_172633.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1ohkKx43QeOf_Klfpc6Tm1VZ3AvT21DDz",
+    "name": "20260706_172637.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1lWrj5l9n_ImwXmOpyeNdR1ckJZ1Ggrpa",
+    "name": "20260706_172642.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1m-Rrj55rvHT5YKGEx5QWBU4P1mWp8V0A",
+    "name": "20260706_172650.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1eTd-5iABy8cxPkffMDMPLt26K-PzIU5B",
+    "name": "IMG_20260706_105305.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "19pGIKuwX5NBMNByxNaIPW190PvLFPgJq",
+    "name": "IMG_20260706_105325.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1rbv94NoLhIMlM979cxEfB8lxm4YpMcL4",
+    "name": "IMG_20260706_105331.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "142ZC28RcsuLcJydBgvZMUjaAOmEYg1Cb",
+    "name": "IMG_20260706_105334.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1B3p0Mt2tVBSM5JESCu3EvPO2CGmVDS-0",
+    "name": "IMG_20260706_105403.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1bUACAyG4fLoJul92Q_3gp8l3AHGGDjgD",
+    "name": "IMG_20260706_105526.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1HlLJ-Sz5wddSPpE6te_i480gQc3A-bvw",
+    "name": "IMG_20260706_105530.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1napa64qYNUrXPQAUmKaSvpK_XTYWQ8Eg",
+    "name": "IMG_20260706_105533.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1J6ku-D668ycdNqvhWqe-PRv721w3PSMn",
+    "name": "IMG_20260706_105545.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1dxFNvpjC2JIlhpGGvN2ZuqsVUINCJQU2",
+    "name": "IMG_20260706_105808.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1Tv7-rZKjOri9wPGDE8cFK73tmaW2UmuZ",
+    "name": "IMG_20260706_105813.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1hUdDeFU-0iziqAXKXBSxVE1gJiF5JVoD",
+    "name": "IMG_20260706_105818.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1w5w_Jn-W1pRvY0D_DhYqklB0N6__nYHK",
+    "name": "IMG_20260706_105825.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1zGdWsDq_CkPz9WgP1-Gsbtul_ztSB8My",
+    "name": "IMG_20260706_105829.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1iwylr0XsdywihAagdl40WxyHTCiI0fW-",
+    "name": "IMG_20260706_105844.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1Te9CFMCMAm7WMnPJ6Mlk3yhIqA4vEoiR",
+    "name": "IMG_20260706_105848.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "182gSR_vxgs9ZgwhzaN1ssl-wFrVa-AS_",
+    "name": "IMG_20260706_105851.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1aJDUxNseljZoWfcBSZpN2fNJNFTAcCqh",
+    "name": "IMG_20260706_105856.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1CHwu1mk6CTLsiBJE-PRG_wrHJP_RZRzY",
+    "name": "IMG_20260706_105857.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1MwTcwplvXZ4HzHKWgNSx9WBjoCu9kUnP",
+    "name": "IMG_20260706_105859.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1Ji3Sil81gunbmIpNT1NPcmuhdSc9Susc",
+    "name": "IMG_20260706_110034.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1se3brjj3a8iOym4Pu2ieDFK9mlZpDyoP",
+    "name": "IMG_20260706_110037.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1KJ1Vkue-uoWfLvX8E5ItFyL54VSv6clD",
+    "name": "IMG_20260706_110040.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1Loq5gOgTaQuNnLy-0PFJsssNTJ9NkYg0",
+    "name": "IMG_20260706_110044.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1Dd77LtZJuUBcj19WTPAP8c0VbkSE11t0",
+    "name": "IMG_20260706_110046.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "12HvI_RfgTYpXLo0fotucnP7f9AmvX2Ov",
+    "name": "IMG_20260706_110048.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1bNKhMNKTzdPF5yhXkhnOp9UbhgMJCccF",
+    "name": "IMG_20260706_110053.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1E4Zm2nJDg-LuzMuLP6DJSfu0_6sxMmAm",
+    "name": "IMG_20260706_110055.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1UEtvoilYWivvtt7-MBQ_3DVAoaSCjnjo",
+    "name": "IMG_20260706_110101.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1q-OOa29PRE41rIlNUCrJUrj0uhAYUuno",
+    "name": "IMG_20260706_110104.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1G0oPp2bJ_lrQ14n4VXKEvc6l0Pcet0TX",
+    "name": "IMG_20260706_110110.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1SESE4tCr8Nz55PW9iLZF8Ea_TOw-5Ojp",
+    "name": "IMG_20260706_110111.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1Ej5VQEQAD32N8W04fhl0EtSjJFqivDIt",
+    "name": "IMG_20260706_110115.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1S_WIYtEY7OVe1jAhHmD8uV7WM3IGzNBA",
+    "name": "IMG_20260706_110117.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "18tzKoVk-e7kAgwcoM1BL0Vn4tVVAA2P8",
+    "name": "IMG_20260706_110120.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1kDnkrQbLD3-rWNjkvRTpZdfBol8Jd5vA",
+    "name": "IMG_20260706_110126.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1ljqzW4dpO5s1_6B2wPcsIQ-ZBxQVvwhb",
+    "name": "IMG_20260706_110133.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "10I0LBqygkVL0bLFOdc6ymqvdgbR1vTcX",
+    "name": "IMG_20260706_110135.jpg",
+    "where": "BDO Life #0"
+   },
+   {
+    "id": "1wPbitFT2gXzD_q_r4X8mXh_oOkPoyWVz",
+    "name": "IMG_20260706_110138.jpg",
+    "where": "BDO Life #0"
+   }
+  ]
+ },
+ {
+  "building": "The World Center",
+  "district": "Makati City",
+  "units": [
+   "Fully fitted 716"
+  ],
+  "photos": [
+   {
+    "id": "1tD7WxbQVm02TdhVSaa2Yojeg5ouQx19B",
+    "name": "IMG_20260706_111521.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "18-9Nx7XZfa1tN1078XLdGvle71R5Gsdq",
+    "name": "IMG_20260706_111524.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1s4ElzzI_5AZ7q7lMpxE0Me92yTnw8hCM",
+    "name": "IMG_20260706_111547.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1xG5-iVuzG-sVgbwZ9ntOsK6Y1AHylS7o",
+    "name": "IMG_20260706_111605.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1laIR9iVgi6AOBgEtwU42V1k6pHdWJ4gH",
+    "name": "IMG_20260706_111615.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1ozK3wG-TbgVVpHj1WeMfieUB6R5dw8OL",
+    "name": "IMG_20260706_111832.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1_8O6xZD3GC9M6wkUotwjh_HAAybPsnAu",
+    "name": "IMG_20260706_112257.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "15xjccv_JzkeGlBnSMo4Bc1gfDr2ODSiZ",
+    "name": "IMG_20260706_112314.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1yFtQWLRQpT72lYS3RU5R_8a6ToLl2qZL",
+    "name": "IMG_20260706_112320.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1Kj_OuPPXFz776cUMEXfu3edH-L6yMXw5",
+    "name": "IMG_20260706_112327.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1DNWm7ezrUHMadmqmJXRdEA1cMq91vvK5",
+    "name": "IMG_20260706_112328.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1ARonBJd3XNsFr6tD_95vuMisdeatBnk4",
+    "name": "IMG_20260706_112333.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1ixE409m0KNJqVhirpI4r62IbRcYGhs32",
+    "name": "IMG_20260706_112338.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1kAbe3ghOYgsGEgcPRM9uNtucH7BEQm47",
+    "name": "IMG_20260706_112348.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1LolwFOkVTHM_dktTz8wd4fi2v4zdxBPq",
+    "name": "IMG_20260706_112351.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1OXDz8rnszDLuTpgXW8uyer4_xTluaNQU",
+    "name": "IMG_20260706_112353.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1llCgjRppLtv8epbab3VpjkMPn304t2Pp",
+    "name": "IMG_20260706_112358.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1nvIMCZwfkHN_0Poj7wempcD1wLOsWtPI",
+    "name": "IMG_20260706_112406.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1_0Kbpd0PihMOqtp50RL6JHUYFVKepBtP",
+    "name": "IMG_20260706_112409.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1sKTh-S5gFElSaJOVDcZV3qVzOmCbruP3",
+    "name": "IMG_20260706_112415.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1N8NLc03tHySF7uTJijGlRWH8TVN83uV-",
+    "name": "IMG_20260706_112417.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1U4h376dsvZaryb_uqtBXdl2np4UCRAOW",
+    "name": "IMG_20260706_112419.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1wg2734NyHuU-138zXx0bdJuQVrAiO3Yq",
+    "name": "IMG_20260706_112421.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1gwgmoCeZoHwsQShSXXziXEPeCkedrTF-",
+    "name": "IMG_20260706_112425.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1uZPuJ52UCuLLN1rmI8NGRA-EisgbPq7s",
+    "name": "IMG_20260706_112434.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1_m8QbOHk3TIc5tZdRkCCDuxHyxfX1rdO",
+    "name": "IMG_20260706_112436.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1MnOXVNLsGOuLghLtGciCmOijDwLfkbaE",
+    "name": "IMG_20260706_112446.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1rFSRG5xeS7PGqJ15TZO3-pniIQwNvIEV",
+    "name": "IMG_20260706_112449.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1Zq_KNQ2y16LTJFlDQVcPLhBqjxm1jm3t",
+    "name": "IMG_20260706_112453.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "116OoXBW3_dGpxftrxt9yccwA2nwn8wU3",
+    "name": "IMG_20260706_112455.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1XfSpsA0ymgHZf1J0v87F5E_4JCYYxdv1",
+    "name": "IMG_20260706_112509.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1YAj50fP5Bxo6U4yTvQd4H-I3X-sACwI7",
+    "name": "IMG_20260706_112512.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "15LeQXyytdLqgm9uyJE48tSIsKYaYa-5Q",
+    "name": "IMG_20260706_112522.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1ZA2dRtNTUN4gDaiUy6Mjvr-j2GurXPbR",
+    "name": "IMG_20260706_112525.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1T2PXrBCXn9jSRi9UGCshI_CYRDsJy2r6",
+    "name": "IMG_20260706_112527.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "13dCDA7r_uluBEmMxSu8M_gfLKD9YVAzo",
+    "name": "IMG_20260706_112813.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1fuT2Rg1lmo2CMYY94dpCOJxPsYLWcz2-",
+    "name": "IMG_20260706_112815.jpg",
+    "where": "The World Center #0"
+   },
+   {
+    "id": "1GM6bc9E0QCWk4fLnkwuVFsflCRfhPnBO",
+    "name": "IMG_20260706_112818.jpg",
+    "where": "The World Center #0"
+   }
+  ]
+ },
+ {
+  "building": "S.C.C",
+  "district": "BGC, Taguig",
+  "units": [
+   "123.38",
+   "137.98",
+   "181.37",
+   "238.52",
+   "499.88",
+   "543.27"
+  ],
+  "photos": [
+   {
+    "id": "1XNhUO6WKaHOEXrwhI8Gykgbh1fimRfqz",
+    "name": "20260128_164535.jpg",
+    "where": "S.C.C #0"
+   },
+   {
+    "id": "164Bn1EkxfgfMHt_ahGlnG0Z2ujwOF2Rt",
+    "name": "20260128_164538.jpg",
+    "where": "S.C.C #0"
+   },
+   {
+    "id": "1tzP5Z_cvvg_Oqis4pjvOPUqe4OtM-sXm",
+    "name": "20260128_164541.jpg",
+    "where": "S.C.C #0"
+   },
+   {
+    "id": "1TxhRZuJ7vRN85heIH0Q-gVH0qs0DZzPk",
+    "name": "20260128_164543.jpg",
+    "where": "S.C.C #0"
+   },
+   {
+    "id": "1jLM-uLJRJpC-d6amrylcLxFx_w8kgH7T",
+    "name": "20260128_164652.jpg",
+    "where": "S.C.C #0"
+   },
+   {
+    "id": "1k9F35jeDt-djeNYnG29ftpFokdx5l0or",
+    "name": "20260128_164658.jpg",
+    "where": "S.C.C #0"
+   },
+   {
+    "id": "1kESLdhVgmK29oeDPyxmsrKFEPr4KswKO",
+    "name": "IMG-20260718-WA0006.jpg",
+    "where": "S.C.C > 123.38 sqm Unit 2 bareshell"
+   },
+   {
+    "id": "1MZ5jgXVKeGMEkxXkEi0Uu8AAAk4GdrlW",
+    "name": "IMG-20260718-WA0005.jpg",
+    "where": "S.C.C > 137.98 sqm Unit 4 bareshell"
+   },
+   {
+    "id": "1h-ulbMa2Fnr3aY99-pmOYCIXOqKJIvNc",
+    "name": "IMG-20260718-WA0000.jpg",
+    "where": "S.C.C > 181.37 sqm Bareshell Unit 1"
+   },
+   {
+    "id": "1M9X72V4JxsIydu0n9sLkmYuQwG1JJdAL",
+    "name": "IMG-20260718-WA0002.jpg",
+    "where": "S.C.C > 181.37 sqm Bareshell Unit 1"
+   },
+   {
+    "id": "1_gJ88VMVYChFO4bglUeDVqFtox-UXUdz",
+    "name": "IMG-20260718-WA0005.jpg",
+    "where": "S.C.C > 499.88 sqm Unit 2,3&4 bareshell"
+   },
+   {
+    "id": "1aUd1pVwLRQ-zdDsZa3fp9PSnulW1RyC2",
+    "name": "IMG-20260718-WA0006.jpg",
+    "where": "S.C.C > 499.88 sqm Unit 2,3&4 bareshell"
+   },
+   {
+    "id": "1JhOglE-2cikFoi9DvtpptkpKz8PRWDs4",
+    "name": "IMG-20260718-WA0003.jpg",
+    "where": "S.C.C > 543.27 sqm Unit 1,2&3 bareshell"
+   },
+   {
+    "id": "16NIitNAHPCbv9sLZ6yoX5vVVYsZR5EAS",
+    "name": "IMG-20260718-WA0004.jpg",
+    "where": "S.C.C > 543.27 sqm Unit 1,2&3 bareshell"
+   },
+   {
+    "id": "1uWTxhpXrFAjAzdIRBZrR--l1T-mHsnF0",
+    "name": "IMG-20260718-WA0005.jpg",
+    "where": "S.C.C > 543.27 sqm Unit 1,2&3 bareshell"
+   },
+   {
+    "id": "1OChCyvtQoaweJPCXE4KDveHN5wIwy__w",
+    "name": "IMG-20260718-WA0007.jpg",
+    "where": "S.C.C > Floorplan"
+   },
+   {
+    "id": "1J5d09_q5phmf5fFe0635wwjK9qN6kqp3",
+    "name": "IMG-20260718-WA0002.jpg",
+    "where": "S.C.C > Unit 1&2 304.75 sqm bareshell"
+   },
+   {
+    "id": "1-907U4jjtRBPVdzKJSgiAyyrQfFMi_Ko",
+    "name": "IMG-20260718-WA0003.jpg",
+    "where": "S.C.C > Unit 1&2 304.75 sqm bareshell"
+   },
+   {
+    "id": "1XBTBjrUJBC7lICM52soNSn_Xh20MZEzQ",
+    "name": "IMG-20260718-WA0004.jpg",
+    "where": "S.C.C > Unit 1&2 304.75 sqm bareshell"
+   },
+   {
+    "id": "1pD8m7Mb7HCpbgCqp2RkUPMsWwNn3lt4D",
+    "name": "IMG-20260718-WA0004.jpg",
+    "where": "S.C.C > Unit 1&2 304.75 sqm bareshell"
+   },
+   {
+    "id": "1mgzeL5Nx9ZOeVRSd9fnewMezBRZh0J1A",
+    "name": "IMG-20260718-WA0005.jpg",
+    "where": "S.C.C > Unit 1&2 304.75 sqm bareshell"
+   },
+   {
+    "id": "1Lx0DaDLeDNC46Pp-rMEoV7U4g-kV6hP2",
+    "name": "IMG-20260718-WA0006.jpg",
+    "where": "S.C.C > Unit 1&2 304.75 sqm bareshell"
+   },
+   {
+    "id": "1yst4cDXLjA6VaggKLi6WMVUYOG-zjUKA",
+    "name": "IMG-20260718-WA0004.jpg",
+    "where": "S.C.C > Unit3&4 - 376.50 sqm bareshell"
+   },
+   {
+    "id": "1nL52nfD6Wncq9oQ5YxuKiGe_6hIyduKG",
+    "name": "IMG-20260718-WA0005.jpg",
+    "where": "S.C.C > Unit3&4 - 376.50 sqm bareshell"
+   }
+  ]
+ },
+ {
+  "building": "One/NEO BGC",
+  "district": "BGC, Taguig",
+  "units": [
+   "296.33"
+  ],
+  "photos": [
+   {
+    "id": "18jRc3gfXgbkG2Z1cSMaeGmOQEcscZbty",
+    "name": "20260615_112831.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "19Cskv27Pvo6zIFirCQksvntQEpeJbfup",
+    "name": "20260615_112901.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "1vAPAuJa7MbY2WEGNyVHRqUyxr-wOslUz",
+    "name": "20260615_112914.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "1ImBGLVnPYM7Q77u5sazAZGeZJj2vI8r7",
+    "name": "20260615_112926.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "1OCZvDdEderI_K2QUOG5-aqih-IwKF0dp",
+    "name": "20260615_112941.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "19cfY24oxTQvHO-s2z0Kv7rmlyspPKoTH",
+    "name": "20260615_112944.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "10A7rX6r5qS_Yt2NclDutHOmW7XjvdcBC",
+    "name": "20260615_113015.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "1OrCFbHjyPZnJpyVfgQqoTbkO-P7IUuqY",
+    "name": "20260615_113028.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "1cHJKnAg_LuFfhUdOe2Z9AWdQe9tTIv-r",
+    "name": "20260615_113043.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "1hbRIJ02h4E2I-kNguXhP9NgYmKCaIifv",
+    "name": "20260615_113057.jpg",
+    "where": "One/NEO BGC #0"
+   },
+   {
+    "id": "1pQ5JegZycq2H0ll6HhsruXg4zYteQk4y",
+    "name": "20260615_113201.jpg",
+    "where": "One/NEO BGC #0"
+   }
+  ]
+ },
+ {
+  "building": "H.T Valero Salcedo",
+  "district": "Makati City",
+  "units": [
+   "127"
+  ],
+  "photos": [
+   {
+    "id": "1iVqQRGtUVv2XCLeiFMIF9dQqM00iLLDi",
+    "name": "IMG-20260607-WA0011.jpg",
+    "where": "H.T Valero Salcedo > 301"
+   },
+   {
+    "id": "191CWi6NNdpB7pt7tnOqOOk3MxDgdp1QL",
+    "name": "IMG-20260607-WA0012.jpg",
+    "where": "H.T Valero Salcedo > 301"
+   },
+   {
+    "id": "1ULCsJhaqU4V8q6ICo85O5pTIjqUZqjGx",
+    "name": "IMG-20260607-WA0013.jpg",
+    "where": "H.T Valero Salcedo > 301"
+   },
+   {
+    "id": "1jj31sPh9PIa3PH_kOBVFB3kyAxQOcoim",
+    "name": "IMG-20260607-WA0014.jpg",
+    "where": "H.T Valero Salcedo > 301"
+   },
+   {
+    "id": "1Z-0eYhq2YFfEuC72YD1Ft2kheP2qOS7Z",
+    "name": "IMG-20260607-WA0015.jpg",
+    "where": "H.T Valero Salcedo > 301"
+   },
+   {
+    "id": "1cepcaw7tw1lHEWhxvU3SNVRuBYsB6rt4",
+    "name": "IMG-20260607-WA0016.jpg",
+    "where": "H.T Valero Salcedo > 301"
+   },
+   {
+    "id": "1TqvplcMGa5Be1fFBolZpWTytryZNzJEd",
+    "name": "IMG-20260607-WA0017.jpg",
+    "where": "H.T Valero Salcedo > 301"
+   },
+   {
+    "id": "1p7HJTTw_EVqqQrR23rZM9vb1nTGvX-T5",
+    "name": "IMG-20260607-WA0018.jpg",
+    "where": "H.T Valero Salcedo > 301"
+   },
+   {
+    "id": "1uuMkmME_hruxXCUl7tek5yaSm20gYTaf",
+    "name": "IMG-20260607-WA0019.jpg",
+    "where": "H.T Valero Salcedo > 301"
+   },
+   {
+    "id": "1F0TYs5jczumZJf3olrRnVkUkHFGFEPth",
+    "name": "IMG-20260607-WA0020.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "1efLuLdrP2g-NdCTnCt5UbqjDIXLNNsEm",
+    "name": "IMG-20260607-WA0021.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "1nyR_-lIlo4P2EPfvk8VlNG9JEPbrxPNk",
+    "name": "IMG-20260607-WA0022.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "1PTdlPSnJHcJ48wN58soswZmmFBWr3FdO",
+    "name": "IMG-20260607-WA0023.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "1dp7mO4d9jM1bvVhYr8cBwtclTMHQFS6O",
+    "name": "IMG-20260607-WA0024.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "1SoB80EER18EB8LD710VMu_y0Ft0zUKJ9",
+    "name": "IMG-20260607-WA0025.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "1hH--5nzMtQg1k6CM_elaw7K1l1_53-pr",
+    "name": "IMG-20260607-WA0026.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "1EW0QdCXUsUqV9jwXzPh8BBcHVF0LySRm",
+    "name": "IMG-20260607-WA0027.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "1V4mZguz17zZu7OgZJoLp9kgfPJ6hbnjj",
+    "name": "IMG-20260607-WA0028.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "13y-NiqMnbOaTBH8sBSn9Xa8CaG29flhV",
+    "name": "IMG-20260607-WA0029.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "16h0x3N02yrAkj7V8zhG7QDCTw6ufipxm",
+    "name": "IMG-20260607-WA0030.jpg",
+    "where": "H.T Valero Salcedo > 302"
+   },
+   {
+    "id": "1i8-VUB1t_XiYxbGtF21BUUk7uyUAYA0N",
+    "name": "IMG-20260607-WA0000.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "10mpBxuHDr5AARlsi4_F9jy-JCdzELWGm",
+    "name": "IMG-20260607-WA0001.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "1wMQdaO4FwGqKAvA82qYgAveNXtGt-85m",
+    "name": "IMG-20260607-WA0002.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "1w7uoBC77ITnB6aTKkOLBeBANJB4QX8T8",
+    "name": "IMG-20260607-WA0003.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "1H_waSqQU12vYCsAmVrPdgsDyqgKyF54U",
+    "name": "IMG-20260607-WA0004.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "1rYoyVtOd_MZ0DAKNE2PifhFR3m9GyQvC",
+    "name": "IMG-20260607-WA0005.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "14h-mbHoBMH4_FKBXsJiWIgQcRm_agQgV",
+    "name": "IMG-20260607-WA0006.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "1CMWu7KbR4mUgbulZkPJQbzijKkOBCpv_",
+    "name": "IMG-20260607-WA0007.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "1yzDK-UqdjfjP0plBjV1uNAH6YBd35Ud9",
+    "name": "IMG-20260607-WA0008.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "1JUkXV-8J_cxXNjrhdSN7uTliIfiUWhPS",
+    "name": "IMG-20260607-WA0009.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "1KNOwiVcSSiy5rEU85BrusKxdViHyRHTv",
+    "name": "IMG-20260607-WA0010.jpg",
+    "where": "H.T Valero Salcedo > 303"
+   },
+   {
+    "id": "1PCltLtEpMCHDmpNjNDR1zBQT4ADxXT35",
+    "name": "IMG-20260607-WA0031.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1Wr_bJcSVomqReTiPF_-quXDN9fzyzHZ2",
+    "name": "IMG-20260607-WA0032.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1GWu0LZOBtKzA7DzWDkcFYIbL4Jnr_TRU",
+    "name": "IMG-20260607-WA0033.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1cDIAPhsAvyGtmeRCsG3jjBgOFc52Wuxb",
+    "name": "IMG-20260607-WA0034.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1nBJPMgXNprgHVqsa4NSLDbotYIY3DGH9",
+    "name": "IMG-20260607-WA0035.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1UeYQtweFpzxxjIiECwqw3lxirwnlJ_mh",
+    "name": "IMG-20260607-WA0036.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1JKpt1jnNoGugcBBst_OInsa4P1dVz0nj",
+    "name": "IMG-20260607-WA0037.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "13ODYR_kq0kB4MgduukONcg84E_QOS4vw",
+    "name": "IMG-20260607-WA0038.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1O_Vw1GKg883pxCXhXVPpU_OpL_E60XpT",
+    "name": "IMG-20260607-WA0039.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1BkZ9FmiBbMiaxM1x1gHpmqXS9xp2D0LW",
+    "name": "IMG-20260607-WA0040.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1WjR042zM9lkgIyQcEG96DAqTnwEDpMgz",
+    "name": "IMG-20260607-WA0041.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1hvYwh0RPzPgT09p7KWaenjVcqXiJ_-jy",
+    "name": "IMG-20260607-WA0042.jpg",
+    "where": "H.T Valero Salcedo > 401"
+   },
+   {
+    "id": "1U6l4fgT-7xuFbkO41yC6KbpsThr-fern",
+    "name": "IMG-20260607-WA0043.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "1S2kl3dqEjLKt_HUdW27gbjJuCiyTT4NG",
+    "name": "IMG-20260607-WA0044.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "1q8W0P27EWeXAVg4GpXx9rpdIgrIrWrLV",
+    "name": "IMG-20260607-WA0045.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "1pVwuDDTYzDYKN7Z8ZWS6KssreAKMaTKm",
+    "name": "IMG-20260607-WA0046.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "1Sk4BqZg7IccCW97KtI8F1ReodOBg4vq9",
+    "name": "IMG-20260607-WA0047.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "1qlSxn_AUTXpSHMLwcaOXXdjb7LwjhYyU",
+    "name": "IMG-20260607-WA0048.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "1oMhZVtGtkQZ--o5TdfSplO7g2TcoHKEv",
+    "name": "IMG-20260607-WA0049.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "1-8gSaMnNxiJwfz3oK-bVLJib98VMZXM3",
+    "name": "IMG-20260607-WA0050.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "1Atdvb7Ml4V2EaYpvQBm6ayGAYvlrfwUd",
+    "name": "IMG-20260607-WA0051.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "15oFcGvxK2BdQ7ii9Vn7PLWWqoZD-ym-4",
+    "name": "IMG-20260607-WA0052.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   },
+   {
+    "id": "1FNVboIBRsBpwEN4TprYQYJ3O8-lgpLO8",
+    "name": "IMG-20260607-WA0053.jpg",
+    "where": "H.T Valero Salcedo > 404"
+   }
+  ]
+ },
+ {
+  "building": "Alliance Global",
+  "district": "BGC, Taguig",
+  "units": [
+   "950.76"
+  ],
+  "photos": [
+   {
+    "id": "1Zox5TFn86fj3y8tf3A493ktHfnQWzqAe",
+    "name": "IMG_20260703_115057.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1gN9yYatWsyNQMUswu3MTDEY2OljDPgj-",
+    "name": "IMG_20260703_115602.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1ftfYnmGP716_-l6fVG-vK7rX5LjM5Ege",
+    "name": "IMG_20260703_115614.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1VwDg6AwbJKRfUlTc9Y02Cy2eaYLYavt7",
+    "name": "IMG_20260703_115614.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1_LXdzcQGyAWakRmL5FV_vj3RDbqDQa4E",
+    "name": "IMG_20260703_115635.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1dSlEJ2ra1IM-5TIb3jtiaZ_ahzCblghp",
+    "name": "IMG_20260703_115646.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1t5vPeiHK6czncQjeDNUX4IskFWUtWBAD",
+    "name": "IMG_20260703_115650.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1YJPXgi4CwO53DO6uV8sXVLiGx_m1eZ8e",
+    "name": "IMG_20260703_115703.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1CzrDLOYsIiTv4dJTpLfo7-YFik9DLuk0",
+    "name": "IMG_20260703_115722.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "13izcCav1bZt4w2fq2AvER9y9RfzVc1L_",
+    "name": "IMG_20260703_115724.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1ph20mDPDEabNiI-x_Aya-eqZTg15_aZQ",
+    "name": "IMG_20260703_115724.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1XZ9BsH58f2-otSXJ2K3g822IF1Q8ILD0",
+    "name": "IMG_20260703_115730.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1W9v31BPp_KXxqznRUB2oPfYiD5MHRKmD",
+    "name": "IMG_20260703_115818.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "17FSbP8ArQbyGteBSsXSHBjBCWXEvFbwy",
+    "name": "IMG_20260703_115827.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1ChokrwlKo1TRqiFZOFEiQ8VL2tSHfn5z",
+    "name": "IMG_20260703_115836.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "17ct5stk-uRz-dGHpPkvl7tC9iAG841IS",
+    "name": "IMG_20260703_115854.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1JIvZpJDzbh664tPaNMdRDY29T-enYxnB",
+    "name": "IMG_20260703_115854.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1DaKuO2jF0-TCh6VgwBTS-8CbRSWW_Xrg",
+    "name": "IMG_20260703_115917.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1OLW7YXpxWsE41jVeq0NRnAEtlP4YIrBP",
+    "name": "IMG_20260703_115950.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1wAOjm_x9IolGyJ8YA7wnSF2TDKYPYxmF",
+    "name": "IMG_20260703_120011.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1matJmD_eFqjYQCPdEq7eaWR2fDGLijsa",
+    "name": "IMG_20260703_120026.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1scbZFLN1ECYa6_MVboB6CNifCFpVJ1FC",
+    "name": "IMG_20260703_120032.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1sqUBR5DnlyOoAvOtxgn22As-vz3S6K7g",
+    "name": "IMG_20260703_120040.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1wlMbFN_r2vID8B7wxu8wdjJcwvY7DDdp",
+    "name": "IMG_20260703_120102.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1faavlkLb9N4sARmooD8rWVu2pxwmnsDv",
+    "name": "IMG_20260703_120109.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1NsfdGcxgUl-HAafymx8ha_k7ayrVevpj",
+    "name": "IMG_20260703_120115.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1EWBgcizORhGJkGmF0EzEAH71X8l27Khu",
+    "name": "IMG_20260703_120115.jpg",
+    "where": "Alliance Global #0"
+   },
+   {
+    "id": "1WgkSJMw47zL5NexMl0b9gwa1390Dr9k4",
+    "name": "IMG_20260703_120406.jpg",
+    "where": "Alliance Global #0"
+   }
+  ]
+ }
+]
