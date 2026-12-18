@@ -8,7 +8,8 @@ import { getPublicProperties, getPropertyTypes, type PropertyFilters } from "@/l
 import { normalizeNumberText } from "@/lib/format";
 import { brandOgImages } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+// Reading searchParams keeps this page request-time. Do not add `force-dynamic`
+// here: it would also bypass the cached listing query.
 
 const description = "Browse homes and properties for sale or rent. Filter by location, property type, price, and bedrooms.";
 

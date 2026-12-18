@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { createPublicSupabaseClient } from "@/lib/supabase/server";
@@ -264,14 +265,10 @@ export async function getPropertyTypesWithUsage(): Promise<PropertyTypeRecord[]>
   }));
 }
 
-export async function getPublicProperties(
-  filters: PropertyFilters = {},
-  photoOptions: AttachOptions = {},
+async function queryPublicProperties(
+  filters: PropertyFilters,
+  photoOptions: AttachOptions,
 ): Promise<PropertyWithImages[]> {
-  if (!isSupabaseConfigured()) {
-    return canPreviewStarterProperties() ? filterStarterProperties(filters) : [];
-  }
-
   const supabase = createPublicSupabaseClient();
   const rows = await queryPropertyRows(supabase, (select) => {
     let query = supabase.from("properties").select(select).eq("published", true).is("archived_at", null);
@@ -292,6 +289,25 @@ export async function getPublicProperties(
   });
 
   return attachSignedImages(supabase, rows, photoOptions);
+}
+
+// Browsing and search would otherwise re-query and re-sign every photo on each
+// request. Admin saves already call revalidatePath, which clears this cache too.
+const loadPublicProperties = unstable_cache(
+  (filters: PropertyFilters, photoOptions: AttachOptions) => queryPublicProperties(filters, photoOptions),
+  ["public-properties"],
+  { revalidate: 600 },
+);
+
+export async function getPublicProperties(
+  filters: PropertyFilters = {},
+  photoOptions: AttachOptions = {},
+): Promise<PropertyWithImages[]> {
+  if (!isSupabaseConfigured()) {
+    return canPreviewStarterProperties() ? filterStarterProperties(filters) : [];
+  }
+
+  return loadPublicProperties(filters, photoOptions);
 }
 
 export async function getPropertyBySlug(slug: string) {
