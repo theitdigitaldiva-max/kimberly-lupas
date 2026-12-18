@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { getPublicPropertySlugs } from "@/lib/data";
 import { siteUrl } from "@/lib/notify";
 
+// A newly published listing must reach the sitemap without a redeploy.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const now = new Date();

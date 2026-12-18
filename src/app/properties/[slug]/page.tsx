@@ -6,12 +6,22 @@ import InquiryForm from "@/components/inquiry-form";
 import PropertyCard from "@/components/property-card";
 import PropertyGallery from "@/components/property-gallery";
 import SiteShell from "@/components/site-shell";
-import { getPropertyBySlug, getRelatedProperties } from "@/lib/data";
+import { getPublicPropertySlugs, getPropertyBySlug, getRelatedProperties } from "@/lib/data";
 import { formatNumber, formatPrice, propertyStatusLabel, propertyTypeLabel } from "@/lib/format";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 600;
 
 type Props = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  try {
+    const pages = await getPublicPropertySlugs();
+    return pages.map(({ slug }) => ({ slug }));
+  } catch {
+    // A paused database must not fail the deploy; the pages then render on demand.
+    return [];
+  }
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

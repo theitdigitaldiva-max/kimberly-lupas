@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { createPublicSupabaseClient } from "@/lib/supabase/server";
 import { requireAdmin, requireSuperAdmin } from "@/lib/supabase/auth";
 import { STARTER_PROPERTIES } from "@/lib/starter-listings";
 import {
@@ -111,6 +111,8 @@ function pickRenderedImages(rows: PropertyImage[], options: AttachOptions): Prop
   return [...selected.values()];
 }
 
+const SIGNED_URL_TTL = 604800; // 7 days, so a cached page never ships dead image links.
+
 async function attachSignedImages(
   supabase: SupabaseClient,
   rows: PropertyRow[],
@@ -161,13 +163,13 @@ async function attachSignedImages(
     ...images.map(async (image) => {
       const { data: signed, error: signError } = await supabase.storage
         .from("property-images")
-        .createSignedUrl(image.storage_path, 3600);
+        .createSignedUrl(image.storage_path, SIGNED_URL_TTL);
       if (!signError && signed?.signedUrl) signedUrls.set(image.id, signed.signedUrl);
     }),
     ...videos.map(async (video) => {
       const { data: signed, error: signError } = await supabase.storage
         .from("property-videos")
-        .createSignedUrl(video.storage_path, 3600);
+        .createSignedUrl(video.storage_path, SIGNED_URL_TTL);
       if (!signError && signed?.signedUrl) signedVideoUrls.set(video.id, signed.signedUrl);
     }),
   ]);
@@ -196,7 +198,7 @@ async function attachSignedImages(
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   if (!isSupabaseConfigured()) return { ...DEFAULT_SITE_SETTINGS };
 
-  const supabase = await createServerSupabaseClient();
+  const supabase = createPublicSupabaseClient();
   const { data, error } = await supabase.from("site_settings").select("content").eq("id", true).maybeSingle();
 
   if (error) throw new Error(`Unable to load website settings: ${error.message}`);
@@ -211,7 +213,7 @@ export const getPropertyTypes = cache(
   async (includeArchived = false): Promise<PropertyTypeOption[]> => {
     if (!isSupabaseConfigured()) return DEFAULT_PROPERTY_TYPES;
 
-    const supabase = await createServerSupabaseClient();
+    const supabase = createPublicSupabaseClient();
     let query = supabase
       .from("property_types")
       .select("slug, label")
@@ -270,7 +272,7 @@ export async function getPublicProperties(
     return canPreviewStarterProperties() ? filterStarterProperties(filters) : [];
   }
 
-  const supabase = await createServerSupabaseClient();
+  const supabase = createPublicSupabaseClient();
   const rows = await queryPropertyRows(supabase, (select) => {
     let query = supabase.from("properties").select(select).eq("published", true).is("archived_at", null);
 
@@ -299,7 +301,7 @@ export async function getPropertyBySlug(slug: string) {
       : null;
   }
 
-  const supabase = await createServerSupabaseClient();
+  const supabase = createPublicSupabaseClient();
   const data = await queryPropertyRow(supabase, (select) =>
     supabase
       .from("properties")
@@ -407,7 +409,7 @@ export async function getPublicPropertySlugs() {
       : [];
   }
 
-  const supabase = await createServerSupabaseClient();
+  const supabase = createPublicSupabaseClient();
   const { data, error } = await supabase
     .from("properties")
     .select("slug, updated_at")

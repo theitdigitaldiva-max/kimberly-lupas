@@ -6,6 +6,9 @@ import SiteShell from "@/components/site-shell";
 import { getSiteSettings } from "@/lib/data";
 import { brandOgImages } from "@/lib/seo";
 
+// Admin saves revalidate the whole layout, and this bounds staleness if one is missed.
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   const title = `About ${settings.agent_name.split(" ")[0]}`;

@@ -13,7 +13,7 @@ import { getPublicProperties, getPropertyTypes, getSiteSettings } from "@/lib/da
 import { buildListingHeroSlides, collectListingHeroPhotos } from "@/lib/hero-slides";
 import { brandDescription, brandTitle } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
