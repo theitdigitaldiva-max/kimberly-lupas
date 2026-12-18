@@ -29,9 +29,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, properties, propertyTypes] = await Promise.all([
-    getSiteSettings(),
-    getPublicProperties(),
+  const settings = await getSiteSettings();
+  const pinnedHeroPhoto = settings.hero_auto_first_image_id.trim();
+  const [properties, propertyTypes] = await Promise.all([
+    getPublicProperties(
+      {},
+      { coverOnly: true, keepImageIds: pinnedHeroPhoto ? [pinnedHeroPhoto] : [] },
+    ),
     getPropertyTypes(),
   ]);
   const aboutIntro = settings.about_text.split(/\n{2,}/)[0] ?? settings.about_text;

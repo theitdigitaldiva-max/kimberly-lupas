@@ -50,7 +50,10 @@ export default async function PropertiesPage({ searchParams }: { searchParams: P
     maxPrice: numberParam(values.maxPrice),
     beds: numberParam(values.beds),
   };
-  const [properties, propertyTypes] = await Promise.all([getPublicProperties(filters), getPropertyTypes()]);
+  const [properties, propertyTypes] = await Promise.all([
+    getPublicProperties(filters, { coverOnly: true }),
+    getPropertyTypes(),
+  ]);
   const hasFilters = Object.values(filters).some((value) => value !== undefined && value !== "");
 
   const chips = [

@@ -84,12 +84,43 @@ function filterStarterProperties(filters: PropertyFilters): PropertyWithImages[]
   });
 }
 
+type AttachOptions = {
+  includeUnsigned?: boolean;
+  includeVideos?: boolean;
+  /** Sign only the image a card would display instead of every photo on the property. */
+  coverOnly?: boolean;
+  keepImageIds?: string[];
+};
+
+function pickRenderedImages(rows: PropertyImage[], options: AttachOptions): PropertyImage[] {
+  if (!options.coverOnly) return rows;
+
+  // Rows arrive ordered by sort_order, so the first hit is the lowest-ordered photo.
+  const selected = new Map<string, PropertyImage>();
+  for (const image of rows) {
+    const current = selected.get(image.property_id);
+    if (!current || (!current.is_cover && image.is_cover)) selected.set(image.property_id, image);
+  }
+  const chosen = new Set([...selected.values()].map((image) => image.id));
+  for (const image of rows) {
+    if (!chosen.has(image.id) && options.keepImageIds?.includes(image.id)) {
+      chosen.add(image.id);
+      selected.set(`${image.property_id}:${image.id}`, image);
+    }
+  }
+  return [...selected.values()];
+}
+
 async function attachSignedImages(
   supabase: SupabaseClient,
   rows: PropertyRow[],
-  includeUnsigned = false,
+  includeUnsignedOrOptions: boolean | AttachOptions = false,
   includeVideos = false,
 ): Promise<PropertyWithImages[]> {
+  const options: AttachOptions =
+    typeof includeUnsignedOrOptions === "boolean"
+      ? { includeUnsigned: includeUnsignedOrOptions, includeVideos }
+      : includeUnsignedOrOptions;
   if (rows.length === 0) return [];
 
   const properties = rows.map(normalizePropertyRow);
@@ -108,20 +139,20 @@ async function attachSignedImages(
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });
 
-  if (!includeUnsigned) {
+  if (!options.includeUnsigned) {
     imageQuery = imageQuery.is("archived_at", null);
     videoQuery = videoQuery.is("archived_at", null);
   }
 
   const [{ data: imageData, error: imageError }, { data: videoData, error: videoError }] = await Promise.all([
     imageQuery,
-    includeVideos ? videoQuery : Promise.resolve({ data: [] as PropertyVideo[], error: null }),
+    options.includeVideos ? videoQuery : Promise.resolve({ data: [] as PropertyVideo[], error: null }),
   ]);
 
   if (imageError) throw new Error(`Unable to load property images: ${imageError.message}`);
   if (videoError) throw new Error(`Unable to load property videos: ${videoError.message}`);
 
-  const images = (imageData ?? []) as PropertyImage[];
+  const images = pickRenderedImages((imageData ?? []) as PropertyImage[], options);
   const videos = (videoData ?? []) as PropertyVideo[];
   const signedUrls = new Map<string, string>();
   const signedVideoUrls = new Map<string, string>();
@@ -156,8 +187,8 @@ async function attachSignedImages(
       }));
     return {
       ...property,
-      images: includeUnsigned ? imagesWithUrls : imagesWithUrls.filter((image) => image.url),
-      videos: includeUnsigned ? videosWithUrls : videosWithUrls.filter((video) => video.url),
+      images: options.includeUnsigned ? imagesWithUrls : imagesWithUrls.filter((image) => image.url),
+      videos: options.includeUnsigned ? videosWithUrls : videosWithUrls.filter((video) => video.url),
     };
   });
 }
@@ -231,7 +262,10 @@ export async function getPropertyTypesWithUsage(): Promise<PropertyTypeRecord[]>
   }));
 }
 
-export async function getPublicProperties(filters: PropertyFilters = {}): Promise<PropertyWithImages[]> {
+export async function getPublicProperties(
+  filters: PropertyFilters = {},
+  photoOptions: AttachOptions = {},
+): Promise<PropertyWithImages[]> {
   if (!isSupabaseConfigured()) {
     return canPreviewStarterProperties() ? filterStarterProperties(filters) : [];
   }
@@ -255,7 +289,7 @@ export async function getPublicProperties(filters: PropertyFilters = {}): Promis
       .order("created_at", { ascending: false });
   });
 
-  return attachSignedImages(supabase, rows);
+  return attachSignedImages(supabase, rows, photoOptions);
 }
 
 export async function getPropertyBySlug(slug: string) {
@@ -283,7 +317,7 @@ export async function getPropertyBySlug(slug: string) {
 }
 
 export async function getRelatedProperties(property: PropertyWithImages, limit = 3) {
-  const properties = await getPublicProperties();
+  const properties = await getPublicProperties({}, { coverOnly: true });
   return properties
     .filter((item) => item.id !== property.id)
     .sort((a, b) => Number(b.property_type === property.property_type) - Number(a.property_type === property.property_type))
