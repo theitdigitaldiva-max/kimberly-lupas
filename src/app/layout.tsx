@@ -54,7 +54,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${manrope.variable} h-full`}>
+    // Without this, the smooth scroll-behavior in globals.css also animates
+    // Next's scroll-to-top on every route change, so links land mid-page.
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${manrope.variable} h-full`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
