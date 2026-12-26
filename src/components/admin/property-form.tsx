@@ -270,7 +270,7 @@ export default function PropertyForm({
             {error("title") && <p className="field-error">{error("title")}</p>}
           </div>
           <div className="md:col-span-2">
-            <label htmlFor="property-slug" className="label">URL slug <span className="font-normal normal-case text-muted">(optional)</span></label>
+            <label htmlFor="property-slug" className="label">URL name <span className="font-normal normal-case text-muted">(optional)</span></label>
             <input id="property-slug" name="slug" maxLength={90} defaultValue={property?.slug} className="field" placeholder="Auto-generated from the title" aria-invalid={Boolean(error("slug"))} />
             {error("slug") ? <p className="field-error">{error("slug")}</p> : <p className="mt-2 text-xs text-muted">Use lowercase letters, numbers, and hyphens. Changing this changes the public URL.</p>}
           </div>

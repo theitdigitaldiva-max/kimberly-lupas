@@ -121,7 +121,7 @@ export async function saveProperty(
 
   if (error) {
     if (error.code === "23505") {
-      return { status: "error", message: "That URL slug is already in use.", fieldErrors: { slug: "Choose a unique URL slug." } };
+      return { status: "error", message: "That URL name is already in use.", fieldErrors: { slug: "Choose a unique URL name." } };
     }
     return { status: "error", message: "The property could not be saved. Please try again." };
   }
